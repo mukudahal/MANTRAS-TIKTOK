@@ -8,6 +8,10 @@ class RegistryTests(unittest.TestCase):
     def test_normalization_prevents_formatting_duplicates(self):
         self.assertEqual(fingerprint("ॐ शान्तिः।"), fingerprint("ॐ  शान्तिः"))
 
+    def test_vedic_accent_marks_do_not_bypass_duplicates(self):
+        self.assertEqual(fingerprint("तत्सवितुर्वरेण्यं"),
+                         fingerprint("तत्स॑वितुर्वरेण्यं"))
+
     def test_prevents_reuse(self):
         history = [{"mantra_id": "rv_1", "fingerprint": fingerprint(self.item["sanskrit"]), "status": "published"}]
         with self.assertRaises(RuntimeError):

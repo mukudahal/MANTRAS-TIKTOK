@@ -7,6 +7,15 @@ from pathlib import Path
 
 def fingerprint(text: str) -> str:
     normalized = unicodedata.normalize("NFC", text)
+    # Accent marks vary across Vedic editions; their presence must not
+    # allow the same scripture text to be published again.
+    normalized = "".join(
+        c for c in normalized if not (
+            ord(c) in (0x0951, 0x0952) or
+            0x1CD0 <= ord(c) <= 0x1CFF or
+            0xA8E0 <= ord(c) <= 0xA8FF
+        )
+    )
     normalized = re.sub(r"[\s\u0964\u0965.,;:!?\-]+", "", normalized)
     return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
 
