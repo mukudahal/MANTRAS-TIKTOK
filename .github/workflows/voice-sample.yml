@@ -5,22 +5,29 @@ on:
       - '.github/workflows/voice-sample.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   test-sagar:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: python -m pip install 'edge-tts>=6.1.12,<8'
       - name: Generate nonpublishing sample for user listening approval
         run: python -m src.voice_sample
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sagar-nepali-voice-sample
-          path: output/sagar_nepali_sample.mp3
-          if-no-files-found: error
-          retention-days: 7
+      - name: Save small MP3 to private repository (artifact quota exhausted)
+        run: |
+          mkdir -p samples
+          cp output/sagar_nepali_sample.mp3 samples/sagar_nepali_sample.mp3
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add samples/sagar_nepali_sample.mp3
+          if ! git diff --cached --quiet; then
+            git commit -m "Add Sagar narration listening sample (not for publishing)"
+            git push origin HEAD:main
+          fi

@@ -44,3 +44,6 @@ python -m src.main --mode preview --mantra-id rigveda_3_62_10
 - All unrelated FPL VORTEX repositories remain untouched.
 
 See [Implementation plan](docs/IMPLEMENTATION_PLAN.md) and [Assets policy](docs/ASSETS.md).
+
+## Sagar voice listening sample
+A separate [nonpublishing voice sample workflow](.github/workflows/voice-sample.yml) generates a short Nepali MP3 and stores it in `samples/sagar_nepali_sample.mp3`. The GitHub Actions artifact quota on the account is currently exhausted, so the short test sample is stored as a regular tracked file instead. Do not commit large rendered MP4s to Git.
