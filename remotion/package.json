@@ -1,0 +1,15 @@
+{
+  "name": "mantras-tiktok-color-motion",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts MahaColor out/MahaColor.mp4 --codec h264 --crf 18"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.534",
+    "remotion": "4.0.534",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  }
+}
