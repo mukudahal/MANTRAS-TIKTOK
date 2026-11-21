@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - '.github/workflows/maha-mrityunjaya-sample.yml'
+      - 'src/cinematic_pilot.py'
+      - 'src/maha_original.py'
   workflow_dispatch:
 permissions:
   contents: write

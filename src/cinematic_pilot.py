@@ -301,7 +301,7 @@ def main():
         }
         if result["seconds"] < 20 or result["size_bytes"] < 800000:
             raise RuntimeError("Render failed QA: suspiciously short or small")
-        (OUT.parent/OUT.stem + ".json").write_text(
+        OUT.with_suffix(".json").write_text(
             json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
         print(json.dumps(result, indent=2, ensure_ascii=False), flush=True)
 
