@@ -21,6 +21,8 @@ import edge_tts
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "samples" / "Gayatri_Cinematic_TikTok_Sample.mp4"
+CHANT_ASSET = ROOT / "assets" / "chanting" / "gayatri_mantra.ogg"
+REQUIRE_HUMAN_CHANT = False
 W, H, FPS, SR = 1080, 1920, 30, 48000
 
 # Actual photographs published under the Unsplash License (attribution in README).
@@ -83,11 +85,13 @@ def pcm(audio):
 
 def write_speech(t):
     chant = t / "sanskrit.mp3"
-    human_file = ROOT / "assets" / "chanting" / "gayatri_mantra.ogg"
+    human_file = CHANT_ASSET
     chant_type = "human CC0 source chant"
     if human_file.is_file() and human_file.stat().st_size > 1000:
         chant = human_file
     else:
+        if REQUIRE_HUMAN_CHANT:
+            raise RuntimeError("Human Sanskrit chant audio is mandatory. Upload the licensed source audio to " + str(human_file))
         chant_type = "neural Sanskrit reading — not Vedic tonal chanting"
         asyncio.run(synthesize(MANTRA, chant, "hi-IN-MadhurNeural",
                                rate="-23%", pitch="-5Hz"))
@@ -236,6 +240,9 @@ def render_segment(still, duration, output):
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
         "-r", str(FPS), "-an", output)
 
+def chant_source_label(timings):
+    return "Human licensed chant" if CHANT_ASSET.exists() else "Neural Sanskrit reading (NOT production-ready)"
+
 def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="premium_mantra_") as td:
@@ -289,12 +296,12 @@ def main():
             "tiktok_status":"NOT POSTED - REVIEW SAMPLE",
             "music": "original synthesized instrumental, automatically ducked",
             "voice": "ne-NP-SagarNeural",
-            "chant": "CC0 human recording when supplied; otherwise AI Sanskrit reading",
+            "chant": chant_source_label(timings),
             "image_creators": [creator for _,creator,_ in PHOTOS]
         }
         if result["seconds"] < 20 or result["size_bytes"] < 800000:
             raise RuntimeError("Render failed QA: suspiciously short or small")
-        (OUT.parent/"Gayatri_Cinematic_TikTok_Sample.json").write_text(
+        (OUT.parent/OUT.stem + ".json").write_text(
             json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
         print(json.dumps(result, indent=2, ensure_ascii=False), flush=True)
 
