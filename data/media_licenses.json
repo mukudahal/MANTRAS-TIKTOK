@@ -12,5 +12,12 @@
     "evidence": "https://commons.wikimedia.org/wiki/File:Himalaya_sunrise.jpg",
     "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Himalaya_sunrise.jpg",
     "notes": "Poon Hill / Annapurna Himalayan sunrise CC0."
+  },
+  "assets/music/auspicious_flutes.ogg": {
+    "license": "CC0",
+    "creator": "John Bartmann",
+    "evidence": "https://commons.wikimedia.org/wiki/File:John_Bartmann_-_auspicious-flutes-master.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/John_Bartmann_-_auspicious-flutes-master.ogg",
+    "notes": "CC0 original ambient flute instrumental; looped/ducked beneath narration with fade."
   }
 }

@@ -48,6 +48,7 @@ jobs:
         env:
           MANTRA_ID: ${{ inputs.mantra_id }}
           RUN_MODE: ${{ inputs.mode }}
+          ENABLE_TTS_TEST: 'true'
         run: |
           if [ "$RUN_MODE" = "preview" ]; then
             if [ -n "$MANTRA_ID" ]; then

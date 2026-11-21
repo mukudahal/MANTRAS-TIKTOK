@@ -13,6 +13,7 @@ from .config import Config, ROOT
 from .ledger import commit_or_abort, read, reserve, transition
 from .mantra_registry import load_verified, select_unused
 from .media import media_for_mantra
+from .download_assets import prepare
 from .quality import check_video
 from .video_pipeline import render
 
@@ -46,9 +47,14 @@ def main(argv=None):
         return 0
     history = read()
     mantra = pick(items, args.mantra_id if args.mode == "preview" else None, history)
-    media_for_mantra(mantra)  # No reservation until all licensed source files exist.
-    if os.getenv("EDGE_VOICE_USE_APPROVED", "false").lower() != "true":
-        raise RuntimeError("Voice usage rights/listening review not approved. Preview blocked safely.")
+    if args.mode == "scheduled":
+        if os.getenv("EDGE_VOICE_USE_APPROVED", "false").lower() != "true":
+            raise RuntimeError("Voice commercial-use rights and listening approval not confirmed.")
+    else:
+        if os.getenv("ENABLE_TTS_TEST", "false").lower() != "true":
+            raise RuntimeError("Enable a nonpublishing Sagar test with ENABLE_TTS_TEST=true.")
+    prepare(mantra)  # Download only source-recorded CC0/permissioned media.
+    media_for_mantra(mantra)  # Never reserve without verified downloaded assets.
     if args.mode == "preview":
         target = Path(args.output or ROOT / "output" / f'{mantra["id"]}_preview.mp4')
         report = render(mantra, target, cfg)
