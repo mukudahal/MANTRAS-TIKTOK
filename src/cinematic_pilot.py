@@ -34,7 +34,12 @@ PHOTOS = [
     ("https://images.unsplash.com/photo-1660914167684-5a0e9ba7c4a6?fm=jpg&w=1250&q=85",
      "ashok acharya", "https://unsplash.com/photos/lS6OFwqFqTQ"),
 ]
-MANTRA = "तत्सवितुर्वरेण्यं । भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात् ॥"
+CURRENT_MANTRA = {
+    "title": "गायत्री मन्त्र",
+    "reference": "ऋग्वेद ३.६२.१०",
+    "sanskrit": "तत्सवितुर्वरेण्यं । भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात् ॥",
+}
+MANTRA = CURRENT_MANTRA["sanskrit"]
 EXPLANATION = [
     "आजको मन्त्र ऋग्वेदबाट लिइएको प्रसिद्ध गायत्री मन्त्र हो।",
     "हामी दिव्य प्रकाशको ध्यान गर्दछौँ, जसले हाम्रो बुद्धिलाई सही दिशामा प्रेरणा देओस्।",
@@ -191,14 +196,18 @@ def wrapped(draw, text, font, max_width):
 def make_card(photo, name, body, path):
     with Image.open(photo) as im:
         base = ImageOps.fit(im.convert("RGB"), (W, H), method=Image.Resampling.LANCZOS)
+    # Colorize monochrome-looking photo instead of presenting grayscale Shiva.
+    grade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grade)
+    gd.rectangle((0, 0, W, H//2), fill=(10, 112, 198, 62))
+    gd.rectangle((0, H//2, W, H), fill=(216, 110, 31, 42))
+    base = Image.alpha_composite(base.convert("RGBA"), grade).convert("RGB")
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(overlay)
     # Clean cinematic grading: the scenery stays visible, text has a dark translucent plate.
     for y in range(H):
         intensity = 18 if y < 570 else int(18 + 140 * min(1, (y-570)/700))
         d.line([(0,y),(W,y)], fill=(5, 13, 24, intensity))
-    d.rounded_rectangle((75, 580, W-75, 1455), radius=42, fill=(6, 13, 24, 187))
-    d.rounded_rectangle((75, 580, W-75, 1455), radius=42, outline=(217, 174, 99, 95), width=2)
     result = Image.alpha_composite(base.convert("RGBA"), overlay)
     d = ImageDraw.Draw(result)
     font_path = fonts()
@@ -208,9 +217,9 @@ def make_card(photo, name, body, path):
     small = ImageFont.truetype(font_path, 31)
     d.text((W/2, 144), "ॐ", font=ImageFont.truetype(font_path, 135),
            anchor="mm", fill="#F8D28B", stroke_width=1, stroke_fill="#B77F37")
-    d.text((W/2, 460), "ऋग्वेद  •  ३.६२.१०", font=tag, anchor="mm", fill="#FAE3B5")
-    labels = {"intro":"गायत्री मन्त्र", "chant":"संस्कृत मन्त्र",
-              "outro":"ॐ शान्तिः", "pause":"गायत्री मन्त्र"}
+    d.text((W/2, 460), CURRENT_MANTRA["reference"], font=tag, anchor="mm", fill="#FAE3B5")
+    labels = {"intro":CURRENT_MANTRA["title"], "chant":"संस्कृत मन्त्र",
+              "outro":"ॐ शान्तिः", "pause":CURRENT_MANTRA["title"]}
     heading = labels.get(name, "नेपाली भावार्थ")
     d.text((W/2, 673), heading, font=title, anchor="mm", fill="#F6CF8C")
     d.line((210, 748, 870, 748), fill=(239, 189, 106, 170), width=2)
@@ -223,7 +232,7 @@ def make_card(photo, name, body, path):
     for i, line in enumerate(lines):
         d.text((W/2, y0+i*line_spacing), line, font=bodyfont, anchor="mm",
                fill="#FFF9F0", stroke_width=1, stroke_fill="#19212F")
-    d.text((W/2, 1738), "VEDIC WISDOM   •   नेपाली अर्थ",
+    d.text((W/2, 1738), "नेपाली अर्थ",
            font=small, anchor="mm", fill="#F8D28B")
     result.convert("RGB").save(path, "JPEG", quality=91)
 

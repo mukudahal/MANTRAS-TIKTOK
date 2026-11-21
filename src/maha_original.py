@@ -8,10 +8,15 @@ from . import cinematic_pilot as base
 
 def main():
     base.OUT = base.ROOT / "samples" / "Maha_Mrityunjaya_TikTok_Sample.mp4"
-    base.MANTRA = (
-        "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । "
-        "उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् ॥"
-    )
+    base.CURRENT_MANTRA = {
+        "title": "महामृत्युञ्जय मन्त्र",
+        "reference": "ऋग्वेद ७.५९.१२",
+        "sanskrit": (
+            "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । "
+            "उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् ॥"
+        ),
+    }
+    base.MANTRA = base.CURRENT_MANTRA["sanskrit"]
     base.EXPLANATION = [
         "आजको मन्त्र ऋग्वेदको सातौँ मण्डलबाट लिइएको महामृत्युञ्जय मन्त्र हो।",
         "यो मन्त्रमा हामी तीन नेत्र भएका रुद्रको आराधना गर्छौँ, जसले जीवनलाई पोषण दिनुहुन्छ।",
