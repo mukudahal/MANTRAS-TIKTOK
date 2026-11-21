@@ -1,0 +1,38 @@
+name: FINAL-STYLE TikTok Video Sample - Sagar and Real Himalayan Photos
+on:
+  push:
+    paths:
+      - '.github/workflows/cinematic-sample.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: premium-mantra-sample
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install free media tools and Devanagari fonts
+        run: |
+          python -m pip install -r requirements.txt numpy
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-core
+      - name: Render vertical cinematic preview with natural Sagar narration
+        run: python -m src.cinematic_pilot
+      - name: Save MP4 to PRIVATE repo for direct viewing
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add samples/Gayatri_Cinematic_TikTok_Sample.mp4 samples/Gayatri_Cinematic_TikTok_Sample.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add real-photo cinematic TikTok sample for private review - NOT published"
+            git push origin HEAD:main
+          fi
