@@ -1,0 +1,106 @@
+"""Official TikTok Direct Post client. Never called by the automatic schedule.
+
+TikTok requires approved video.publish authorization, creator review/consent,
+privacy-option checks, and auditing before public posting. This module does not
+circumvent any of those requirements.
+"""
+import math
+import os
+import time
+from pathlib import Path
+from urllib.parse import urlsplit
+import requests
+
+BASE = "https://open.tiktokapis.com"
+CHUNK_SIZE = 10 * 1024 * 1024
+
+class TikTokError(RuntimeError):
+    pass
+
+class TikTokPublisher:
+    def __init__(self, access_token: str, session=None):
+        if not access_token:
+            raise ValueError("TikTok OAuth access token is required")
+        self.token = access_token
+        self.session = session or requests.Session()
+
+    def _call(self, path: str, payload=None):
+        r = self.session.post(
+            BASE + path,
+            headers={"Authorization": "Bearer " + self.token,
+                     "Content-Type": "application/json; charset=UTF-8"},
+            json=payload or {}, timeout=45)
+        r.raise_for_status()
+        body = r.json()
+        if body.get("error", {}).get("code") != "ok":
+            raise TikTokError(f"TikTok API error: {body.get('error', {}).get('code')}")
+        return body.get("data", {})
+
+    def creator_info(self):
+        return self._call("/v2/post/publish/creator_info/query/")
+
+    def status(self, publish_id: str):
+        return self._call("/v2/post/publish/status/fetch/", {"publish_id": publish_id})
+
+    def initialize(self, video: Path, caption: str, privacy: str, *, is_aigc=True):
+        video = Path(video)
+        if not video.is_file():
+            raise FileNotFoundError(video)
+        size = video.stat().st_size
+        if size == 0:
+            raise ValueError("Empty MP4")
+        if len(caption.encode("utf-16-le")) // 2 > 2200:
+            raise ValueError("Caption exceeds TikTok's maximum length")
+        creator = self.creator_info()
+        if privacy not in creator.get("privacy_level_options", []):
+            raise PermissionError("Privacy level not available to the creator")
+        if privacy != "SELF_ONLY" and os.getenv("TIKTOK_APP_AUDITED") != "true":
+            raise PermissionError("Public posting requires verified TikTok app audit")
+        from .video_pipeline import duration
+        if duration(video) > creator.get("max_video_post_duration_sec", 0):
+            raise ValueError("Complete mantra exceeds creator's supported TikTok duration")
+        chunk_size = min(CHUNK_SIZE, size)
+        chunk_count = math.ceil(size / chunk_size)
+        info = {"post_info": {
+                    "title": caption, "privacy_level": privacy,
+                    "disable_duet": True, "disable_stitch": True,
+                    "disable_comment": False,
+                    "brand_content_toggle": False,
+                    "brand_organic_toggle": False, "is_aigc": bool(is_aigc)},
+                "source_info": {"source": "FILE_UPLOAD", "video_size": size,
+                                "chunk_size": chunk_size,
+                                "total_chunk_count": chunk_count}}
+        resp = self._call("/v2/post/publish/video/init/", info)
+        if not resp.get("publish_id") or not resp.get("upload_url"):
+            raise TikTokError("Upload initialization did not return a publish ID and upload URL")
+        return resp
+
+    def upload(self, video: Path, upload_url: str):
+        """Upload only after publish_id is durably recorded. Never repeat init blindly."""
+        p = urlsplit(upload_url)
+        if p.scheme != "https" or p.hostname != "open-upload.tiktokapis.com":
+            raise ValueError("Unexpected TikTok upload destination")
+        size = Path(video).stat().st_size
+        with Path(video).open("rb") as f:
+            offset = 0
+            while offset < size:
+                data = f.read(CHUNK_SIZE)
+                end = offset + len(data) - 1
+                r = self.session.put(
+                    upload_url, data=data,
+                    headers={"Content-Type": "video/mp4",
+                             "Content-Length": str(len(data)),
+                             "Content-Range": f"bytes {offset}-{end}/{size}"},
+                    timeout=180)
+                r.raise_for_status()
+                offset += len(data)
+
+    def poll(self, publish_id: str, attempts=8, interval=8):
+        """Returns unresolved status instead of assuming success or retrying upload."""
+        response = None
+        for _ in range(attempts):
+            response = self.status(publish_id)
+            if response.get("status") in ("PUBLISH_COMPLETE", "FAILED", "SEND_TO_USER_INBOX"):
+                return response
+            time.sleep(interval)
+        return response
