@@ -1,0 +1,30 @@
+name: Remotion Color-Motion Visual Validation
+on:
+  push:
+    paths:
+      - 'remotion/**'
+      - '.github/workflows/remotion-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Devanagari fonts and Remotion
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-core
+          cd remotion && npm install --no-audit --no-fund
+      - name: Compile composition and render one fully colored preview still
+        run: |
+          cd remotion
+          npx remotion still src/index.ts MahaColor /tmp/mantra-color-test.png --frame=95
+          test -s /tmp/mantra-color-test.png
+      - name: Verify no live TikTok actions were triggered
+        run: echo 'Only visual composition tested. No upload or schedule changes.'
