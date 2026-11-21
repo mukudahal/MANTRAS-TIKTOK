@@ -1,1 +1,46 @@
-# MANTRAS-TIKTOK
+# MANTRAS-TIKTOK 🕉️
+
+A safety-first, zero-subscription prototype for two daily **unique Sanskrit mantra + Nepali explanation** vertical videos.
+
+**Repository state:** Production render pipeline, licensed-media download, duplicate-protection ledger, and timezone-aware GitHub Actions schedule are implemented. **TikTok autoposting is NOT activated.** Do not represent previews as published posts.
+
+## Designed schedule
+- 05:00 Nepal time: morning mantra
+- 18:00 Nepal time: evening mantra
+
+Workflow: [daily-mantras.yml](.github/workflows/daily-mantras.yml), currently gated by repository variable `ENABLE_AUTOMATION=false`.
+
+## What it does
+1. Selects a verified unused mantra without repeating scripture text.
+2. Downloads only allowlisted and properly documented licensed source recordings and a real photograph.
+3. Uses `ne-NP-SagarNeural` for the Nepali explanation (testing and usage rights must be approved).
+4. Places complete Sanskrit chanting before the Nepali explanation, without trimming the source verse.
+5. Renders vertical 1080×1920 H.264 with cinematic slow image motion and readable Devanagari slides.
+6. If approved music is supplied, automatically ducks it beneath the narrator and fades the instrumental bed.
+7. Fails closed if the manuscript, media license, voice rights, durable ledger, or final video QA is unavailable.
+8. Persists reservations in Git before scheduled production to prevent repeated mantras.
+
+## Current content
+One pilot verse: **Rigveda 3.62.10 (Gāyatrī)**, checked against [Sanskrit Wikisource](https://sa.wikisource.org/wiki/ऋग्वेदः_सूक्तं_३.६२). The accompanying Commons recording and photo are both CC0, with license evidence in `data/media_licenses.json`. Audio must still receive human pronunciation/synchronization review before posting.
+
+## Test on GitHub
+Go to **Actions → MANTRAS - Nepal Morning and Evening → Run workflow → preflight**. This checks the foundation without generating a TikTok post. The first full preview requires voice permissions approval.
+
+## Local preview (never posts)
+```bash
+python -m pip install -r requirements.txt
+sudo apt-get install ffmpeg fonts-noto-core
+python -m src.main --mode preflight
+# Once you have confirmed acceptable voice rights, set EDGE_VOICE_USE_APPROVED=true
+python -m src.main --mode preview --mantra-id rigveda_3_62_10
+```
+
+## Security, platforms, and licensing
+- Never put TikTok tokens, passwords or licensed recordings without permission into this repository.
+- Edge-TTS accesses an unofficial, network-dependent service; $0 access is not a commercial-use guarantee.
+- TikTok public Direct Post requires approved API integration, TikTok creator OAuth and user consent; unaudited clients are limited to private posts.
+- The repository contains no live TikTok upload keys and never publishes without explicit authorization.
+- Two videos daily require an ongoing verified, licensed mantra/audio library. One pilot is not enough to sustain the schedule.
+- All unrelated FPL VORTEX repositories remain untouched.
+
+See [Implementation plan](docs/IMPLEMENTATION_PLAN.md) and [Assets policy](docs/ASSETS.md).

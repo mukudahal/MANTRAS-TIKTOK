@@ -1,1 +1,16 @@
-{}
+{
+  "assets/chanting/gayatri_mantra.ogg": {
+    "license": "CC0",
+    "creator": "Wilfredor",
+    "evidence": "https://commons.wikimedia.org/wiki/File:Gayatri_mantra.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Gayatri_mantra.ogg",
+    "notes": "Recitation of Gayatri mantra; listen and validate chant/text synchrony before posting."
+  },
+  "assets/backgrounds/himalaya_sunrise.jpg": {
+    "license": "CC0",
+    "creator": "Ali Sabbagh",
+    "evidence": "https://commons.wikimedia.org/wiki/File:Himalaya_sunrise.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Himalaya_sunrise.jpg",
+    "notes": "Poon Hill / Annapurna Himalayan sunrise CC0."
+  }
+}

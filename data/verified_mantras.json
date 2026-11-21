@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "rigveda_3_62_10",
+    "source": "ऋग्वेद",
+    "reference": "३.६२.१०",
+    "sanskrit": "तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात् ॥",
+    "nepali_explanation": "आजको मन्त्र ऋग्वेदको प्रसिद्ध गायत्री मन्त्र हो। यसको भावार्थ हो—हामी सविता देवताको वरण गर्न योग्य दिव्य प्रकाशको ध्यान गर्दछौँ। त्यो तेजले हाम्रो बुद्धिलाई सही मार्गमा प्रेरित गरोस्। यो मन्त्रले ज्ञान, विवेक र सकारात्मक सोचको महत्त्व सम्झाउँछ। हरेक दिन आफ्नो सोच र कर्मलाई उज्यालोतर्फ लैजाने संकल्प गरौँ।",
+    "verification_status": "verified",
+    "scripture_evidence": "https://sa.wikisource.org/wiki/ऋग्वेदः_सूक्तं_३.६२",
+    "chant_file": "assets/chanting/gayatri_mantra.ogg",
+    "background_file": "assets/backgrounds/himalaya_sunrise.jpg",
+    "music_file": null
+  }
+]
