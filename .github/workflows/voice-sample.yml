@@ -1,0 +1,26 @@
+name: Natural Nepali Sagar - Listening Sample
+on:
+  push:
+    paths:
+      - '.github/workflows/voice-sample.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-sagar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'edge-tts>=6.1.12,<8'
+      - name: Generate nonpublishing sample for user listening approval
+        run: python -m src.voice_sample
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sagar-nepali-voice-sample
+          path: output/sagar_nepali_sample.mp3
+          if-no-files-found: error
+          retention-days: 7
