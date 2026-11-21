@@ -3,7 +3,8 @@ __pycache__/
 .pytest_cache/
 .venv/
 output/
-assets/
+assets/**/*.part
+assets/**/*.tmp
 *.part
 .env
 *.key

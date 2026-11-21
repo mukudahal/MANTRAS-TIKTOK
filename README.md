@@ -47,3 +47,13 @@ See [Implementation plan](docs/IMPLEMENTATION_PLAN.md) and [Assets policy](docs/
 
 ## Sagar voice listening sample
 A separate [nonpublishing voice sample workflow](.github/workflows/voice-sample.yml) generates a short Nepali MP3 and stores it in `samples/sagar_nepali_sample.mp3`. The GitHub Actions artifact quota on the account is currently exhausted, so the short test sample is stored as a regular tracked file instead. Do not commit large rendered MP4s to Git.
+
+## Wikimedia 429 / offline licensed media
+The first real pilot could not fetch CC0 source audio because Wikimedia returned **429 Too Many Requests** to GitHub's shared runner. This is an external rate limit, not a licence error. The renderer now prefers local files from this private repository and produces a clear error if remote downloading is unavailable.
+
+For a reliable full pilot, place these verified CC0 files in the three matching folders:
+1. `assets/chanting/gayatri_mantra.ogg` — [Gayatri mantra recording](https://commons.wikimedia.org/wiki/File:Gayatri_mantra.ogg)
+2. `assets/backgrounds/himalaya_sunrise.jpg` — [Real Himalayan sunrise photo](https://commons.wikimedia.org/wiki/File:Himalaya_sunrise.jpg)
+3. `assets/music/auspicious_flutes.ogg` — [Flute underscore](https://commons.wikimedia.org/wiki/File:John_Bartmann_-_auspicious-flutes-master.ogg)
+
+These assets retain creator/license evidence in `data/media_licenses.json`. Asset folders are present and ready for GitHub mobile uploads. DO NOT put passwords or restricted media in this repository. The pilot can then be restarted from **Actions → Pilot Full Video** and will create a draft private release, not a TikTok post.

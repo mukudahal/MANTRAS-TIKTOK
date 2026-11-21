@@ -24,6 +24,8 @@ def fetch_asset(relative_path: str, registry=None, session=None):
         raise ValueError("Only allowlisted public-domain file hosts are supported")
     target = ROOT / p
     if target.is_file() and target.stat().st_size > 0:
+        # Prefer a committed, correctly licensed local source file.
+        # This avoids Wikimedia 429 responses from shared GitHub runner IPs.
         return target
     target.parent.mkdir(parents=True, exist_ok=True)
     temp = target.with_suffix(target.suffix + ".part")
@@ -31,6 +33,12 @@ def fetch_asset(relative_path: str, registry=None, session=None):
     try:
         with client.get(url, timeout=45, stream=True, allow_redirects=False,
                         headers={"User-Agent": "MANTRAS-TIKTOK/1.0 (licensed-media-fetcher)"}) as resp:
+            if resp.status_code == 429:
+                raise RuntimeError(
+                    "Wikimedia rate-limited the GitHub runner (429). "
+                    f"Upload the approved CC0 asset to {relative_path} in the private repo; "
+                    "the next run will use that local file without network access."
+                )
             resp.raise_for_status()
             length = resp.headers.get("content-length")
             if length and int(length) > MAX_ASSET_BYTES:
