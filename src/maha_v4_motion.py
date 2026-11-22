@@ -227,8 +227,10 @@ def draw_frame(
         alpha = smoothstep((second - start) / dissolve_seconds)
         f = cv2.addWeighted(previous, 1-alpha, f, alpha, 0)
     f = atmospheric_light(f, second, idx)
-    f = draw_typewriter(f, cue["text"], second - start,
-                        min(end - start, dissolve_seconds + 1.2) if cue.get("type_duration_short") else end-start,
+    # Reveal the whole mantra before the phrase finishes, then hold the
+    # completed lettering on screen. Never leave the last matra invisible.
+    reveal_duration = max(0.25, (end - start) * 0.72)
+    f = draw_typewriter(f, cue["text"], second - start, reveal_duration,
                         font_path, is_sanskrit=cue.get("kind") == "sanskrit",
                         show_title=title, reference=reference)
     return f, idx

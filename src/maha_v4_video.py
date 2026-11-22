@@ -193,14 +193,15 @@ def render_mp4(scenes: list, cues: list[dict], soundtrack: Path,
     ]
     proc = subprocess.Popen(command, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     used = set()
+    repeated_scenes = [scenes[i % len(scenes)] for i in range(len(cues))]
     error = None
     try:
         for frame_no in range(frames):
             second = frame_no / FPS
             # Both Sanskrit and corresponding Nepali explanations use the same story image.
             frame, idx = draw_frame(
-                [scenes[i % len(scenes)] for i in range(len(cues))],
-                cues, second, font, scripture["title"], scripture["reference"], W, H
+                repeated_scenes, cues, second, font,
+                scripture["title"], scripture["reference"], W, H
             )
             if frame.shape != (H, W, 3):
                 raise RuntimeError("Invalid frame dimensions")
@@ -221,7 +222,7 @@ def render_mp4(scenes: list, cues: list[dict], soundtrack: Path,
         raise RuntimeError(f"Rendering failed: {error}") from error
     if proc.returncode:
         raise RuntimeError(f"FFmpeg failed rendering: {stderr[-3000:]}")
-    if len(used) < len(cues):
+    if max_seconds is None and len(used) < len(cues):
         raise RuntimeError("Not every Sanskrit/Nepali scene was actually displayed")
     return {"seconds": duration, "frames": frames, "scene_count": len(used), "preview_only": True}
 

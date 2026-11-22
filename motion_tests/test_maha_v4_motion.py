@@ -16,6 +16,10 @@ class MahaMotionTests(unittest.TestCase):
         visible = grapheme_typewriter(text, 2.5, 5)
         self.assertFalse(visible.endswith("\u094d"), "Must not end on a broken virama")
 
+    def test_typewriter_finishes_before_line_ends(self):
+        text = "सुगन्धिं पुष्टिवर्धनम् ।"
+        self.assertEqual(grapheme_typewriter(text, 3.6, 3.5), text)
+
     def test_cue_scene_changes_follow_audio(self):
         cues = [
             {"start_seconds": 0., "end_seconds": 2.5},

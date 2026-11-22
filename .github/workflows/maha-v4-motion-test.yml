@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'src/maha_v4_motion.py'
+      - 'src/maha_v4_video.py'
       - 'motion_tests/**'
       - 'requirements-motion.txt'
       - '.github/workflows/maha-v4-motion-test.yml'
