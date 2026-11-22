@@ -13,6 +13,22 @@ import requests
 
 BASE = "https://open.tiktokapis.com"
 CHUNK_SIZE = 10 * 1024 * 1024
+MAX_SINGLE = 64 * 1024 * 1024
+MAX_FILE_SIZE = 4 * 1024 * 1024 * 1024
+
+
+def chunk_plan(video_size: int) -> tuple[int, int]:
+    """TikTok official rule: count = floor(size / chunk_size), remainder on LAST chunk."""
+    if not 0 < video_size <= MAX_FILE_SIZE:
+        raise ValueError("TikTok video size is invalid or exceeds 4 GiB")
+    if video_size <= MAX_SINGLE:
+        return video_size, 1
+    chunk_size = CHUNK_SIZE
+    chunks = video_size // chunk_size
+    if chunks > 1000 or chunks < 2:
+        raise ValueError("Unsupported TikTok upload chunk count")
+    return chunk_size, chunks
+
 
 class TikTokError(RuntimeError):
     pass
@@ -59,8 +75,7 @@ class TikTokPublisher:
         from .video_pipeline import duration
         if duration(video) > creator.get("max_video_post_duration_sec", 0):
             raise ValueError("Complete mantra exceeds creator's supported TikTok duration")
-        chunk_size = min(CHUNK_SIZE, size)
-        chunk_count = math.ceil(size / chunk_size)
+        chunk_size, chunk_count = chunk_plan(size)
         info = {"post_info": {
                     "title": caption, "privacy_level": privacy,
                     "disable_duet": True, "disable_stitch": True,
@@ -76,24 +91,47 @@ class TikTokPublisher:
         return resp
 
     def upload(self, video: Path, upload_url: str):
-        """Upload only after publish_id is durably recorded. Never repeat init blindly."""
+        """Upload TikTok chunks exactly once; final chunk absorbs remaining bytes.
+
+        The API requires floor(total bytes / chunk size) as the chunk count.
+        A 5MB–64MB file is one chunk. We never re-init an uncertain task.
+        """
         p = urlsplit(upload_url)
-        if p.scheme != "https" or p.hostname != "open-upload.tiktokapis.com":
+        host = (p.hostname or "").lower()
+        valid_host = (
+            host == "open-upload.tiktokapis.com"
+            or (host.startswith("upload.") and host.endswith(".tiktokapis.com")
+                and host.split(".")[1].isalpha()
+                and len(host.split(".")[1]) <= 6)
+        )
+        if p.scheme != "https" or not valid_host:
             raise ValueError("Unexpected TikTok upload destination")
-        size = Path(video).stat().st_size
-        with Path(video).open("rb") as f:
+        video = Path(video)
+        size = video.stat().st_size
+        chunk_size, count = chunk_plan(size)
+        with video.open("rb") as f:
             offset = 0
-            while offset < size:
-                data = f.read(CHUNK_SIZE)
-                end = offset + len(data) - 1
-                r = self.session.put(
+            for i in range(count):
+                length = chunk_size if i < count - 1 else size - offset
+                data = f.read(length)
+                if len(data) != length:
+                    raise TikTokError("Media file changed or truncated during upload")
+                end = offset + length - 1
+                response = self.session.put(
                     upload_url, data=data,
                     headers={"Content-Type": "video/mp4",
-                             "Content-Length": str(len(data)),
+                             "Content-Length": str(length),
                              "Content-Range": f"bytes {offset}-{end}/{size}"},
                     timeout=180)
-                r.raise_for_status()
-                offset += len(data)
+                response.raise_for_status()
+                expected_status = 201 if i == count - 1 else 206
+                if response.status_code != expected_status:
+                    raise TikTokError(
+                        f"TikTok upload status {response.status_code}; expected {expected_status}"
+                    )
+                offset += length
+        if offset != size:
+            raise TikTokError("TikTok upload did not transfer every byte")
 
     def poll(self, publish_id: str, attempts=8, interval=8):
         """Returns unresolved status instead of assuming success or retrying upload."""
