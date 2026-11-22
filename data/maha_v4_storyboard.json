@@ -1,0 +1,30 @@
+{
+  "_notice": "Each image must be ORIGINAL and colored; no copied thumbnails. Save source images as specified. Same Shiva face, attire and seed/reference across images. 9:16 >=1536x2752 no text.",
+  "scenes": [
+    {
+      "kind": "sanskrit",
+      "line_index": 0,
+      "image": "assets/maha_v4/shiva_three_eyes.png",
+      "prompt": "Original cinematic realistic-painterly Lord Shiva, gently meditating, eyes relaxed, subtle third eye visible, moonlit Himalayan monastery interior, warm saffron diya glow, teal shadows, golden halo. Same face and hair character reference as remaining 3 scenes. Rich true color, 9:16, high resolution, no words, no logo, natural face and hands."
+    },
+    {
+      "kind": "sanskrit",
+      "line_index": 1,
+      "image": "assets/maha_v4/shiva_fragrance.png",
+      "prompt": "Same original Shiva character, close-up peaceful meditation by golden incense smoke and jasmine flowers glowing next to diya, velvety deep teal and warm saffron, photoreal-painterly cinematic low light, natural anatomy, 9:16, high resolution, no text or watermark."
+    },
+    {
+      "kind": "sanskrit",
+      "line_index": 2,
+      "image": "assets/maha_v4/shiva_release_vines.png",
+      "prompt": "Same original Shiva character in moonlit Himalayas near a vine with naturally ripening fruit releasing from its stem, peaceful symbolic liberation, teal-blue starry night and warm golden firelight, gentle halo and drifting mist, cinematic 9:16, high resolution, no text or watermark, accurate anatomy."
+    },
+    {
+      "kind": "sanskrit",
+      "line_index": 3,
+      "image": "assets/maha_v4/shiva_immortality.png",
+      "prompt": "Same original Shiva character meditating in Himalayan temple as dawnlike gold celestial light breaks through midnight clouds, symbolism of freedom from fear and immortal wisdom, saturated indigo-teal, saffron-gold rays, realistic painterly textures, cinematic 9:16, high resolution, no text or watermark, natural hands."
+    }
+  ],
+  "negative_prompt": "monochrome, grayscale, black and white, graphic poster, flat illustration, card, lettering, watermark, logo, extra fingers, distorted face, duplicate arms, garbled hands, unnatural eyes, horror, violence"
+}
