@@ -25,6 +25,8 @@ concurrency:
 
 jobs:
   post:
+    # Avoid consuming paid/private-repo runner minutes while publishing is gated.
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_DUAL_PUBLICATION == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
