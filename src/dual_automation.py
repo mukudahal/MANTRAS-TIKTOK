@@ -136,7 +136,8 @@ def verify_release_settings(env: dict[str, str] | None = None) -> None:
     if e.get("ENABLE_DUAL_PUBLICATION") != "true":
         raise PublicationBlocked("No dual-publication approval flag: safe preflight only")
     required = ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN",
-                "TIKTOK_ACCESS_TOKEN", "TIKTOK_APP_AUDITED",
+                "TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN",
+                "TIKTOK_SECRET_ROTATOR_PAT", "TIKTOK_APP_AUDITED",
                 "TIKTOK_CREATOR_CONSENT", "YOUTUBE_PUBLIC_APPROVED")
     missing = [name for name in required if not e.get(name)]
     if missing or e.get("TIKTOK_APP_AUDITED") != "true" or e.get("TIKTOK_CREATOR_CONSENT") != "true" or e.get("YOUTUBE_PUBLIC_APPROVED") != "true":

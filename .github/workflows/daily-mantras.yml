@@ -1,10 +1,7 @@
 name: MANTRAS - Nepal Morning and Evening
 on:
-  schedule:
-    - cron: '0 5 * * *'
-      timezone: 'Asia/Kathmandu'
-    - cron: '0 18 * * *'
-      timezone: 'Asia/Kathmandu'
+  # LEGACY — manual preview only. Daily scheduling moved to dual-daily-publish.yml.
+  # Keeping this workflow scheduled would create two concurrent production paths.
   workflow_dispatch:
     inputs:
       mode:
