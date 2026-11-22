@@ -11,6 +11,7 @@ from pathlib import Path
 
 from .chant_gate import approve_recording, ChantRejected, audio_duration
 from .dual_automation import validate_assets, PublicationBlocked
+from PIL import Image, ImageStat
 from .quality import check_video
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,6 +44,20 @@ def normalize_catalog_item(item: dict) -> dict:
 def approved_catalog_item(item: dict, root: Path = ROOT) -> dict:
     item = normalize_catalog_item(item)
     img_hashes = validate_assets(item, root)
+    # Validate color/resolution BEFORE reserving a never-reused mantra.
+    for scene_file in item["scene_images"]:
+        image = root / scene_file
+        try:
+            with Image.open(image) as picture:
+                w, h = picture.size
+                if w < 1404 or h < 2496:
+                    raise PublicationBlocked(f"Original scene too small for 1080x1920: {scene_file}")
+                reduced = picture.convert("HSV").resize((90, 160))
+                saturation = ImageStat.Stat(reduced).mean[1]
+                if saturation < 24:
+                    raise PublicationBlocked(f"Rejected black-and-white scene: {scene_file}")
+        except (OSError, ValueError) as exc:
+            raise PublicationBlocked(f"Unreadable or invalid scene: {scene_file}") from exc
     scripture = {
         "id": item["id"], "title": item["title"], "reference": f'{item["source"]} {item["reference"]}',
         "lines": item["lines"], "meaning_lines": item["meaning_lines"]
