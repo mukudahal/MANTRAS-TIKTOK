@@ -1,0 +1,40 @@
+{
+  "_instruction": "Unapproved TEMPLATE. Do not set any approval flag to true without listening to the exact file and checking words and licensing. Replace null times with verified real cue boundaries.",
+  "mantra_id": "rigveda_7_59_12",
+  "audio_kind": "human_original",
+  "is_human_recitation": false,
+  "recording_listened_to": false,
+  "words_checked_by_human": false,
+  "pronunciation_checked_by_human": false,
+  "usage_rights_checked": false,
+  "no_time_stretch": true,
+  "speed_factor": 1,
+  "sha256": "",
+  "reviewer": "",
+  "reviewed_at": "",
+  "license_evidence": "",
+  "release_approved_by": "",
+  "release_approved_at": "",
+  "cues": [
+    {
+      "text": "ॐ त्र्यम्बकं यजामहे",
+      "start_seconds": null,
+      "end_seconds": null
+    },
+    {
+      "text": "सुगन्धिं पुष्टिवर्धनम् ।",
+      "start_seconds": null,
+      "end_seconds": null
+    },
+    {
+      "text": "उर्वारुकमिव बन्धनान्",
+      "start_seconds": null,
+      "end_seconds": null
+    },
+    {
+      "text": "मृत्योर्मुक्षीय मामृतात् ॥",
+      "start_seconds": null,
+      "end_seconds": null
+    }
+  ]
+}
