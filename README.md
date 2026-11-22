@@ -1,5 +1,23 @@
 # MANTRAS-TIKTOK 🕉️
 
+> **November 2026 status — dual-platform scheduler installed, publishing NOT LIVE.**
+> GitHub Actions now defines **05:00 and 18:00 Asia/Kathmandu**, with a shared
+> no-repeat mantra/image ledger, reviewed real-human chanting requirement,
+> official YouTube and TikTok upload clients, and fail-closed retries.
+> **No TikTok or YouTube account has been authorized in this repository** and
+> there are **zero fully prepared verse/scene/chant bundles**; therefore the
+> scheduled workflow deliberately does not post yet. Never enable public
+> publishing before connecting OAuth, verifying the asset bank and reviewing
+> one complete original-color MP4.
+
+**New automation:** [daily dual-posting workflow](.github/workflows/dual-daily-publish.yml),
+[detailed credential/content setup](docs/DUAL_POSTING_SETUP.md),
+[no-network daily safety tests](.github/workflows/dual-preflight-ci.yml).
+
+The legacy `daily-mantras.yml` is now **manual preview only**, avoiding two
+independent cron runners competing for the same mantra.
+
+
 A safety-first, zero-subscription prototype for two daily **unique Sanskrit mantra + Nepali explanation** vertical videos.
 
 **Repository state:** Production render pipeline, licensed-media download, duplicate-protection ledger, and timezone-aware GitHub Actions schedule are implemented. **TikTok autoposting is NOT activated.** Do not represent previews as published posts.
