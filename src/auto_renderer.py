@@ -12,7 +12,6 @@ from pathlib import Path
 from .chant_gate import approve_recording, ChantRejected, audio_duration
 from .dual_automation import validate_assets, PublicationBlocked
 from .quality import check_video
-from . import maha_v4_video as engine
 
 ROOT = Path(__file__).resolve().parents[1]
 NEEDED = (
@@ -67,6 +66,7 @@ def approved_catalog_item(item: dict, root: Path = ROOT) -> dict:
 
 def render_item(item: dict, output: Path, root: Path = ROOT) -> dict:
     """Production-video gate, no upload, and no new TTS provider expenses."""
+    from . import maha_v4_video as engine
     approved = approved_catalog_item(item, root)
     normalized = approved["mantra"]
     scripture = approved["scripture"]
