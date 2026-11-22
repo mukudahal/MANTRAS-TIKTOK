@@ -1,0 +1,37 @@
+name: Daily dual-publishing safety gate
+on:
+  push:
+    paths:
+      - 'src/dual_automation.py'
+      - 'src/dual_poster.py'
+      - 'src/auto_renderer.py'
+      - 'src/youtube_api.py'
+      - 'src/tiktok_api.py'
+      - 'src/tiktok_oauth.py'
+      - 'tests/test_dual_automation.py'
+      - 'tests/test_auto_production.py'
+      - 'tests/test_tiktok_oauth_rotation.py'
+      - '.github/workflows/dual-daily-publish.yml'
+      - '.github/workflows/dual-preflight-ci.yml'
+      - 'data/verified_mantras.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies needed for all new publishing gates
+        run: |
+          python -m pip install -r requirements.txt -r requirements-motion.txt -r requirements-publish.txt
+      - name: Run no-network automation unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Inspect content readiness WITHOUT credentials or uploads
+        env:
+          ENABLE_DUAL_PUBLICATION: 'false'
+        run: python -m src.dual_poster --mode preflight
