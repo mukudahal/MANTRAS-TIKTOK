@@ -1,0 +1,70 @@
+name: Maha V4 - reviewed human chant color motion preview ONLY
+on:
+  workflow_dispatch:
+    inputs:
+      preview_seconds:
+        description: 'Short preview seconds, e.g. 5 (leave blank for complete audio)'
+        required: false
+        type: string
+      narration:
+        description: 'human preferred; Sagar ONLY for explicitly approved private previews'
+        type: choice
+        options:
+          - human
+          - sagar-preview
+        default: human
+permissions:
+  contents: write
+concurrency:
+  group: maha-v4-preview-only
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ENABLE_TIKTOK_PUBLISH: 'false'
+      SAGAR_PREVIEW_PERMISSION: ${{ vars.SAGAR_PREVIEW_PERMISSION || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install exact free video tools
+        run: |
+          python -m pip install -r requirements.txt -r requirements-motion.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-core
+      - name: Verify authentic human recital and original scene assets
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from src.chant_gate import approve_recording
+          root = Path.cwd()
+          cfg = json.loads((root/'data/maha_v4_scripture.json').read_text())
+          result = approve_recording(root/cfg['chant_path'], root/cfg['chant_review_path'], cfg)
+          print('Chant human-reviewed:', result['reviewer'])
+          print('No TTS or time stretch in Sanskrit.')
+          PY
+      - name: Render PRIVATE MP4 only
+        env:
+          PREVIEW: ${{ inputs.preview_seconds }}
+          NARRATION: ${{ inputs.narration }}
+        run: |
+          mkdir -p output
+          if [ -n "$PREVIEW" ]; then
+            python -m src.maha_v4_video --narration-mode "$NARRATION" --preview-seconds "$PREVIEW"
+          else
+            python -m src.maha_v4_video --narration-mode "$NARRATION"
+          fi
+      - name: Save private MP4 as DRAFT Release instead of exhausted Actions artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          test -s output/mahamrityunjaya_v4_review.mp4
+          tag="maha-v4-review-${GITHUB_RUN_ID}"
+          gh release create "$tag" output/mahamrityunjaya_v4_review.mp4 output/mahamrityunjaya_v4_review.json \
+            --draft --title "Maha V4 human-reviewed - PRIVATE QA" \
+            --notes "Never posted to TikTok. Reviewer must approve video, chant and Nepali voice."
