@@ -1,0 +1,78 @@
+name: Mantras dual-platform daily 5AM and 6PM Nepal
+on:
+  schedule:
+    - cron: '0 5 * * *'
+      timezone: 'Asia/Kathmandu'
+    - cron: '0 18 * * *'
+      timezone: 'Asia/Kathmandu'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: ['preflight', 'scheduled']
+        default: preflight
+      slot:
+        type: choice
+        options: ['morning', 'evening']
+        default: morning
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mantra-single-immutable-publication-ledger
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ENABLE_DUAL_PUBLICATION: ${{ vars.ENABLE_DUAL_PUBLICATION || 'false' }}
+      TIKTOK_APP_AUDITED: ${{ vars.TIKTOK_APP_AUDITED || 'false' }}
+      TIKTOK_CREATOR_CONSENT: ${{ vars.TIKTOK_CREATOR_CONSENT || 'false' }}
+      YOUTUBE_PUBLIC_APPROVED: ${{ vars.YOUTUBE_PUBLIC_APPROVED || 'false' }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+      TIKTOK_SECRET_ROTATOR_PAT: ${{ secrets.TIKTOK_SECRET_ROTATOR_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install open-source audio/video and official platform clients
+        run: |
+          python -m pip install -r requirements.txt -r requirements-motion.txt -r requirements-publish.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-core
+      - name: Determine mode and exact Nepal-time slot
+        id: select
+        shell: bash
+        env:
+          SOURCE_CRON: ${{ github.event.schedule }}
+          MANUAL_MODE: ${{ inputs.mode }}
+          MANUAL_SLOT: ${{ inputs.slot }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            case "$SOURCE_CRON" in
+              '0 5 * * *') echo "slot=morning" >> "$GITHUB_OUTPUT" ;;
+              '0 18 * * *') echo "slot=evening" >> "$GITHUB_OUTPUT" ;;
+              *) echo "Unknown schedule; fail closed"; exit 1 ;;
+            esac
+            echo "mode=scheduled" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=${MANUAL_MODE:-preflight}" >> "$GITHUB_OUTPUT"
+            echo "slot=${MANUAL_SLOT:-morning}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check content, reserve once and post ONLY with approved credentials
+        env:
+          RUN_MODE: ${{ steps.select.outputs.mode }}
+          RUN_SLOT: ${{ steps.select.outputs.slot }}
+        run: python -m src.dual_poster --mode "$RUN_MODE" --slot "$RUN_SLOT"
