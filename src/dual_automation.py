@@ -117,6 +117,20 @@ def update_platform(
     return item
 
 
+def remember_remote_id(records: list[dict], slot_key: str, platform: str, remote_id: str) -> None:
+    """Persist platform upload ID before sending content, enabling reconciliation."""
+    if platform not in PLATFORMS or not remote_id:
+        raise PublicationBlocked("Valid platform and remote ID are required")
+    matches = [x for x in records if x.get("slot_key") == slot_key]
+    if len(matches) != 1:
+        raise PublicationBlocked("Cannot identify the upload reservation")
+    p = matches[0]["platforms"][platform]
+    if p["status"] != "in_flight" or p.get("remote_id"):
+        raise PublicationBlocked("Cannot reinitialize or replace a remote publication ID")
+    p["remote_id"] = remote_id
+    p["updated_at"] = datetime.now(timezone.utc).isoformat()
+
+
 def verify_release_settings(env: dict[str, str] | None = None) -> None:
     e = env if env is not None else os.environ
     if e.get("ENABLE_DUAL_PUBLICATION") != "true":

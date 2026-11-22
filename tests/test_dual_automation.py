@@ -5,7 +5,7 @@ from pathlib import Path
 
 from src.dual_automation import (
     slot_name, select_unique_candidate, reserve_slot, update_platform,
-    validate_assets, verify_release_settings, PublicationBlocked,
+    validate_assets, verify_release_settings, remember_remote_id, PublicationBlocked,
 )
 
 
@@ -61,6 +61,14 @@ class DualPostingTests(unittest.TestCase):
             update_platform(ledger, "2026-11-22:morning", "youtube", "in_flight")
         update_platform(ledger, "2026-11-22:morning", "youtube", "complete", remote_id="abc")
         self.assertEqual(ledger[0]["platforms"]["youtube"]["remote_id"], "abc")
+
+    def test_remember_tiktok_publish_id_once_before_upload(self):
+        ledger = reserve_slot([], "2026-11-22:morning", self.item("a"), ["f1", "f2"], [])
+        update_platform(ledger, "2026-11-22:morning", "tiktok", "in_flight")
+        remember_remote_id(ledger, "2026-11-22:morning", "tiktok", "pub-123")
+        self.assertEqual(ledger[0]["platforms"]["tiktok"]["remote_id"], "pub-123")
+        with self.assertRaises(PublicationBlocked):
+            remember_remote_id(ledger, "2026-11-22:morning", "tiktok", "new-id")
 
     def test_requires_explicit_publish_flags(self):
         with self.assertRaises(PublicationBlocked):
