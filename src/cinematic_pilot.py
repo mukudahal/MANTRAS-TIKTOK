@@ -18,11 +18,12 @@ import numpy as np
 import requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 import edge_tts
+from .voice import speak_nepali
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "samples" / "Gayatri_Cinematic_TikTok_Sample.mp4"
 CHANT_ASSET = ROOT / "assets" / "chanting" / "gayatri_mantra.ogg"
-REQUIRE_HUMAN_CHANT = False
+REQUIRE_HUMAN_CHANT = True
 W, H, FPS, SR = 1080, 1920, 30, 48000
 
 # Actual photographs published under the Unsplash License (attribution in README).
@@ -95,15 +96,11 @@ def write_speech(t):
     if human_file.is_file() and human_file.stat().st_size > 1000:
         chant = human_file
     else:
-        if REQUIRE_HUMAN_CHANT:
-            raise RuntimeError("Human Sanskrit chant audio is mandatory. Upload the licensed source audio to " + str(human_file))
-        chant_type = "neural Sanskrit reading — not Vedic tonal chanting"
-        asyncio.run(synthesize(MANTRA, chant, "hi-IN-MadhurNeural",
-                               rate="-23%", pitch="-5Hz"))
+        raise RuntimeError("Human Sanskrit chant audio is mandatory. Upload the licensed source audio to " + str(human_file))
     spoken_files = []
     for i, line in enumerate(EXPLANATION):
         p = t / f"nepali{i}.mp3"
-        asyncio.run(synthesize(line, p, "ne-NP-SagarNeural", rate="-8%", pitch="-3Hz"))
+        speak_nepali(line, p)
         spoken_files.append(p)
     def silence(seconds):
         return bytes(int(seconds * SR) * 4)
