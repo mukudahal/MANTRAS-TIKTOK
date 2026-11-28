@@ -110,10 +110,10 @@ def mix_music(voice: Path, music: Path | None, dest: Path) -> None:
     run("ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
         "-i", voice, "-stream_loop", "-1", "-i", music,
         "-filter_complex",
-        "[0:a]aformat=sample_rates=48000:channel_layouts=stereo[voice];"
+        "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[voice][vside];"
         f"[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.13,"
         f"afade=t=in:st=0:d=1,afade=t=out:st={fade_start:.3f}:d=1.4[bed];"
-        "[bed][voice]sidechaincompress=threshold=0.025:ratio=8:attack=20:release=450[duck];"
+        "[bed][vside]sidechaincompress=threshold=0.025:ratio=8:attack=20:release=450[duck];"
         "[voice][duck]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[out]",
         "-map", "[out]", "-c:a", "pcm_s16le", dest)
 
