@@ -88,12 +88,11 @@ def narration_timeline(
 
 async def _sagar_nepali(lines: list[str], folder: Path) -> list[Path]:
     """Natural-rate Nepali explanation ONLY, never Sanskrit chanting."""
-    import edge_tts
+    from .voice import speak_nepali
     files = []
     for index, text in enumerate(lines):
         path = folder / f"nepali_{index+1:02d}.mp3"
-        await edge_tts.Communicate(text, voice="ne-NP-SagarNeural", rate="+0%",
-                                   pitch="+0Hz").save(str(path))
+        await asyncio.to_thread(speak_nepali, text, path)
         if not path.is_file() or path.stat().st_size < 1200:
             raise RuntimeError(f"No Nepali narration for explanation {index+1}")
         files.append(path)
