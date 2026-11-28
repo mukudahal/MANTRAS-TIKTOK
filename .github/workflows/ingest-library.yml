@@ -1,0 +1,67 @@
+name: Ingest mantra library
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "prepare = process new files in incoming/ ; promote = add a reviewed mantra to the catalog"
+        type: choice
+        options: ['prepare', 'promote']
+        default: prepare
+      mantra_id:
+        description: "Mantra id (promote only), e.g. rigveda_3_62_10"
+        type: string
+        required: false
+      text_verified:
+        description: "I checked the verse text against its source (promote only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mantra-single-immutable-publication-ledger
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r requirements.txt
+      - name: Prepare new mantras
+        if: inputs.action == 'prepare'
+        run: python -m src.ingest prepare --clean
+      - name: Promote reviewed mantra
+        if: inputs.action == 'promote'
+        env:
+          MANTRA_ID: ${{ inputs.mantra_id }}
+          TEXT_VERIFIED: ${{ inputs.text_verified }}
+        run: |
+          test -n "$MANTRA_ID" || { echo "Enter the mantra id"; exit 1; }
+          if [ "$TEXT_VERIFIED" = "true" ]; then
+            python -m src.ingest promote "$MANTRA_ID" --text-verified
+          else
+            python -m src.ingest promote "$MANTRA_ID"
+          fi
+      - name: Save results to the repository
+        env:
+          ACTION: ${{ inputs.action }}
+          MANTRA_ID: ${{ inputs.mantra_id }}
+        run: |
+          mkdir -p incoming
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets data incoming
+          if git diff --cached --quiet; then
+            echo "Nothing new to save"
+          else
+            git commit -m "Library ingest: $ACTION $MANTRA_ID"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
