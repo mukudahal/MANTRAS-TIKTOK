@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/voice-sample.yml'
       - 'src/offline_voice.py'
+      - 'src/voice_routing.py'
+      - 'tests/test_voice_routing.py'
       - 'src/narration_plan.py'
       - 'scripts/prepare_nepali_voice.sh'
 permissions:
@@ -37,7 +39,7 @@ jobs:
           mkdir -p output/voice-review
           python -c 'from src.voice_sample import SAMPLE; print(SAMPLE)' > output/voice-review/script.txt
           for rate in 95 100; do
-            python -m src.offline_voice --script output/voice-review/script.txt \
+            python -m src.voice_routing --script output/voice-review/script.txt \
               --vits-repo output/nepali-voice-cache/vits --model-dir output/nepali-voice-cache \
               --rate "$rate" --pause-ms 350 --output "output/voice-review/vits-${rate}.wav" \
               --ssml "output/voice-review/vits-${rate}.ssml" | tee "output/voice-review/vits-${rate}.json"
