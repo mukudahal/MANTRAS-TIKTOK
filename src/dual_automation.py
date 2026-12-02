@@ -144,7 +144,7 @@ def verify_release_settings(env: dict[str, str] | None = None) -> None:
         raise PublicationBlocked("Cannot activate both public APIs: approved access/consent missing")
 
 
-def persist_json(records: list[dict], path: Path) -> None:
+def persist_json(records: list[dict] | dict, path: Path) -> None:
     import tempfile
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as f:

@@ -1,0 +1,1533 @@
+{
+  "version": 1,
+  "sources": {
+    "gita_gita": {
+      "work": "श्रीमद्भगवद्गीता",
+      "edition": "gita/gita Sanskrit JSON transcription, Git revision c6fce39595445768876ddbb8d1268a9c935e1d2b",
+      "attribution": "gita/gita contributors (digital transcription); Sanskrit independently checked verse by verse against Heritage IIT Kanpur",
+      "license": "Unlicense (digital transcription); ancient Sanskrit work",
+      "source_url": "https://github.com/gita/gita/blob/c6fce39595445768876ddbb8d1268a9c935e1d2b/data/verse.json",
+      "license_url": "https://github.com/gita/gita/blob/c6fce39595445768876ddbb8d1268a9c935e1d2b/LICENSE"
+    }
+  },
+  "entries": [
+    {
+      "id": "bhagavad_gita_2_13",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.13",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.13",
+      "title": "शरीरका अवस्था",
+      "sanskrit": "देहिनोऽस्मिन्यथा देहे कौमारं यौवनं जरा। तथा देहान्तरप्राप्तिर्धीरस्तत्र न मुह्यति ॥",
+      "iast": "dehino'sminyathā dehe kaumāraṃ yauvanaṃ jarā| tathā dehāntaraprāptirdhīrastatra na muhyati ||",
+      "lines": [
+        "देहिनोऽस्मिन्यथा देहे कौमारं यौवनं जरा।",
+        "तथा देहान्तरप्राप्तिर्धीरस्तत्र न मुह्यति ॥"
+      ],
+      "meaning_lines": [
+        "जसरी देहीले एउटै शरीरमा बाल्यकाल, युवावस्था र वृद्धावस्था अनुभव गर्छ,",
+        "त्यसरी नै उसले अर्को शरीर पाउँछ; धीर व्यक्ति यसमा भ्रमित हुँदैन।"
+      ],
+      "nepali_explanation": "जसरी देहीले एउटै शरीरमा बाल्यकाल, युवावस्था र वृद्धावस्था अनुभव गर्छ, त्यसरी नै उसले अर्को शरीर पाउँछ; धीर व्यक्ति यसमा भ्रमित हुँदैन।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_14",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.14",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.14",
+      "title": "सुखदुःखको अनित्यता",
+      "sanskrit": "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः। आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥",
+      "iast": "mātrāsparśāstu kaunteya śītoṣṇasukhaduḥkhadāḥ| āgamāpāyino'nityāstāṃstitikṣasva bhārata ||",
+      "lines": [
+        "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः।",
+        "आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥"
+      ],
+      "meaning_lines": [
+        "हे कुन्तीपुत्र, इन्द्रिय र विषयको सम्पर्कबाट चिसो, तातो, सुख र दुःखको अनुभव हुन्छ।",
+        "ती आउँछन् र जान्छन्, स्थायी हुँदैनन्; हे भरतवंशी, तिनलाई धैर्यले सहन गर।"
+      ],
+      "nepali_explanation": "हे कुन्तीपुत्र, इन्द्रिय र विषयको सम्पर्कबाट चिसो, तातो, सुख र दुःखको अनुभव हुन्छ। ती आउँछन् र जान्छन्, स्थायी हुँदैनन्; हे भरतवंशी, तिनलाई धैर्यले सहन गर।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_16",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.16",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.16",
+      "title": "सत् र असत्",
+      "sanskrit": "नासतो विद्यते भावो नाभावो विद्यते सतः। उभयोरपि दृष्टोऽन्तस्त्वनयोस्तत्त्वदर्शिभिः ॥",
+      "iast": "nāsato vidyate bhāvo nābhāvo vidyate sataḥ| ubhayorapi dṛṣṭo'ntastvanayostattvadarśibhiḥ ||",
+      "lines": [
+        "नासतो विद्यते भावो नाभावो विद्यते सतः।",
+        "उभयोरपि दृष्टोऽन्तस्त्वनयोस्तत्त्वदर्शिभिः ॥"
+      ],
+      "meaning_lines": [
+        "असत्को वास्तविक अस्तित्व हुँदैन र सत्को अभाव हुँदैन।",
+        "तत्त्वदर्शीहरूले यी दुवैको भेद देखेका छन्।"
+      ],
+      "nepali_explanation": "असत्को वास्तविक अस्तित्व हुँदैन र सत्को अभाव हुँदैन। तत्त्वदर्शीहरूले यी दुवैको भेद देखेका छन्।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "pending"
+    },
+    {
+      "id": "bhagavad_gita_2_20",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.20",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.20",
+      "title": "आत्माको अविनाशिता",
+      "sanskrit": "न जायते म्रियते वा कदाचिन्नायं भूत्वा भविता वा न भूयः। अजो नित्यः शाश्वतोऽयं पुराणो न हन्यते हन्यमाने शरीरे ॥",
+      "iast": "na jāyate mriyate vā kadācinnāyaṃ bhūtvā bhavitā vā na bhūyaḥ| ajo nityaḥ śāśvato'yaṃ purāṇo na hanyate hanyamāne śarīre ||",
+      "lines": [
+        "न जायते म्रियते वा कदाचिन्नायं भूत्वा भविता वा न भूयः।",
+        "अजो नित्यः शाश्वतोऽयं पुराणो न हन्यते हन्यमाने शरीरे ॥"
+      ],
+      "meaning_lines": [
+        "आत्मा कहिल्यै जन्मँदैन र मर्दैन; उत्पन्न भएर पछि अस्तित्व गुमाउने पनि होइन।",
+        "यो अजन्मा, नित्य, शाश्वत र पुरातन छ; शरीर मारिँदा पनि यो मारिँदैन।"
+      ],
+      "nepali_explanation": "आत्मा कहिल्यै जन्मँदैन र मर्दैन; उत्पन्न भएर पछि अस्तित्व गुमाउने पनि होइन। यो अजन्मा, नित्य, शाश्वत र पुरातन छ; शरीर मारिँदा पनि यो मारिँदैन।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_22",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.22",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.22",
+      "title": "पुरानो वस्त्रको दृष्टान्त",
+      "sanskrit": "वासांसि जीर्णानि यथा विहाय नवानि गृह्णाति नरोऽपराणि। तथा शरीराणि विहाय जीर्णान्यन्यानि संयाति नवानि देही ॥",
+      "iast": "vāsāṃsi jīrṇāni yathā vihāya navāni gṛhṇāti naro'parāṇi| tathā śarīrāṇi vihāya jīrṇānyanyāni saṃyāti navāni dehī ||",
+      "lines": [
+        "वासांसि जीर्णानि यथा विहाय नवानि गृह्णाति नरोऽपराणि।",
+        "तथा शरीराणि विहाय जीर्णान्यन्यानि संयाति नवानि देही ॥"
+      ],
+      "meaning_lines": [
+        "मानिसले जीर्ण वस्त्र छोडेर नयाँ वस्त्र लगाउँछ।",
+        "त्यसरी नै देहीले जीर्ण शरीर छोडेर नयाँ शरीर धारण गर्छ।"
+      ],
+      "nepali_explanation": "मानिसले जीर्ण वस्त्र छोडेर नयाँ वस्त्र लगाउँछ। त्यसरी नै देहीले जीर्ण शरीर छोडेर नयाँ शरीर धारण गर्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_23",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.23",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.23",
+      "title": "आत्मालाई छुन नसक्ने तत्त्व",
+      "sanskrit": "नैनं छिन्दन्ति शस्त्राणि नैनं दहति पावकः। न चैनं क्लेदयन्त्यापो न शोषयति मारुतः ॥",
+      "iast": "nainaṃ chindanti śastrāṇi nainaṃ dahati pāvakaḥ| na cainaṃ kledayantyāpo na śoṣayati mārutaḥ ||",
+      "lines": [
+        "नैनं छिन्दन्ति शस्त्राणि नैनं दहति पावकः।",
+        "न चैनं क्लेदयन्त्यापो न शोषयति मारुतः ॥"
+      ],
+      "meaning_lines": [
+        "हतियारले आत्मालाई काट्न र आगोले जलाउन सक्दैन।",
+        "पानीले यसलाई भिजाउन र हावाले सुकाउन सक्दैन।"
+      ],
+      "nepali_explanation": "हतियारले आत्मालाई काट्न र आगोले जलाउन सक्दैन। पानीले यसलाई भिजाउन र हावाले सुकाउन सक्दैन।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_27",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.27",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.27",
+      "title": "जन्म र मृत्यु",
+      "sanskrit": "जातस्य हि ध्रुवो मृत्युर्ध्रुवं जन्म मृतस्य च। तस्मादपरिहार्येऽर्थे न त्वं शोचितुमर्हसि ॥",
+      "iast": "jātasya hi dhruvo mṛtyurdhruvaṃ janma mṛtasya ca| tasmādaparihārye'rthe na tvaṃ śocitumarhasi ||",
+      "lines": [
+        "जातस्य हि ध्रुवो मृत्युर्ध्रुवं जन्म मृतस्य च।",
+        "तस्मादपरिहार्येऽर्थे न त्वं शोचितुमर्हसि ॥"
+      ],
+      "meaning_lines": [
+        "जन्मेकाको मृत्यु निश्चित छ र मरेकाको जन्म निश्चित छ।",
+        "त्यसैले टार्न नसकिने कुराका लागि शोक गर्नु उचित छैन।"
+      ],
+      "nepali_explanation": "जन्मेकाको मृत्यु निश्चित छ र मरेकाको जन्म निश्चित छ। त्यसैले टार्न नसकिने कुराका लागि शोक गर्नु उचित छैन।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_38",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.38",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.38",
+      "title": "लाभहानिमा समभाव",
+      "sanskrit": "सुखदुःखे समे कृत्वा लाभालाभौ जयाजयौ। ततो युद्धाय युज्यस्व नैवं पापमवाप्स्यसि ॥",
+      "iast": "sukhaduḥkhe same kṛtvā lābhālābhau jayājayau| tato yuddhāya yujyasva naivaṃ pāpamavāpsyasi ||",
+      "lines": [
+        "सुखदुःखे समे कृत्वा लाभालाभौ जयाजयौ।",
+        "ततो युद्धाय युज्यस्व नैवं पापमवाप्स्यसि ॥"
+      ],
+      "meaning_lines": [
+        "सुख र दुःख, लाभ र हानि, जय र पराजयलाई समान ठान।",
+        "त्यसपछि युद्धका लागि तयार होऊ; यसरी अघि बढ्दा तिमी पापको भागी हुनेछैनौ।"
+      ],
+      "nepali_explanation": "सुख र दुःख, लाभ र हानि, जय र पराजयलाई समान ठान। त्यसपछि युद्धका लागि तयार होऊ; यसरी अघि बढ्दा तिमी पापको भागी हुनेछैनौ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "pending"
+    },
+    {
+      "id": "bhagavad_gita_2_40",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.40",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.40",
+      "title": "सानो अभ्यासको महत्त्व",
+      "sanskrit": "नेहाभिक्रमनाशोऽस्ति प्रत्यवायो न विद्यते। स्वल्पमप्यस्य धर्मस्य त्रायते महतो भयात् ॥",
+      "iast": "nehābhikramanāśo'sti pratyavāyo na vidyate| svalpamapyasya dharmasya trāyate mahato bhayāt ||",
+      "lines": [
+        "नेहाभिक्रमनाशोऽस्ति प्रत्यवायो न विद्यते।",
+        "स्वल्पमप्यस्य धर्मस्य त्रायते महतो भयात् ॥"
+      ],
+      "meaning_lines": [
+        "यस साधनामा थालेको प्रयत्न खेर जाँदैन र उल्टो परिणामको दोष पनि लाग्दैन।",
+        "यस धर्मको थोरै अभ्यासले पनि ठूलो भयबाट जोगाउँछ।"
+      ],
+      "nepali_explanation": "यस साधनामा थालेको प्रयत्न खेर जाँदैन र उल्टो परिणामको दोष पनि लाग्दैन। यस धर्मको थोरै अभ्यासले पनि ठूलो भयबाट जोगाउँछ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_47",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.47",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.47",
+      "title": "कर्तव्य र फल",
+      "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
+      "iast": "karmaṇyevādhikāraste mā phaleṣu kadācana| mā karmaphalaheturbhūrmā te saṅgo'stvakarmaṇi ||",
+      "lines": [
+        "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।",
+        "मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥"
+      ],
+      "meaning_lines": [
+        "तिम्रो अधिकार कर्ममा छ, त्यसको फलमा कहिल्यै छैन।",
+        "कर्मको फललाई कर्म गर्ने हेतु नबनाऊ; कर्म नगर्नेतर्फ पनि आसक्त नहोऊ।"
+      ],
+      "nepali_explanation": "तिम्रो अधिकार कर्ममा छ, त्यसको फलमा कहिल्यै छैन। कर्मको फललाई कर्म गर्ने हेतु नबनाऊ; कर्म नगर्नेतर्फ पनि आसक्त नहोऊ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_48",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.48",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.48",
+      "title": "सफलता र असफलतामा समत्व",
+      "sanskrit": "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय। सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते ॥",
+      "iast": "yogasthaḥ kuru karmāṇi saṅgaṃ tyaktvā dhanañjaya| siddhyasiddhyoḥ samo bhūtvā samatvaṃ yoga ucyate ||",
+      "lines": [
+        "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय।",
+        "सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते ॥"
+      ],
+      "meaning_lines": [
+        "हे धनञ्जय, आसक्ति त्यागेर योगमा स्थित भई कर्म गर।",
+        "सफलता र असफलतामा समान रहनुलाई योग भनिन्छ।"
+      ],
+      "nepali_explanation": "हे धनञ्जय, आसक्ति त्यागेर योगमा स्थित भई कर्म गर। सफलता र असफलतामा समान रहनुलाई योग भनिन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_50",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.50",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.50",
+      "title": "कर्ममा कुशलता",
+      "sanskrit": "बुद्धियुक्तो जहातीह उभे सुकृतदुष्कृते। तस्माद्योगाय युज्यस्व योगः कर्मसु कौशलम् ॥",
+      "iast": "buddhiyukto jahātīha ubhe sukṛtaduṣkṛte| tasmādyogāya yujyasva yogaḥ karmasu kauśalam ||",
+      "lines": [
+        "बुद्धियुक्तो जहातीह उभे सुकृतदुष्कृते।",
+        "तस्माद्योगाय युज्यस्व योगः कर्मसु कौशलम् ॥"
+      ],
+      "meaning_lines": [
+        "समबुद्धि भएको व्यक्तिले यहीँ पुण्य र पाप दुवै त्याग्छ।",
+        "त्यसैले योगमा लाग; कर्ममा कुशल हुनु नै योग हो।"
+      ],
+      "nepali_explanation": "समबुद्धि भएको व्यक्तिले यहीँ पुण्य र पाप दुवै त्याग्छ। त्यसैले योगमा लाग; कर्ममा कुशल हुनु नै योग हो।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_56",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.56",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.56",
+      "title": "स्थिर बुद्धिको लक्षण",
+      "sanskrit": "दुःखेष्वनुद्विग्नमनाः सुखेषु विगतस्पृहः। वीतरागभयक्रोधः स्थितधीर्मुनिरुच्यते ॥",
+      "iast": "duḥkheṣvanudvignamanāḥ sukheṣu vigataspṛhaḥ| vītarāgabhayakrodhaḥ sthitadhīrmunirucyate ||",
+      "lines": [
+        "दुःखेष्वनुद्विग्नमनाः सुखेषु विगतस्पृहः।",
+        "वीतरागभयक्रोधः स्थितधीर्मुनिरुच्यते ॥"
+      ],
+      "meaning_lines": [
+        "दुःखमा जसको मन विचलित हुँदैन र सुखमा जसको लालसा रहँदैन,",
+        "र जसले आसक्ति, भय र क्रोध छोडेको छ, त्यस्तो मुनिलाई स्थिर बुद्धि भएको भनिन्छ।"
+      ],
+      "nepali_explanation": "दुःखमा जसको मन विचलित हुँदैन र सुखमा जसको लालसा रहँदैन, र जसले आसक्ति, भय र क्रोध छोडेको छ, त्यस्तो मुनिलाई स्थिर बुद्धि भएको भनिन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_57",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.57",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.57",
+      "title": "प्रिय र अप्रियमा विवेक",
+      "sanskrit": "यः सर्वत्रानभिस्नेहस्तत्तत्प्राप्य शुभाशुभम्। नाभिनन्दति न द्वेष्टि तस्य प्रज्ञा प्रतिष्ठिता ॥",
+      "iast": "yaḥ sarvatrānabhisnehastattatprāpya śubhāśubham| nābhinandati na dveṣṭi tasya prajñā pratiṣṭhitā ||",
+      "lines": [
+        "यः सर्वत्रानभिस्नेहस्तत्तत्प्राप्य शुभाशुभम्।",
+        "नाभिनन्दति न द्वेष्टि तस्य प्रज्ञा प्रतिष्ठिता ॥"
+      ],
+      "meaning_lines": [
+        "जो कुनै कुरामा टाँसिँदैन र शुभ वा अशुभ आइपर्दा पनि,",
+        "न हर्षित हुन्छ न द्वेष गर्छ, उसको प्रज्ञा स्थिर हुन्छ।"
+      ],
+      "nepali_explanation": "जो कुनै कुरामा टाँसिँदैन र शुभ वा अशुभ आइपर्दा पनि, न हर्षित हुन्छ न द्वेष गर्छ, उसको प्रज्ञा स्थिर हुन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_58",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.58",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.58",
+      "title": "कछुवाको दृष्टान्त",
+      "sanskrit": "यदा संहरते चायं कूर्मोऽङ्गानीव सर्वशः। इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य प्रज्ञा प्रतिष्ठिता ॥",
+      "iast": "yadā saṃharate cāyaṃ kūrmo'ṅgānīva sarvaśaḥ| indriyāṇīndriyārthebhyastasya prajñā pratiṣṭhitā ||",
+      "lines": [
+        "यदा संहरते चायं कूर्मोऽङ्गानीव सर्वशः।",
+        "इन्द्रियाणीन्द्रियार्थेभ्यस्तस्य प्रज्ञा प्रतिष्ठिता ॥"
+      ],
+      "meaning_lines": [
+        "कछुवाले आफ्ना अङ्ग चारैतिरबाट भित्र तानेझैँ,",
+        "जो आफ्ना इन्द्रियलाई विषयहरूबाट फर्काउँछ, उसको प्रज्ञा स्थिर हुन्छ।"
+      ],
+      "nepali_explanation": "कछुवाले आफ्ना अङ्ग चारैतिरबाट भित्र तानेझैँ, जो आफ्ना इन्द्रियलाई विषयहरूबाट फर्काउँछ, उसको प्रज्ञा स्थिर हुन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_62",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.62",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.62",
+      "title": "आसक्तिबाट क्रोधसम्म",
+      "sanskrit": "ध्यायतो विषयान्पुंसः सङ्गस्तेषूपजायते। सङ्गात् संजायते कामः कामात्क्रोधोऽभिजायते ॥",
+      "iast": "dhyāyato viṣayānpuṃsaḥ saṅgasteṣūpajāyate| saṅgāt saṃjāyate kāmaḥ kāmātkrodho'bhijāyate ||",
+      "lines": [
+        "ध्यायतो विषयान्पुंसः सङ्गस्तेषूपजायते।",
+        "सङ्गात् संजायते कामः कामात्क्रोधोऽभिजायते ॥"
+      ],
+      "meaning_lines": [
+        "विषयहरूको निरन्तर चिन्तन गर्दा तिनप्रति आसक्ति जन्मिन्छ।",
+        "आसक्तिबाट कामना र कामनाबाट क्रोध उत्पन्न हुन्छ।"
+      ],
+      "nepali_explanation": "विषयहरूको निरन्तर चिन्तन गर्दा तिनप्रति आसक्ति जन्मिन्छ। आसक्तिबाट कामना र कामनाबाट क्रोध उत्पन्न हुन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_63",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.63",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.63",
+      "title": "क्रोधबाट विवेकको विनाश",
+      "sanskrit": "क्रोधाद्भवति संमोहः संमोहात्स्मृतिविभ्रमः। स्मृतिभ्रंशाद् बुद्धिनाशो बुद्धिनाशात्प्रणश्यति ॥",
+      "iast": "krodhādbhavati saṃmohaḥ saṃmohātsmṛtivibhramaḥ| smṛtibhraṃśād buddhināśo buddhināśātpraṇaśyati ||",
+      "lines": [
+        "क्रोधाद्भवति संमोहः संमोहात्स्मृतिविभ्रमः।",
+        "स्मृतिभ्रंशाद् बुद्धिनाशो बुद्धिनाशात्प्रणश्यति ॥"
+      ],
+      "meaning_lines": [
+        "क्रोधबाट मोह जन्मिन्छ र मोहले स्मृति भ्रमित बनाउँछ।",
+        "स्मृति बिग्रिँदा बुद्धि नष्ट हुन्छ र बुद्धि नष्ट हुँदा मानिस पतन हुन्छ।"
+      ],
+      "nepali_explanation": "क्रोधबाट मोह जन्मिन्छ र मोहले स्मृति भ्रमित बनाउँछ। स्मृति बिग्रिँदा बुद्धि नष्ट हुन्छ र बुद्धि नष्ट हुँदा मानिस पतन हुन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_64",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.64",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.64",
+      "title": "संयमबाट प्रसन्नता",
+      "sanskrit": "रागद्वेषवियुक्तैस्तु विषयानिन्द्रियैश्चरन्। आत्मवश्यैर्विधेयात्मा प्रसादमधिगच्छति ॥",
+      "iast": "rāgadveṣaviyuktaistu viṣayānindriyaiścaran| ātmavaśyairvidheyātmā prasādamadhigacchati ||",
+      "lines": [
+        "रागद्वेषवियुक्तैस्तु विषयानिन्द्रियैश्चरन्।",
+        "आत्मवश्यैर्विधेयात्मा प्रसादमधिगच्छति ॥"
+      ],
+      "meaning_lines": [
+        "राग र द्वेषबाट मुक्त भई इन्द्रियलाई आफ्नो वशमा राख्ने व्यक्ति,",
+        "विषयहरूबीच रहँदा पनि मनको निर्मल प्रसन्नता प्राप्त गर्छ।"
+      ],
+      "nepali_explanation": "राग र द्वेषबाट मुक्त भई इन्द्रियलाई आफ्नो वशमा राख्ने व्यक्ति, विषयहरूबीच रहँदा पनि मनको निर्मल प्रसन्नता प्राप्त गर्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_65",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.65",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.65",
+      "title": "प्रसन्न मन र बुद्धि",
+      "sanskrit": "प्रसादे सर्वदुःखानां हानिरस्योपजायते। प्रसन्नचेतसो ह्याशु बुद्धिः पर्यवतिष्ठते ॥",
+      "iast": "prasāde sarvaduḥkhānāṃ hānirasyopajāyate| prasannacetaso hyāśu buddhiḥ paryavatiṣṭhate ||",
+      "lines": [
+        "प्रसादे सर्वदुःखानां हानिरस्योपजायते।",
+        "प्रसन्नचेतसो ह्याशु बुद्धिः पर्यवतिष्ठते ॥"
+      ],
+      "meaning_lines": [
+        "त्यो प्रसन्नता आएपछि उसका सबै दुःख हट्न थाल्छन्।",
+        "निर्मल मन भएको व्यक्तिको बुद्धि छिट्टै स्थिर हुन्छ।"
+      ],
+      "nepali_explanation": "त्यो प्रसन्नता आएपछि उसका सबै दुःख हट्न थाल्छन्। निर्मल मन भएको व्यक्तिको बुद्धि छिट्टै स्थिर हुन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_66",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.66",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.66",
+      "title": "शान्ति र सुखको सम्बन्ध",
+      "sanskrit": "नास्ति बुद्धिरयुक्तस्य न चायुक्तस्य भावना। न चाभावयतः शान्तिरशान्तस्य कुतः सुखम् ॥",
+      "iast": "nāsti buddhirayuktasya na cāyuktasya bhāvanā| na cābhāvayataḥ śāntiraśāntasya kutaḥ sukham ||",
+      "lines": [
+        "नास्ति बुद्धिरयुक्तस्य न चायुक्तस्य भावना।",
+        "न चाभावयतः शान्तिरशान्तस्य कुतः सुखम् ॥"
+      ],
+      "meaning_lines": [
+        "असंयमी व्यक्तिमा स्थिर बुद्धि हुँदैन; उसमा ध्यानशील भावना पनि रहँदैन।",
+        "भावना नभए शान्ति आउँदैन, र शान्ति नभए सुख कहाँबाट आउँछ?"
+      ],
+      "nepali_explanation": "असंयमी व्यक्तिमा स्थिर बुद्धि हुँदैन; उसमा ध्यानशील भावना पनि रहँदैन। भावना नभए शान्ति आउँदैन, र शान्ति नभए सुख कहाँबाट आउँछ?",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_70",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.70",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.70",
+      "title": "समुद्रको दृष्टान्त",
+      "sanskrit": "आपूर्यमाणमचलप्रतिष्ठं समुद्रमापः प्रविशन्ति यद्वत्। तद्वत्कामा यं प्रविशन्ति सर्वे स शान्तिमाप्नोति न कामकामी ॥",
+      "iast": "āpūryamāṇamacalapratiṣṭhaṃ samudramāpaḥ praviśanti yadvat| tadvatkāmā yaṃ praviśanti sarve sa śāntimāpnoti na kāmakāmī ||",
+      "lines": [
+        "आपूर्यमाणमचलप्रतिष्ठं समुद्रमापः प्रविशन्ति यद्वत्।",
+        "तद्वत्कामा यं प्रविशन्ति सर्वे स शान्तिमाप्नोति न कामकामी ॥"
+      ],
+      "meaning_lines": [
+        "चारैतिरबाट जल पस्दा पनि भरिएको समुद्र आफ्नो मर्यादामा अचल रहन्छ।",
+        "त्यसरी नै कामनाहरू आए पनि अचल रहने व्यक्तिले शान्ति पाउँछ; कामनाको पछि लाग्नेले पाउँदैन।"
+      ],
+      "nepali_explanation": "चारैतिरबाट जल पस्दा पनि भरिएको समुद्र आफ्नो मर्यादामा अचल रहन्छ। त्यसरी नै कामनाहरू आए पनि अचल रहने व्यक्तिले शान्ति पाउँछ; कामनाको पछि लाग्नेले पाउँदैन।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_71",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.71",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.71",
+      "title": "ममता र अहङ्कारको त्याग",
+      "sanskrit": "विहाय कामान्यः सर्वान्पुमांश्चरति निःस्पृहः। निर्ममो निरहंकारः स शांतिमधिगच्छति ॥",
+      "iast": "vihāya kāmānyaḥ sarvānpumāṃścarati niḥspṛhaḥ| nirmamo nirahaṃkāraḥ sa śāṃtimadhigacchati ||",
+      "lines": [
+        "विहाय कामान्यः सर्वान्पुमांश्चरति निःस्पृहः।",
+        "निर्ममो निरहंकारः स शांतिमधिगच्छति ॥"
+      ],
+      "meaning_lines": [
+        "जसले सबै कामना त्यागेर लालसारहित भई जीवन बिताउँछ,",
+        "र जो ममता र अहङ्कारबाट मुक्त छ, उसले शान्ति प्राप्त गर्छ।"
+      ],
+      "nepali_explanation": "जसले सबै कामना त्यागेर लालसारहित भई जीवन बिताउँछ, र जो ममता र अहङ्कारबाट मुक्त छ, उसले शान्ति प्राप्त गर्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_3_5",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "3.5",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/3.5",
+      "title": "कर्मबाट पूर्ण विराम असम्भव",
+      "sanskrit": "न हि कश्चित्क्षणमपि जातु तिष्ठत्यकर्मकृत्। कार्यते ह्यवशः कर्म सर्वः प्रकृतिजैर्गुणैः ॥",
+      "iast": "na hi kaścitkṣaṇamapi jātu tiṣṭhatyakarmakṛt| kāryate hyavaśaḥ karma sarvaḥ prakṛtijairguṇaiḥ ||",
+      "lines": [
+        "न हि कश्चित्क्षणमपि जातु तिष्ठत्यकर्मकृत्।",
+        "कार्यते ह्यवशः कर्म सर्वः प्रकृतिजैर्गुणैः ॥"
+      ],
+      "meaning_lines": [
+        "कोही पनि एक क्षणसमेत पूर्ण रूपमा कर्म नगरी रहन सक्दैन।",
+        "प्रकृतिबाट उत्पन्न गुणहरूले सबैलाई आफ्नै वशमा कर्म गराउँछन्।"
+      ],
+      "nepali_explanation": "कोही पनि एक क्षणसमेत पूर्ण रूपमा कर्म नगरी रहन सक्दैन। प्रकृतिबाट उत्पन्न गुणहरूले सबैलाई आफ्नै वशमा कर्म गराउँछन्।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_3_8",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "3.8",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/3.8",
+      "title": "नियत कर्म",
+      "sanskrit": "नियतं कुरु कर्म त्वं कर्म ज्यायो ह्यकर्मणः। शरीरयात्रापि च ते न प्रसिद्ध्येदकर्मणः ॥",
+      "iast": "niyataṃ kuru karma tvaṃ karma jyāyo hyakarmaṇaḥ| śarīrayātrāpi ca te na prasiddhyedakarmaṇaḥ ||",
+      "lines": [
+        "नियतं कुरु कर्म त्वं कर्म ज्यायो ह्यकर्मणः।",
+        "शरीरयात्रापि च ते न प्रसिद्ध्येदकर्मणः ॥"
+      ],
+      "meaning_lines": [
+        "आफूले गर्नुपर्ने कर्म गर; कर्म नगरी बस्नुभन्दा कर्म गर्नु श्रेष्ठ छ।",
+        "कर्म नगरी बस्दा आफ्नै शरीर धान्न पनि सकिँदैन।"
+      ],
+      "nepali_explanation": "आफूले गर्नुपर्ने कर्म गर; कर्म नगरी बस्नुभन्दा कर्म गर्नु श्रेष्ठ छ। कर्म नगरी बस्दा आफ्नै शरीर धान्न पनि सकिँदैन।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_3_19",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "3.19",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/3.19",
+      "title": "आसक्तिरहित कर्म",
+      "sanskrit": "तस्मादसक्तः सततं कार्यं कर्म समाचर। असक्तो ह्याचरन्कर्म परमाप्नोति पूरुषः ॥",
+      "iast": "tasmādasaktaḥ satataṃ kāryaṃ karma samācara| asakto hyācarankarma paramāpnoti pūruṣaḥ ||",
+      "lines": [
+        "तस्मादसक्तः सततं कार्यं कर्म समाचर।",
+        "असक्तो ह्याचरन्कर्म परमाप्नोति पूरुषः ॥"
+      ],
+      "meaning_lines": [
+        "त्यसैले गर्नुपर्ने कर्म सधैँ आसक्तिरहित भएर गर।",
+        "आसक्तिविना कर्म गर्ने मानिस परम लक्ष्यमा पुग्छ।"
+      ],
+      "nepali_explanation": "त्यसैले गर्नुपर्ने कर्म सधैँ आसक्तिरहित भएर गर। आसक्तिविना कर्म गर्ने मानिस परम लक्ष्यमा पुग्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_3_20",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "3.20",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/3.20",
+      "title": "जनकको उदाहरण",
+      "sanskrit": "कर्मणैव हि संसिद्धिमास्थिता जनकादयः। लोकसंग्रहमेवापि संपश्यन्कर्तुमर्हसि ॥",
+      "iast": "karmaṇaiva hi saṃsiddhimāsthitā janakādayaḥ| lokasaṃgrahamevāpi saṃpaśyankartumarhasi ||",
+      "lines": [
+        "कर्मणैव हि संसिद्धिमास्थिता जनकादयः।",
+        "लोकसंग्रहमेवापि संपश्यन्कर्तुमर्हसि ॥"
+      ],
+      "meaning_lines": [
+        "जनकजस्ता व्यक्तिहरूले कर्मद्वारै सिद्धि पाए।",
+        "लोकको हित र व्यवस्था जोगाउने दृष्टिले पनि तिमीले कर्म गर्नुपर्छ।"
+      ],
+      "nepali_explanation": "जनकजस्ता व्यक्तिहरूले कर्मद्वारै सिद्धि पाए। लोकको हित र व्यवस्था जोगाउने दृष्टिले पनि तिमीले कर्म गर्नुपर्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_3_21",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "3.21",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/3.21",
+      "title": "आचरणको उदाहरण",
+      "sanskrit": "यद्यदाचरति श्रेष्ठस्तत्तदेवेतरो जनः। स यत्प्रमाणं कुरुते लोकस्तदनुवर्तते ॥",
+      "iast": "yadyadācarati śreṣṭhastattadevetaro janaḥ| sa yatpramāṇaṃ kurute lokastadanuvartate ||",
+      "lines": [
+        "यद्यदाचरति श्रेष्ठस्तत्तदेवेतरो जनः।",
+        "स यत्प्रमाणं कुरुते लोकस्तदनुवर्तते ॥"
+      ],
+      "meaning_lines": [
+        "श्रेष्ठ व्यक्तिले जस्तो काम गर्छ, अरू मानिस पनि त्यस्तै गर्छन्।",
+        "उसले जे मानक बनाउँछ, संसारले त्यसैलाई पछ्याउँछ।"
+      ],
+      "nepali_explanation": "श्रेष्ठ व्यक्तिले जस्तो काम गर्छ, अरू मानिस पनि त्यस्तै गर्छन्। उसले जे मानक बनाउँछ, संसारले त्यसैलाई पछ्याउँछ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_3_27",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "3.27",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/3.27",
+      "title": "प्रकृतिका गुण र कर्तापन",
+      "sanskrit": "प्रकृतेः क्रियमाणानि गुणैः कर्माणि सर्वशः। अहङ्कारविमूढात्मा कर्ताऽहमिति मन्यते ॥",
+      "iast": "prakṛteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśaḥ| ahaṅkāravimūḍhātmā kartā'hamiti manyate ||",
+      "lines": [
+        "प्रकृतेः क्रियमाणानि गुणैः कर्माणि सर्वशः।",
+        "अहङ्कारविमूढात्मा कर्ताऽहमिति मन्यते ॥"
+      ],
+      "meaning_lines": [
+        "सबै कर्म प्रकृतिका गुणहरूले सम्पन्न गर्छन्।",
+        "अहङ्कारले भ्रमित भएको व्यक्तिले भने आफूलाई नै कर्ता ठान्छ।"
+      ],
+      "nepali_explanation": "सबै कर्म प्रकृतिका गुणहरूले सम्पन्न गर्छन्। अहङ्कारले भ्रमित भएको व्यक्तिले भने आफूलाई नै कर्ता ठान्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_3_30",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "3.30",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/3.30",
+      "title": "कर्म समर्पण",
+      "sanskrit": "मयि सर्वाणि कर्माणि संन्यस्याध्यात्मचेतसा। निराशीर्निर्ममो भूत्वा युध्यस्व विगतज्वरः ॥",
+      "iast": "mayi sarvāṇi karmāṇi saṃnyasyādhyātmacetasā| nirāśīrnirmamo bhūtvā yudhyasva vigatajvaraḥ ||",
+      "lines": [
+        "मयि सर्वाणि कर्माणि संन्यस्याध्यात्मचेतसा।",
+        "निराशीर्निर्ममो भूत्वा युध्यस्व विगतज्वरः ॥"
+      ],
+      "meaning_lines": [
+        "सबै कर्म मलाई समर्पण गरेर मनलाई आध्यात्मिक विवेकमा टिकाऊ।",
+        "आशा र ममत्व छोडेर मनको सन्तापबाट मुक्त भई युद्ध गर।"
+      ],
+      "nepali_explanation": "सबै कर्म मलाई समर्पण गरेर मनलाई आध्यात्मिक विवेकमा टिकाऊ। आशा र ममत्व छोडेर मनको सन्तापबाट मुक्त भई युद्ध गर।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "pending"
+    },
+    {
+      "id": "bhagavad_gita_3_34",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "3.34",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/3.34",
+      "title": "राग र द्वेषका बाधा",
+      "sanskrit": "इन्द्रियस्येन्द्रियस्यार्थे रागद्वेषौ व्यवस्थितौ। तयोर्न वशमागच्छेत्तौ ह्यस्य परिपन्थिनौ ॥",
+      "iast": "indriyasyendriyasyārthe rāgadveṣau vyavasthitau| tayorna vaśamāgacchettau hyasya paripanthinau ||",
+      "lines": [
+        "इन्द्रियस्येन्द्रियस्यार्थे रागद्वेषौ व्यवस्थितौ।",
+        "तयोर्न वशमागच्छेत्तौ ह्यस्य परिपन्थिनौ ॥"
+      ],
+      "meaning_lines": [
+        "हरेक इन्द्रियको विषयमा आकर्षण र विकर्षण बसिरहेका हुन्छन्।",
+        "ती दुवै मार्गका बाधा हुन्, त्यसैले तिनको वशमा नपर।"
+      ],
+      "nepali_explanation": "हरेक इन्द्रियको विषयमा आकर्षण र विकर्षण बसिरहेका हुन्छन्। ती दुवै मार्गका बाधा हुन्, त्यसैले तिनको वशमा नपर।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_3_35",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "3.35",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/3.35",
+      "title": "आफ्नो धर्मको महत्त्व",
+      "sanskrit": "श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात्। स्वधर्मे निधनं श्रेयः परधर्मो भयावहः ॥",
+      "iast": "śreyānsvadharmo viguṇaḥ paradharmātsvanuṣṭhitāt| svadharme nidhanaṃ śreyaḥ paradharmo bhayāvahaḥ ||",
+      "lines": [
+        "श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात्।",
+        "स्वधर्मे निधनं श्रेयः परधर्मो भयावहः ॥"
+      ],
+      "meaning_lines": [
+        "अरूको धर्म राम्रोसँग निभाउनुभन्दा आफ्नै धर्म अपूर्ण रूपमा निभाउनु श्रेष्ठ छ।",
+        "आफ्नो धर्ममा मृत्यु पनि श्रेयस्कर छ; अरूको धर्म भय ल्याउने हुन्छ।"
+      ],
+      "nepali_explanation": "अरूको धर्म राम्रोसँग निभाउनुभन्दा आफ्नै धर्म अपूर्ण रूपमा निभाउनु श्रेष्ठ छ। आफ्नो धर्ममा मृत्यु पनि श्रेयस्कर छ; अरूको धर्म भय ल्याउने हुन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "pending"
+    },
+    {
+      "id": "bhagavad_gita_3_37",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "3.37",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/3.37",
+      "title": "कामना र क्रोध",
+      "sanskrit": "श्री भगवानुवाच काम एष क्रोध एष रजोगुणसमुद्भवः। महाशनो महापाप्मा विद्ध्येनमिह वैरिणम् ॥",
+      "iast": "śrī bhagavānuvāca kāma eṣa krodha eṣa rajoguṇasamudbhavaḥ| mahāśano mahāpāpmā viddhyenamiha vairiṇam ||",
+      "lines": [
+        "श्री भगवानुवाच काम एष क्रोध एष रजोगुणसमुद्भवः।",
+        "महाशनो महापाप्मा विद्ध्येनमिह वैरिणम् ॥"
+      ],
+      "meaning_lines": [
+        "यो कामना हो, यो क्रोध हो; यी रजोगुणबाट उत्पन्न हुन्छन्।",
+        "यो अतृप्त र ठूलो पापको कारण हो; यसलाई यहाँ आफ्नो शत्रु ठान।"
+      ],
+      "nepali_explanation": "यो कामना हो, यो क्रोध हो; यी रजोगुणबाट उत्पन्न हुन्छन्। यो अतृप्त र ठूलो पापको कारण हो; यसलाई यहाँ आफ्नो शत्रु ठान।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_3_43",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "3.43",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/3.43",
+      "title": "कामनामाथि विजय",
+      "sanskrit": "एवं बुद्धेः परं बुद्ध्वा संस्तभ्यात्मानमात्मना। जहि शत्रुं महाबाहो कामरूपं दुरासदम् ॥",
+      "iast": "evaṃ buddheḥ paraṃ buddhvā saṃstabhyātmānamātmanā| jahi śatruṃ mahābāho kāmarūpaṃ durāsadam ||",
+      "lines": [
+        "एवं बुद्धेः परं बुद्ध्वा संस्तभ्यात्मानमात्मना।",
+        "जहि शत्रुं महाबाहो कामरूपं दुरासदम् ॥"
+      ],
+      "meaning_lines": [
+        "बुद्धिभन्दा पर रहेको आत्मालाई बुझेर आफूलाई आत्मबलले स्थिर गर।",
+        "हे महाबाहु, जित्न कठिन कामनारूपी शत्रुलाई परास्त गर।"
+      ],
+      "nepali_explanation": "बुद्धिभन्दा पर रहेको आत्मालाई बुझेर आफूलाई आत्मबलले स्थिर गर। हे महाबाहु, जित्न कठिन कामनारूपी शत्रुलाई परास्त गर।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_4_7",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "4.7",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/4.7",
+      "title": "धर्मको ह्रास हुँदा",
+      "sanskrit": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत। अभ्युत्थानमधर्मस्य तदाऽऽत्मानं सृजाम्यहम् ॥",
+      "iast": "yadā yadā hi dharmasya glānirbhavati bhārata| abhyutthānamadharmasya tadā''tmānaṃ sṛjāmyaham ||",
+      "lines": [
+        "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।",
+        "अभ्युत्थानमधर्मस्य तदाऽऽत्मानं सृजाम्यहम् ॥"
+      ],
+      "meaning_lines": [
+        "हे भारत, जबजब धर्मको ह्रास हुन्छ,",
+        "र अधर्म बढ्छ, तबतब म आफूलाई प्रकट गर्छु।"
+      ],
+      "nepali_explanation": "हे भारत, जबजब धर्मको ह्रास हुन्छ, र अधर्म बढ्छ, तबतब म आफूलाई प्रकट गर्छु।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_4_8",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "4.8",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/4.8",
+      "title": "धर्मको पुनःस्थापना",
+      "sanskrit": "परित्राणाय साधूनां विनाशाय च दुष्कृताम्। धर्मसंस्थापनार्थाय संभवामि युगे युगे ॥",
+      "iast": "paritrāṇāya sādhūnāṃ vināśāya ca duṣkṛtām| dharmasaṃsthāpanārthāya saṃbhavāmi yuge yuge ||",
+      "lines": [
+        "परित्राणाय साधूनां विनाशाय च दुष्कृताम्।",
+        "धर्मसंस्थापनार्थाय संभवामि युगे युगे ॥"
+      ],
+      "meaning_lines": [
+        "सज्जनहरूको रक्षा गर्न र दुष्कर्म गर्नेहरूको विनाश गर्न,",
+        "र धर्म पुनःस्थापित गर्न म युगयुगमा प्रकट हुन्छु।"
+      ],
+      "nepali_explanation": "सज्जनहरूको रक्षा गर्न र दुष्कर्म गर्नेहरूको विनाश गर्न, र धर्म पुनःस्थापित गर्न म युगयुगमा प्रकट हुन्छु।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_4_18",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "4.18",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/4.18",
+      "title": "कर्म र अकर्मको दृष्टि",
+      "sanskrit": "कर्मण्यकर्म यः पश्येदकर्मणि च कर्म यः। स बुद्धिमान् मनुष्येषु स युक्तः कृत्स्नकर्मकृत् ॥",
+      "iast": "karmaṇyakarma yaḥ paśyedakarmaṇi ca karma yaḥ| sa buddhimān manuṣyeṣu sa yuktaḥ kṛtsnakarmakṛt ||",
+      "lines": [
+        "कर्मण्यकर्म यः पश्येदकर्मणि च कर्म यः।",
+        "स बुद्धिमान् मनुष्येषु स युक्तः कृत्स्नकर्मकृत् ॥"
+      ],
+      "meaning_lines": [
+        "जसले कर्ममा अकर्म र अकर्ममा कर्म देख्छ,",
+        "उही मानिसहरूमा बुद्धिमान् हो; ऊ योगयुक्त छ र कर्म पूरा गर्ने व्यक्ति हो।"
+      ],
+      "nepali_explanation": "जसले कर्ममा अकर्म र अकर्ममा कर्म देख्छ, उही मानिसहरूमा बुद्धिमान् हो; ऊ योगयुक्त छ र कर्म पूरा गर्ने व्यक्ति हो।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "pending"
+    },
+    {
+      "id": "bhagavad_gita_4_23",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "4.23",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/4.23",
+      "title": "यज्ञभावले गरिने कर्म",
+      "sanskrit": "गतसङ्गस्य मुक्तस्य ज्ञानावस्थितचेतसः। यज्ञायाचरतः कर्म समग्रं प्रविलीयते ॥",
+      "iast": "gatasaṅgasya muktasya jñānāvasthitacetasaḥ| yajñāyācarataḥ karma samagraṃ pravilīyate ||",
+      "lines": [
+        "गतसङ्गस्य मुक्तस्य ज्ञानावस्थितचेतसः।",
+        "यज्ञायाचरतः कर्म समग्रं प्रविलीयते ॥"
+      ],
+      "meaning_lines": [
+        "जसको आसक्ति हराएको छ, जो मुक्त छ र जसको चित्त ज्ञानमा स्थित छ,",
+        "त्यसले यज्ञभावले गरेको सम्पूर्ण कर्म विलीन हुन्छ।"
+      ],
+      "nepali_explanation": "जसको आसक्ति हराएको छ, जो मुक्त छ र जसको चित्त ज्ञानमा स्थित छ, त्यसले यज्ञभावले गरेको सम्पूर्ण कर्म विलीन हुन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_4_24",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "4.24",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/4.24",
+      "title": "यज्ञमा ब्रह्मदृष्टि",
+      "sanskrit": "ब्रह्मार्पणं ब्रह्महविर्ब्रह्माग्नौ ब्रह्मणा हुतम्। ब्रह्मैव तेन गन्तव्यं ब्रह्मकर्मसमाधिना ॥",
+      "iast": "brahmārpaṇaṃ brahmahavirbrahmāgnau brahmaṇā hutam| brahmaiva tena gantavyaṃ brahmakarmasamādhinā ||",
+      "lines": [
+        "ब्रह्मार्पणं ब्रह्महविर्ब्रह्माग्नौ ब्रह्मणा हुतम्।",
+        "ब्रह्मैव तेन गन्तव्यं ब्रह्मकर्मसमाधिना ॥"
+      ],
+      "meaning_lines": [
+        "अर्पण पनि ब्रह्म हो, हवि पनि ब्रह्म हो र ब्रह्मरूपी अग्निमा ब्रह्मद्वारै आहुति दिइन्छ।",
+        "कर्मलाई ब्रह्ममा एकाग्र गरेर गर्ने व्यक्तिको प्राप्तव्य पनि ब्रह्म नै हो।"
+      ],
+      "nepali_explanation": "अर्पण पनि ब्रह्म हो, हवि पनि ब्रह्म हो र ब्रह्मरूपी अग्निमा ब्रह्मद्वारै आहुति दिइन्छ। कर्मलाई ब्रह्ममा एकाग्र गरेर गर्ने व्यक्तिको प्राप्तव्य पनि ब्रह्म नै हो।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "pending"
+    },
+    {
+      "id": "bhagavad_gita_4_33",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "4.33",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/4.33",
+      "title": "ज्ञानयज्ञको महत्त्व",
+      "sanskrit": "श्रेयान्द्रव्यमयाद्यज्ञाज्ज्ञानयज्ञः परन्तप। सर्वं कर्माखिलं पार्थ ज्ञाने परिसमाप्यते ॥",
+      "iast": "śreyāndravyamayādyajñājjñānayajñaḥ parantapa| sarvaṃ karmākhilaṃ pārtha jñāne parisamāpyate ||",
+      "lines": [
+        "श्रेयान्द्रव्यमयाद्यज्ञाज्ज्ञानयज्ञः परन्तप।",
+        "सर्वं कर्माखिलं पार्थ ज्ञाने परिसमाप्यते ॥"
+      ],
+      "meaning_lines": [
+        "हे परन्तप, द्रव्यको यज्ञभन्दा ज्ञानको यज्ञ श्रेष्ठ छ।",
+        "हे पार्थ, सबै कर्म अन्ततः ज्ञानमै पूर्ण हुन्छन्।"
+      ],
+      "nepali_explanation": "हे परन्तप, द्रव्यको यज्ञभन्दा ज्ञानको यज्ञ श्रेष्ठ छ। हे पार्थ, सबै कर्म अन्ततः ज्ञानमै पूर्ण हुन्छन्।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_4_34",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "4.34",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/4.34",
+      "title": "ज्ञान प्राप्त गर्ने उपाय",
+      "sanskrit": "तद्विद्धि प्रणिपातेन परिप्रश्नेन सेवया। उपदेक्ष्यन्ति ते ज्ञानं ज्ञानिनस्तत्त्वदर्शिनः ॥",
+      "iast": "tadviddhi praṇipātena paripraśnena sevayā| upadekṣyanti te jñānaṃ jñāninastattvadarśinaḥ ||",
+      "lines": [
+        "तद्विद्धि प्रणिपातेन परिप्रश्नेन सेवया।",
+        "उपदेक्ष्यन्ति ते ज्ञानं ज्ञानिनस्तत्त्वदर्शिनः ॥"
+      ],
+      "meaning_lines": [
+        "नम्र प्रणाम, जिज्ञासापूर्वक प्रश्न र सेवाबाट त्यो ज्ञान बुझ।",
+        "तत्त्व देखेका ज्ञानीहरूले तिमीलाई ज्ञानको उपदेश दिनेछन्।"
+      ],
+      "nepali_explanation": "नम्र प्रणाम, जिज्ञासापूर्वक प्रश्न र सेवाबाट त्यो ज्ञान बुझ। तत्त्व देखेका ज्ञानीहरूले तिमीलाई ज्ञानको उपदेश दिनेछन्।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_4_38",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "4.38",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/4.38",
+      "title": "ज्ञानको पवित्रता",
+      "sanskrit": "न हि ज्ञानेन सदृशं पवित्रमिह विद्यते। तत्स्वयं योगसंसिद्धः कालेनात्मनि विन्दति ॥",
+      "iast": "na hi jñānena sadṛśaṃ pavitramiha vidyate| tatsvayaṃ yogasaṃsiddhaḥ kālenātmani vindati ||",
+      "lines": [
+        "न हि ज्ञानेन सदृशं पवित्रमिह विद्यते।",
+        "तत्स्वयं योगसंसिद्धः कालेनात्मनि विन्दति ॥"
+      ],
+      "meaning_lines": [
+        "यस संसारमा ज्ञानजत्तिकै पवित्र अरू केही छैन।",
+        "योगमा सिद्ध भएको व्यक्तिले समयसँगै त्यो ज्ञान आफैँभित्र पाउँछ।"
+      ],
+      "nepali_explanation": "यस संसारमा ज्ञानजत्तिकै पवित्र अरू केही छैन। योगमा सिद्ध भएको व्यक्तिले समयसँगै त्यो ज्ञान आफैँभित्र पाउँछ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_4_39",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "4.39",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/4.39",
+      "title": "श्रद्धा र संयमबाट ज्ञान",
+      "sanskrit": "श्रद्धावाँल्लभते ज्ञानं तत्परः संयतेन्द्रियः। ज्ञानं लब्ध्वा परां शान्तिमचिरेणाधिगच्छति ॥",
+      "iast": "śraddhāvā~llabhate jñānaṃ tatparaḥ saṃyatendriyaḥ| jñānaṃ labdhvā parāṃ śāntimacireṇādhigacchati ||",
+      "lines": [
+        "श्रद्धावाँल्लभते ज्ञानं तत्परः संयतेन्द्रियः।",
+        "ज्ञानं लब्ध्वा परां शान्तिमचिरेणाधिगच्छति ॥"
+      ],
+      "meaning_lines": [
+        "श्रद्धावान्, ज्ञानमा समर्पित र इन्द्रियसंयमी व्यक्तिले ज्ञान पाउँछ।",
+        "ज्ञान पाएपछि ऊ चाँडै परम शान्तिमा पुग्छ।"
+      ],
+      "nepali_explanation": "श्रद्धावान्, ज्ञानमा समर्पित र इन्द्रियसंयमी व्यक्तिले ज्ञान पाउँछ। ज्ञान पाएपछि ऊ चाँडै परम शान्तिमा पुग्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_5_7",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "5.7",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/5.7",
+      "title": "कर्म गर्दा निर्लिप्तता",
+      "sanskrit": "योगयुक्तो विशुद्धात्मा विजितात्मा जितेन्द्रियः। सर्वभूतात्मभूतात्मा कुर्वन्नपि न लिप्यते ॥",
+      "iast": "yogayukto viśuddhātmā vijitātmā jitendriyaḥ| sarvabhūtātmabhūtātmā kurvannapi na lipyate ||",
+      "lines": [
+        "योगयुक्तो विशुद्धात्मा विजितात्मा जितेन्द्रियः।",
+        "सर्वभूतात्मभूतात्मा कुर्वन्नपि न लिप्यते ॥"
+      ],
+      "meaning_lines": [
+        "योगमा स्थिर, शुद्ध मनको र इन्द्रिय तथा आफूलाई जितेको व्यक्ति,",
+        "सबै प्राणीमा आफ्नै आत्मा देख्छ; कर्म गर्दै पनि ऊ त्यसमा लिप्त हुँदैन।"
+      ],
+      "nepali_explanation": "योगमा स्थिर, शुद्ध मनको र इन्द्रिय तथा आफूलाई जितेको व्यक्ति, सबै प्राणीमा आफ्नै आत्मा देख्छ; कर्म गर्दै पनि ऊ त्यसमा लिप्त हुँदैन।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_5_10",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "5.10",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/5.10",
+      "title": "कमलको पातको दृष्टान्त",
+      "sanskrit": "ब्रह्मण्याधाय कर्माणि सङ्गं त्यक्त्वा करोति यः। लिप्यते न स पापेन पद्मपत्रमिवाम्भसा ॥",
+      "iast": "brahmaṇyādhāya karmāṇi saṅgaṃ tyaktvā karoti yaḥ| lipyate na sa pāpena padmapatramivāmbhasā ||",
+      "lines": [
+        "ब्रह्मण्याधाय कर्माणि सङ्गं त्यक्त्वा करोति यः।",
+        "लिप्यते न स पापेन पद्मपत्रमिवाम्भसा ॥"
+      ],
+      "meaning_lines": [
+        "जो आफ्ना कर्म ब्रह्ममा अर्पण गरेर र आसक्ति छोडेर काम गर्छ,",
+        "ऊ पापबाट त्यसरी अलिप्त रहन्छ जसरी कमलको पात पानीबाट अलिप्त रहन्छ।"
+      ],
+      "nepali_explanation": "जो आफ्ना कर्म ब्रह्ममा अर्पण गरेर र आसक्ति छोडेर काम गर्छ, ऊ पापबाट त्यसरी अलिप्त रहन्छ जसरी कमलको पात पानीबाट अलिप्त रहन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_5_18",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "5.18",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/5.18",
+      "title": "समदृष्टिको लक्षण",
+      "sanskrit": "विद्याविनयसंपन्ने ब्राह्मणे गवि हस्तिनि। शुनि चैव श्वपाके च पण्डिताः समदर्शिनः ॥",
+      "iast": "vidyāvinayasaṃpanne brāhmaṇe gavi hastini| śuni caiva śvapāke ca paṇḍitāḥ samadarśinaḥ ||",
+      "lines": [
+        "विद्याविनयसंपन्ने ब्राह्मणे गवि हस्तिनि।",
+        "शुनि चैव श्वपाके च पण्डिताः समदर्शिनः ॥"
+      ],
+      "meaning_lines": [
+        "विद्या र विनययुक्त ब्राह्मण, गाई, हात्ती,",
+        "कुकुर र समाजले तिरस्कृत मानिसप्रति पनि ज्ञानीहरू समान दृष्टि राख्छन्।"
+      ],
+      "nepali_explanation": "विद्या र विनययुक्त ब्राह्मण, गाई, हात्ती, कुकुर र समाजले तिरस्कृत मानिसप्रति पनि ज्ञानीहरू समान दृष्टि राख्छन्।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "pending"
+    },
+    {
+      "id": "bhagavad_gita_5_20",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "5.20",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/5.20",
+      "title": "मनको स्थिरता",
+      "sanskrit": "न प्रहृष्येत्प्रियं प्राप्य नोद्विजेत्प्राप्य चाप्रियम्। स्थिरबुद्धिरसम्मूढो ब्रह्मविद्ब्रह्मणि स्थितः ॥",
+      "iast": "na prahṛṣyetpriyaṃ prāpya nodvijetprāpya cāpriyam| sthirabuddhirasammūḍho brahmavidbrahmaṇi sthitaḥ ||",
+      "lines": [
+        "न प्रहृष्येत्प्रियं प्राप्य नोद्विजेत्प्राप्य चाप्रियम्।",
+        "स्थिरबुद्धिरसम्मूढो ब्रह्मविद्ब्रह्मणि स्थितः ॥"
+      ],
+      "meaning_lines": [
+        "प्रिय कुरा पाएर ऊ हर्षमा बग्दैन र अप्रिय कुरा पाएर विचलित हुँदैन।",
+        "स्थिर बुद्धि भएको, भ्रमरहित र ब्रह्म जान्ने व्यक्ति ब्रह्ममै स्थित हुन्छ।"
+      ],
+      "nepali_explanation": "प्रिय कुरा पाएर ऊ हर्षमा बग्दैन र अप्रिय कुरा पाएर विचलित हुँदैन। स्थिर बुद्धि भएको, भ्रमरहित र ब्रह्म जान्ने व्यक्ति ब्रह्ममै स्थित हुन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_5_21",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "5.21",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/5.21",
+      "title": "भित्रको सुख",
+      "sanskrit": "बाह्यस्पर्शेष्वसक्तात्मा विन्दत्यात्मनि यत्सुखम्। स ब्रह्मयोगयुक्तात्मा सुखमक्षयमश्नुते ॥",
+      "iast": "bāhyasparśeṣvasaktātmā vindatyātmani yatsukham| sa brahmayogayuktātmā sukhamakṣayamaśnute ||",
+      "lines": [
+        "बाह्यस्पर्शेष्वसक्तात्मा विन्दत्यात्मनि यत्सुखम्।",
+        "स ब्रह्मयोगयुक्तात्मा सुखमक्षयमश्नुते ॥"
+      ],
+      "meaning_lines": [
+        "बाहिरी स्पर्शजन्य विषयमा अनासक्त व्यक्तिले आफैँभित्र सुख पाउँछ।",
+        "चित्त ब्रह्मयोगमा जोडिएपछि उसले अक्षय सुख अनुभव गर्छ।"
+      ],
+      "nepali_explanation": "बाहिरी स्पर्शजन्य विषयमा अनासक्त व्यक्तिले आफैँभित्र सुख पाउँछ। चित्त ब्रह्मयोगमा जोडिएपछि उसले अक्षय सुख अनुभव गर्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_5_22",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "5.22",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/5.22",
+      "title": "क्षणिक भोगको सीमा",
+      "sanskrit": "ये हि संस्पर्शजा भोगा दुःखयोनय एव ते। आद्यन्तवन्तः कौन्तेय न तेषु रमते बुधः ॥",
+      "iast": "ye hi saṃsparśajā bhogā duḥkhayonaya eva te| ādyantavantaḥ kaunteya na teṣu ramate budhaḥ ||",
+      "lines": [
+        "ये हि संस्पर्शजा भोगा दुःखयोनय एव ते।",
+        "आद्यन्तवन्तः कौन्तेय न तेषु रमते बुधः ॥"
+      ],
+      "meaning_lines": [
+        "इन्द्रिय र विषयको सम्पर्कबाट जन्मने भोग दुःखका कारण हुन्।",
+        "तिनको आरम्भ र अन्त्य हुन्छ; हे कुन्तीपुत्र, बुद्धिमान् तिनमा रमाउँदैन।"
+      ],
+      "nepali_explanation": "इन्द्रिय र विषयको सम्पर्कबाट जन्मने भोग दुःखका कारण हुन्। तिनको आरम्भ र अन्त्य हुन्छ; हे कुन्तीपुत्र, बुद्धिमान् तिनमा रमाउँदैन।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_5_23",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "5.23",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/5.23",
+      "title": "कामना र क्रोधको वेग",
+      "sanskrit": "शक्नोतीहैव यः सोढुं प्राक्शरीरविमोक्षणात्। कामक्रोधोद्भवं वेगं स युक्तः स सुखी नरः ॥",
+      "iast": "śaknotīhaiva yaḥ soḍhuṃ prākśarīravimokṣaṇāt| kāmakrodhodbhavaṃ vegaṃ sa yuktaḥ sa sukhī naraḥ ||",
+      "lines": [
+        "शक्नोतीहैव यः सोढुं प्राक्शरीरविमोक्षणात्।",
+        "कामक्रोधोद्भवं वेगं स युक्तः स सुखी नरः ॥"
+      ],
+      "meaning_lines": [
+        "शरीर छोड्नुअघि नै यस जीवनमा कामना र क्रोधबाट उठ्ने वेग,",
+        "सहन गर्न सक्ने व्यक्ति योगयुक्त हो र उही सुखी हो।"
+      ],
+      "nepali_explanation": "शरीर छोड्नुअघि नै यस जीवनमा कामना र क्रोधबाट उठ्ने वेग, सहन गर्न सक्ने व्यक्ति योगयुक्त हो र उही सुखी हो।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_6_5",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "6.5",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/6.5",
+      "title": "आफूलाई उकास्ने अभ्यास",
+      "sanskrit": "उद्धरेदात्मनाऽऽत्मानं नात्मानमवसादयेत्। आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः ॥",
+      "iast": "uddharedātmanā''tmānaṃ nātmānamavasādayet| ātmaiva hyātmano bandhurātmaiva ripurātmanaḥ ||",
+      "lines": [
+        "उद्धरेदात्मनाऽऽत्मानं नात्मानमवसादयेत्।",
+        "आत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः ॥"
+      ],
+      "meaning_lines": [
+        "मानिसले आफैँलाई उकास्नुपर्छ, आफूलाई पतनतर्फ लैजानु हुँदैन।",
+        "आफू नै आफ्नो मित्र हो र आफू नै आफ्नो शत्रु पनि हो।"
+      ],
+      "nepali_explanation": "मानिसले आफैँलाई उकास्नुपर्छ, आफूलाई पतनतर्फ लैजानु हुँदैन। आफू नै आफ्नो मित्र हो र आफू नै आफ्नो शत्रु पनि हो।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_6_6",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "6.6",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/6.6",
+      "title": "आफ्नै मित्र र शत्रु",
+      "sanskrit": "बन्धुरात्माऽऽत्मनस्तस्य येनात्मैवात्मना जितः। अनात्मनस्तु शत्रुत्वे वर्तेतात्मैव शत्रुवत् ॥",
+      "iast": "bandhurātmā''tmanastasya yenātmaivātmanā jitaḥ| anātmanastu śatrutve vartetātmaiva śatruvat ||",
+      "lines": [
+        "बन्धुरात्माऽऽत्मनस्तस्य येनात्मैवात्मना जितः।",
+        "अनात्मनस्तु शत्रुत्वे वर्तेतात्मैव शत्रुवत् ॥"
+      ],
+      "meaning_lines": [
+        "जसले आफ्नो मनलाई आफ्नो वशमा राखेको छ, उसको आफ्नै मन मित्र हो।",
+        "आफूमा संयम नभए त्यही मनले शत्रुझैँ व्यवहार गर्छ।"
+      ],
+      "nepali_explanation": "जसले आफ्नो मनलाई आफ्नो वशमा राखेको छ, उसको आफ्नै मन मित्र हो। आफूमा संयम नभए त्यही मनले शत्रुझैँ व्यवहार गर्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_6_7",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "6.7",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/6.7",
+      "title": "जितेको मनको शान्ति",
+      "sanskrit": "जितात्मनः प्रशान्तस्य परमात्मा समाहितः। शीतोष्णसुखदुःखेषु तथा मानापमानयोः ॥",
+      "iast": "jitātmanaḥ praśāntasya paramātmā samāhitaḥ| śītoṣṇasukhaduḥkheṣu tathā mānāpamānayoḥ ||",
+      "lines": [
+        "जितात्मनः प्रशान्तस्य परमात्मा समाहितः।",
+        "शीतोष्णसुखदुःखेषु तथा मानापमानयोः ॥"
+      ],
+      "meaning_lines": [
+        "जसले आफूलाई जितेको छ र शान्त छ, त्यसमा परमात्मा स्थिर रूपमा उपलब्ध हुन्छ।",
+        "चिसो र तातो, सुख र दुःख, मान र अपमानमा पनि ऊ सम रहन्छ।"
+      ],
+      "nepali_explanation": "जसले आफूलाई जितेको छ र शान्त छ, त्यसमा परमात्मा स्थिर रूपमा उपलब्ध हुन्छ। चिसो र तातो, सुख र दुःख, मान र अपमानमा पनि ऊ सम रहन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_6_16",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "6.16",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/6.16",
+      "title": "अतिबाट मुक्त अभ्यास",
+      "sanskrit": "नात्यश्नतस्तु योगोऽस्ति न चैकान्तमनश्नतः। न चातिस्वप्नशीलस्य जाग्रतो नैव चार्जुन ॥",
+      "iast": "nātyaśnatastu yogo'sti na caikāntamanaśnataḥ| na cātisvapnaśīlasya jāgrato naiva cārjuna ||",
+      "lines": [
+        "नात्यश्नतस्तु योगोऽस्ति न चैकान्तमनश्नतः।",
+        "न चातिस्वप्नशीलस्य जाग्रतो नैव चार्जुन ॥"
+      ],
+      "meaning_lines": [
+        "हे अर्जुन, धेरै खाने वा बिल्कुलै नखाने व्यक्तिलाई योग सिद्ध हुँदैन।",
+        "धेरै सुत्ने वा सधैँ जागै रहने व्यक्तिलाई पनि योग सिद्ध हुँदैन।"
+      ],
+      "nepali_explanation": "हे अर्जुन, धेरै खाने वा बिल्कुलै नखाने व्यक्तिलाई योग सिद्ध हुँदैन। धेरै सुत्ने वा सधैँ जागै रहने व्यक्तिलाई पनि योग सिद्ध हुँदैन।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_6_17",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "6.17",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/6.17",
+      "title": "सन्तुलित दिनचर्या",
+      "sanskrit": "युक्ताहारविहारस्य युक्तचेष्टस्य कर्मसु। युक्तस्वप्नावबोधस्य योगो भवति दुःखहा ॥",
+      "iast": "yuktāhāravihārasya yuktaceṣṭasya karmasu| yuktasvapnāvabodhasya yogo bhavati duḥkhahā ||",
+      "lines": [
+        "युक्ताहारविहारस्य युक्तचेष्टस्य कर्मसु।",
+        "युक्तस्वप्नावबोधस्य योगो भवति दुःखहा ॥"
+      ],
+      "meaning_lines": [
+        "खानपान र विहारमा सन्तुलन भएको अनि कर्ममा उचित प्रयत्न गर्ने व्यक्तिको,",
+        "सुताइ र जागरण पनि सन्तुलित हुँदा योग दुःख हटाउने साधन बन्छ।"
+      ],
+      "nepali_explanation": "खानपान र विहारमा सन्तुलन भएको अनि कर्ममा उचित प्रयत्न गर्ने व्यक्तिको, सुताइ र जागरण पनि सन्तुलित हुँदा योग दुःख हटाउने साधन बन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_6_19",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "6.19",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/6.19",
+      "title": "निर्वात स्थानको दीप",
+      "sanskrit": "यथा दीपो निवातस्थो नेङ्गते सोपमा स्मृता। योगिनो यतचित्तस्य युञ्जतो योगमात्मनः ॥",
+      "iast": "yathā dīpo nivātastho neṅgate sopamā smṛtā| yogino yatacittasya yuñjato yogamātmanaḥ ||",
+      "lines": [
+        "यथा दीपो निवातस्थो नेङ्गते सोपमा स्मृता।",
+        "योगिनो यतचित्तस्य युञ्जतो योगमात्मनः ॥"
+      ],
+      "meaning_lines": [
+        "हावा नलाग्ने ठाउँको दीप जसरी डगमगाउँदैन, त्यही उदाहरण दिइएको छ।",
+        "आत्मयोग अभ्यास गर्ने संयमी योगीको चित्त पनि त्यस्तै स्थिर हुन्छ।"
+      ],
+      "nepali_explanation": "हावा नलाग्ने ठाउँको दीप जसरी डगमगाउँदैन, त्यही उदाहरण दिइएको छ। आत्मयोग अभ्यास गर्ने संयमी योगीको चित्त पनि त्यस्तै स्थिर हुन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_6_26",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "6.26",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/6.26",
+      "title": "भड्किएको मनलाई फर्काउने",
+      "sanskrit": "यतो यतो निश्चरति मनश्चञ्चलमस्थिरम्। ततस्ततो नियम्यैतदात्मन्येव वशं नयेत् ॥",
+      "iast": "yato yato niścarati manaścañcalamasthiram| tatastato niyamyaitadātmanyeva vaśaṃ nayet ||",
+      "lines": [
+        "यतो यतो निश्चरति मनश्चञ्चलमस्थिरम्।",
+        "ततस्ततो नियम्यैतदात्मन्येव वशं नयेत् ॥"
+      ],
+      "meaning_lines": [
+        "चञ्चल र अस्थिर मन जहाँजहाँ भड्किन्छ,",
+        "त्यहाँत्यहाँबाट त्यसलाई फर्काएर आत्मामै थाम्नुपर्छ।"
+      ],
+      "nepali_explanation": "चञ्चल र अस्थिर मन जहाँजहाँ भड्किन्छ, त्यहाँत्यहाँबाट त्यसलाई फर्काएर आत्मामै थाम्नुपर्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_6_29",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "6.29",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/6.29",
+      "title": "सबै प्राणीमा आत्मदृष्टि",
+      "sanskrit": "सर्वभूतस्थमात्मानं सर्वभूतानि चात्मनि। ईक्षते योगयुक्तात्मा सर्वत्र समदर्शनः ॥",
+      "iast": "sarvabhūtasthamātmānaṃ sarvabhūtāni cātmani| īkṣate yogayuktātmā sarvatra samadarśanaḥ ||",
+      "lines": [
+        "सर्वभूतस्थमात्मानं सर्वभूतानि चात्मनि।",
+        "ईक्षते योगयुक्तात्मा सर्वत्र समदर्शनः ॥"
+      ],
+      "meaning_lines": [
+        "योगमा स्थिर व्यक्तिले सबै प्राणीमा आत्मा र आत्मामा सबै प्राणी देख्छ।",
+        "उसले जहाँ हेरे पनि समान दृष्टिले हेर्छ।"
+      ],
+      "nepali_explanation": "योगमा स्थिर व्यक्तिले सबै प्राणीमा आत्मा र आत्मामा सबै प्राणी देख्छ। उसले जहाँ हेरे पनि समान दृष्टिले हेर्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_6_32",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "6.32",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/6.32",
+      "title": "अरूको सुखदुःख बुझ्ने",
+      "sanskrit": "आत्मौपम्येन सर्वत्र समं पश्यति योऽर्जुन। सुखं वा यदि वा दुःखं सः योगी परमो मतः ॥",
+      "iast": "ātmaupamyena sarvatra samaṃ paśyati yo'rjuna| sukhaṃ vā yadi vā duḥkhaṃ saḥ yogī paramo mataḥ ||",
+      "lines": [
+        "आत्मौपम्येन सर्वत्र समं पश्यति योऽर्जुन।",
+        "सुखं वा यदि वा दुःखं सः योगी परमो मतः ॥"
+      ],
+      "meaning_lines": [
+        "हे अर्जुन, जसले आफूलाई आधार मानेर जहाँ पनि समान रूपमा हेर्छ,",
+        "र अरूको सुख र दुःखलाई आफ्नैसरह बुझ्छ, त्यसलाई श्रेष्ठ योगी मानिन्छ।"
+      ],
+      "nepali_explanation": "हे अर्जुन, जसले आफूलाई आधार मानेर जहाँ पनि समान रूपमा हेर्छ, र अरूको सुख र दुःखलाई आफ्नैसरह बुझ्छ, त्यसलाई श्रेष्ठ योगी मानिन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_6_35",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "6.35",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/6.35",
+      "title": "अभ्यास र वैराग्य",
+      "sanskrit": "श्री भगवानुवाच असंशयं महाबाहो मनो दुर्निग्रहं चलं। अभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते ॥",
+      "iast": "śrī bhagavānuvāca asaṃśayaṃ mahābāho mano durnigrahaṃ calaṃ| abhyāsena tu kaunteya vairāgyeṇa ca gṛhyate ||",
+      "lines": [
+        "श्री भगवानुवाच असंशयं महाबाहो मनो दुर्निग्रहं चलं।",
+        "अभ्यासेन तु कौन्तेय वैराग्येण च गृह्यते ॥"
+      ],
+      "meaning_lines": [
+        "हे महाबाहु, मन चञ्चल छ र त्यसलाई वशमा राख्न कठिन छ भन्नेमा शङ्का छैन।",
+        "तर हे कुन्तीपुत्र, अभ्यास र वैराग्यले यसलाई थाम्न सकिन्छ।"
+      ],
+      "nepali_explanation": "हे महाबाहु, मन चञ्चल छ र त्यसलाई वशमा राख्न कठिन छ भन्नेमा शङ्का छैन। तर हे कुन्तीपुत्र, अभ्यास र वैराग्यले यसलाई थाम्न सकिन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_9_22",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "9.22",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/9.22",
+      "title": "एकनिष्ठ भक्तिको आश्वासन",
+      "sanskrit": "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते। तेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम् ॥",
+      "iast": "ananyāścintayanto māṃ ye janāḥ paryupāsate| teṣāṃ nityābhiyuktānāṃ yogakṣemaṃ vahāmyaham ||",
+      "lines": [
+        "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते।",
+        "तेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम् ॥"
+      ],
+      "meaning_lines": [
+        "जसले मेरो मात्र चिन्तन गर्दै मलाई उपासना गर्छन्,",
+        "ती निरन्तर ममा जोडिएका भक्तहरूको अभावपूर्ति र प्राप्त वस्तुको रक्षा म वहन गर्छु।"
+      ],
+      "nepali_explanation": "जसले मेरो मात्र चिन्तन गर्दै मलाई उपासना गर्छन्, ती निरन्तर ममा जोडिएका भक्तहरूको अभावपूर्ति र प्राप्त वस्तुको रक्षा म वहन गर्छु।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_9_26",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "9.26",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/9.26",
+      "title": "भक्तिपूर्ण अर्पण",
+      "sanskrit": "पत्रं पुष्पं फलं तोयं यो मे भक्त्या प्रयच्छति। तदहं भक्त्युपहृतमश्नामि प्रयतात्मनः ॥",
+      "iast": "patraṃ puṣpaṃ phalaṃ toyaṃ yo me bhaktyā prayacchati| tadahaṃ bhaktyupahṛtamaśnāmi prayatātmanaḥ ||",
+      "lines": [
+        "पत्रं पुष्पं फलं तोयं यो मे भक्त्या प्रयच्छति।",
+        "तदहं भक्त्युपहृतमश्नामि प्रयतात्मनः ॥"
+      ],
+      "meaning_lines": [
+        "पत्र, पुष्प, फल वा पानी जसले भक्तिपूर्वक मलाई अर्पण गर्छ,",
+        "शुद्ध मनले गरेको त्यो भक्तिपूर्ण अर्पण म स्वीकार गर्छु।"
+      ],
+      "nepali_explanation": "पत्र, पुष्प, फल वा पानी जसले भक्तिपूर्वक मलाई अर्पण गर्छ, शुद्ध मनले गरेको त्यो भक्तिपूर्ण अर्पण म स्वीकार गर्छु।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_9_27",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "9.27",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/9.27",
+      "title": "जीवनका कर्म अर्पण",
+      "sanskrit": "यत्करोषि यदश्नासि यज्जुहोषि ददासि यत्। यत्तपस्यसि कौन्तेय तत्कुरुष्व मदर्पणम् ॥",
+      "iast": "yatkaroṣi yadaśnāsi yajjuhoṣi dadāsi yat| yattapasyasi kaunteya tatkuruṣva madarpaṇam ||",
+      "lines": [
+        "यत्करोषि यदश्नासि यज्जुहोषि ददासि यत्।",
+        "यत्तपस्यसि कौन्तेय तत्कुरुष्व मदर्पणम् ॥"
+      ],
+      "meaning_lines": [
+        "तिमी जे गर्छौ, जे खान्छौ, जे यज्ञ गर्छौ र जे दान दिन्छौ,",
+        "अनि जे तप गर्छौ, हे कुन्तीपुत्र, ती सबै मलाई अर्पण गर।"
+      ],
+      "nepali_explanation": "तिमी जे गर्छौ, जे खान्छौ, जे यज्ञ गर्छौ र जे दान दिन्छौ, अनि जे तप गर्छौ, हे कुन्तीपुत्र, ती सबै मलाई अर्पण गर।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_12_13",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "12.13",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/12.13",
+      "title": "भक्तको करुणा",
+      "sanskrit": "अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च। निर्ममो निरहङ्कारः समदुःखसुखः क्षमी ॥",
+      "iast": "adveṣṭā sarvabhūtānāṃ maitraḥ karuṇa eva ca| nirmamo nirahaṅkāraḥ samaduḥkhasukhaḥ kṣamī ||",
+      "lines": [
+        "अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च।",
+        "निर्ममो निरहङ्कारः समदुःखसुखः क्षमी ॥"
+      ],
+      "meaning_lines": [
+        "जो कुनै प्राणीलाई द्वेष गर्दैन, मित्रवत् र करुणामय छ,",
+        "जो ममता र अहङ्काररहित छ तथा सुखदुःखमा सम र क्षमाशील छ,"
+      ],
+      "nepali_explanation": "जो कुनै प्राणीलाई द्वेष गर्दैन, मित्रवत् र करुणामय छ, जो ममता र अहङ्काररहित छ तथा सुखदुःखमा सम र क्षमाशील छ,",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "pending"
+    },
+    {
+      "id": "bhagavad_gita_12_14",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "12.14",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/12.14",
+      "title": "दृढ भक्तिको लक्षण",
+      "sanskrit": "सन्तुष्टः सततं योगी यतात्मा दृढनिश्चयः। मय्यर्पितमनोबुद्धिर्यो मद्भक्तः स मे प्रियः ॥",
+      "iast": "santuṣṭaḥ satataṃ yogī yatātmā dṛḍhaniścayaḥ| mayyarpitamanobuddhiryo madbhaktaḥ sa me priyaḥ ||",
+      "lines": [
+        "सन्तुष्टः सततं योगी यतात्मा दृढनिश्चयः।",
+        "मय्यर्पितमनोबुद्धिर्यो मद्भक्तः स मे प्रियः ॥"
+      ],
+      "meaning_lines": [
+        "जो सधैँ सन्तुष्ट, संयमी, योगयुक्त र दृढ निश्चय भएको छ,",
+        "र जसले मन र बुद्धि मलाई समर्पण गरेको छ, त्यस्तो भक्त मलाई प्रिय छ।"
+      ],
+      "nepali_explanation": "जो सधैँ सन्तुष्ट, संयमी, योगयुक्त र दृढ निश्चय भएको छ, र जसले मन र बुद्धि मलाई समर्पण गरेको छ, त्यस्तो भक्त मलाई प्रिय छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_12_15",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "12.15",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/12.15",
+      "title": "निर्भय र शान्त भक्त",
+      "sanskrit": "यस्मान्नोद्विजते लोको लोकान्नोद्विजते च यः। हर्षामर्षभयोद्वेगैर्मुक्तो यः स च मे प्रियः ॥",
+      "iast": "yasmānnodvijate loko lokānnodvijate ca yaḥ| harṣāmarṣabhayodvegairmukto yaḥ sa ca me priyaḥ ||",
+      "lines": [
+        "यस्मान्नोद्विजते लोको लोकान्नोद्विजते च यः।",
+        "हर्षामर्षभयोद्वेगैर्मुक्तो यः स च मे प्रियः ॥"
+      ],
+      "meaning_lines": [
+        "जसबाट जगत् उद्विग्न हुँदैन र जो जगत्बाट उद्विग्न हुँदैन,",
+        "अनि जो हर्ष, अमर्ष, भय र उद्वेगबाट मुक्त छ, ऊ मलाई प्रिय छ।"
+      ],
+      "nepali_explanation": "जसबाट जगत् उद्विग्न हुँदैन र जो जगत्बाट उद्विग्न हुँदैन, अनि जो हर्ष, अमर्ष, भय र उद्वेगबाट मुक्त छ, ऊ मलाई प्रिय छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_12_16",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "12.16",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/12.16",
+      "title": "अपेक्षारहित सेवाभाव",
+      "sanskrit": "अनपेक्षः शुचिर्दक्ष उदासीनो गतव्यथः। सर्वारम्भपरित्यागी यो मद्भक्तः स मे प्रियः ॥",
+      "iast": "anapekṣaḥ śucirdakṣa udāsīno gatavyathaḥ| sarvārambhaparityāgī yo madbhaktaḥ sa me priyaḥ ||",
+      "lines": [
+        "अनपेक्षः शुचिर्दक्ष उदासीनो गतव्यथः।",
+        "सर्वारम्भपरित्यागी यो मद्भक्तः स मे प्रियः ॥"
+      ],
+      "meaning_lines": [
+        "जो अपेक्षारहित, शुद्ध, दक्ष, तटस्थ र मानसिक पीडाबाट मुक्त छ,",
+        "र जसले सबै कर्मारम्भ त्यागेको छ, त्यस्तो भक्त मलाई प्रिय छ।"
+      ],
+      "nepali_explanation": "जो अपेक्षारहित, शुद्ध, दक्ष, तटस्थ र मानसिक पीडाबाट मुक्त छ, र जसले सबै कर्मारम्भ त्यागेको छ, त्यस्तो भक्त मलाई प्रिय छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_15",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.15",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.15",
+      "title": "धैर्य र अमृतत्व",
+      "sanskrit": "यं हि न व्यथयन्त्येते पुरुषं पुरुषर्षभ। समदुःखसुखं धीरं सोऽमृतत्वाय कल्पते ॥",
+      "iast": "yaṃ hi na vyathayantyete puruṣaṃ puruṣarṣabha| samaduḥkhasukhaṃ dhīraṃ so'mṛtatvāya kalpate ||",
+      "lines": [
+        "यं हि न व्यथयन्त्येते पुरुषं पुरुषर्षभ।",
+        "समदुःखसुखं धीरं सोऽमृतत्वाय कल्पते ॥"
+      ],
+      "meaning_lines": [
+        "हे पुरुषश्रेष्ठ, जसलाई यी अनुभवहरूले विचलित गर्दैनन्,",
+        "र जो सुखदुःखमा सम र धीर रहन्छ, ऊ अमृतत्वका योग्य हुन्छ।"
+      ],
+      "nepali_explanation": "हे पुरुषश्रेष्ठ, जसलाई यी अनुभवहरूले विचलित गर्दैनन्, र जो सुखदुःखमा सम र धीर रहन्छ, ऊ अमृतत्वका योग्य हुन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_2_55",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "2.55",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/2.55",
+      "title": "आत्मसन्तोष र स्थिर प्रज्ञा",
+      "sanskrit": "श्री भगवानुवाच प्रजहाति यदा कामान् सर्वान् पार्थ मनोगतान्। आत्मन्येवात्मना तुष्टः स्थितप्रज्ञस्तदोच्यते ॥",
+      "iast": "śrī bhagavānuvāca prajahāti yadā kāmān sarvān pārtha manogatān| ātmanyevātmanā tuṣṭaḥ sthitaprajñastadocyate ||",
+      "lines": [
+        "श्री भगवानुवाच प्रजहाति यदा कामान् सर्वान् पार्थ मनोगतान्।",
+        "आत्मन्येवात्मना तुष्टः स्थितप्रज्ञस्तदोच्यते ॥"
+      ],
+      "meaning_lines": [
+        "हे पार्थ, जब मानिस मनमा उठेका सबै कामना त्याग्छ,",
+        "र आफैँमा आफैँबाट सन्तुष्ट हुन्छ, तब उसलाई स्थिर प्रज्ञा भएको भनिन्छ।"
+      ],
+      "nepali_explanation": "हे पार्थ, जब मानिस मनमा उठेका सबै कामना त्याग्छ, र आफैँमा आफैँबाट सन्तुष्ट हुन्छ, तब उसलाई स्थिर प्रज्ञा भएको भनिन्छ।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    },
+    {
+      "id": "bhagavad_gita_6_34",
+      "kind": "shloka",
+      "source_id": "gita_gita",
+      "reference": "6.34",
+      "scripture_evidence": "https://heritage.iitk.ac.in/SBG/6.34",
+      "title": "चञ्चल मनको चुनौती",
+      "sanskrit": "चञ्चलं हि मनः कृष्ण प्रमाथि बलवद्दृढम्। तस्याहं निग्रहं मन्ये वायोरिव सुदुष्करम् ॥",
+      "iast": "cañcalaṃ hi manaḥ kṛṣṇa pramāthi balavaddṛḍham| tasyāhaṃ nigrahaṃ manye vāyoriva suduṣkaram ||",
+      "lines": [
+        "चञ्चलं हि मनः कृष्ण प्रमाथि बलवद्दृढम्।",
+        "तस्याहं निग्रहं मन्ये वायोरिव सुदुष्करम् ॥"
+      ],
+      "meaning_lines": [
+        "हे कृष्ण, मन चञ्चल, अशान्त, बलियो र हठी छ।",
+        "यसलाई नियन्त्रण गर्नु हावालाई थाम्नुसरह कठिन ठान्छु।"
+      ],
+      "nepali_explanation": "हे कृष्ण, मन चञ्चल, अशान्त, बलियो र हठी छ। यसलाई नियन्त्रण गर्नु हावालाई थाम्नुसरह कठिन ठान्छु।",
+      "category": "Bhagavad Gita",
+      "verification_status": "verified",
+      "doctrinal_review": "not_required"
+    }
+  ]
+}
