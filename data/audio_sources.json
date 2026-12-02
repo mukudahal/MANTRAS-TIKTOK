@@ -46,7 +46,11 @@
       "asset": "रागद्वेषवियुक्तैस्तु.wav",
       "sha256": "110c180438d55700aca61401040c3cb73c5e9f700e80945b636ad49cf6f65087",
       "duration_seconds": 15.448118,
-      "hold_reason": "Verified original WAV checksum against Wikimedia metadata. The title matches the verse incipit. The source provides no verified phrase cues or pronunciation review."
+      "hold_reason": "Verified original WAV checksum against Wikimedia metadata. The title matches the verse incipit. The source provides no verified phrase cues or pronunciation review.",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/%E0%A4%B0%E0%A4%BE%E0%A4%97%E0%A4%A6%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%B7%E0%A4%B5%E0%A4%BF%E0%A4%AF%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A5%88%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%81.wav",
+      "publisher_sha1": "5273ecfdd4ab4d914a4fae8c0de614fcd747a018",
+      "size_bytes": 1362594,
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     "gita_verse_aligned_dataset": {
       "status": "held",

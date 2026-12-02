@@ -1,0 +1,29 @@
+name: Sanskrit held review packet
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/prepare_chant_review.py'
+      - 'tests/test_chant_review_packet.py'
+      - 'data/audio_sources.json'
+      - 'data/chant_reviews/**'
+      - '.github/workflows/chant-review-packet.yml'
+permissions:
+  contents: read
+jobs:
+  packet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_chant_review_packet.py -v
+      - run: python scripts/prepare_chant_review.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HELD-gita-2-64-review
+          path: output/gita-2-64-review.zip
+          if-no-files-found: error
+          retention-days: 7
