@@ -5,15 +5,19 @@ on:
       - 'src/dual_automation.py'
       - 'src/dual_poster.py'
       - 'src/auto_renderer.py'
+      - 'src/story_engine.py'
       - 'src/youtube_api.py'
       - 'src/tiktok_api.py'
       - 'src/tiktok_oauth.py'
       - 'tests/test_dual_automation.py'
       - 'tests/test_auto_production.py'
+      - 'tests/test_story_engine.py'
       - 'tests/test_tiktok_oauth_rotation.py'
       - '.github/workflows/dual-daily-publish.yml'
       - '.github/workflows/dual-preflight-ci.yml'
       - 'data/verified_mantras.json'
+      - 'data/stories/**'
+      - 'data/story_plans/**'
       - 'requirements*.txt'
       - '.github/actions/test-environment/**'
   pull_request:
@@ -34,6 +38,8 @@ jobs:
       - uses: ./.github/actions/test-environment
       - name: Run no-network automation unit tests
         run: python -m unittest discover -s tests -v
+      - name: Compile the evening pilot screenplay
+        run: python -m src.story_engine nachiketa > /dev/null
       - name: Inspect content readiness WITHOUT credentials or uploads
         env:
           ENABLE_DUAL_PUBLICATION: 'false'

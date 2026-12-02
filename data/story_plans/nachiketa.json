@@ -1,0 +1,59 @@
+{
+  "story_id": "nachiketa",
+  "episodes": [
+    {
+      "title": "यमको ढोकामा तीन रात",
+      "recap_seconds": 0,
+      "scenes": [
+        {
+          "beat_id": "question_at_the_rite",
+          "shots": [
+            {"seconds": 16, "framing": "Wide, vertical courtyard with the ritual at the base of frame", "camera": "Slow crane down into the courtyard", "action": "Attendants guide the cattle past the offerings while Nachiketa looks on", "sound": "Low courtyard ambience and walking hooves"},
+            {"seconds": 20, "framing": "Close-up on Nachiketa at the edge of the gathering", "camera": "Slow push toward his eye line", "action": "He looks from the older cattle toward his father and stands his ground", "sound": "Background quietens under narration"}
+          ]
+        },
+        {
+          "beat_id": "three_nights",
+          "shots": [
+            {"seconds": 15, "framing": "Wide silhouette against the doorway", "camera": "Locked vantage with changing light through three fades", "action": "Nachiketa waits as the light falls and returns", "sound": "Air through the threshold"},
+            {"seconds": 13, "framing": "Balanced two-shot at the threshold", "camera": "Short lateral move into alignment", "action": "Yama returns and acknowledges his waiting guest", "sound": "Footsteps and a brief pause"}
+          ]
+        },
+        {
+          "beat_id": "first_two_boons",
+          "shots": [
+            {"seconds": 16, "framing": "Medium two-shot with the teaching space between them", "camera": "Static eye-level frame", "action": "Nachiketa asks first for his father's peace", "sound": "Air and a cloth rustle"},
+            {"seconds": 20, "framing": "Overhead detail of the altar bricks", "camera": "Glide from the brick layout to the attentive student", "action": "Yama points to the arrangement and Nachiketa repeats the lesson", "sound": "Quiet brick movement"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "तेस्रो वर र ज्ञानको बाटो",
+      "recap_seconds": 7,
+      "scenes": [
+        {
+          "beat_id": "third_boon",
+          "shots": [
+            {"seconds": 18, "framing": "Medium profile two-shot in a calm chamber", "camera": "Hold on the two eye lines", "action": "Nachiketa turns to Yama with his final question", "sound": "Low room tone"},
+            {"seconds": 14, "framing": "Close-up on Yama in diffuse side light", "camera": "Subtle push-in", "action": "Yama pauses to consider the question", "sound": "Room tone fades during the pause"}
+          ]
+        },
+        {
+          "beat_id": "refusal",
+          "shots": [
+            {"seconds": 14, "framing": "Wide symbolic montage of wealth and animals", "camera": "Lateral drift through layered forms", "action": "Brief visual metaphors illustrate the offers without claiming the objects appeared in the room", "sound": "Distant hoofbeats and then silence"},
+            {"seconds": 17, "framing": "Close-up on Nachiketa at eye level", "camera": "Return cut to the quiet chamber", "action": "Nachiketa lifts his eyes to Yama and repeats his question", "sound": "Only narration and room tone"}
+          ]
+        },
+        {
+          "beat_id": "good_and_pleasant",
+          "shots": [
+            {"seconds": 16, "framing": "Medium two-shot with open space between teacher and student", "camera": "Half-circle around the conversation", "action": "Yama begins teaching while Nachiketa listens", "sound": "Light ambient bed"},
+            {"seconds": 16, "framing": "Wide profile, both figures held in warm reflected light", "camera": "Slow pull-back", "action": "Hold on the teacher and student through the ending", "sound": "Ambient sound fades"}
+          ]
+        }
+      ]
+    }
+  ]
+}
