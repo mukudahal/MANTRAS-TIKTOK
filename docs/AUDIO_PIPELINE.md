@@ -95,3 +95,9 @@ The first reviewer-ready candidate remains Gita 2.64. Use the exact original WAV
 ### One-command reviewer packet
 
 Run `python scripts/prepare_chant_review.py` or the **Sanskrit held review packet** workflow. The ZIP includes the original WAV, source/license record, unapproved review JSON and reviewer instructions. The bounded download is checked against the published size, SHA-1 and recorded SHA-256. No credentials, synthesis, approval or publishing are involved. A human must supply actual listening evidence; independent Nepali listening assessment also remains outstanding.
+
+## Natural offline voice selection (Phase 3)
+
+Retain the pinned 100k Nepali VITS checkpoint as the primary **evaluation** backend: the author's model card recommends it over 211k for pronunciation and over the experimental VITS2. The collaboration mirror credits Ichigo369 and Dragneel; the original OpenSLR 43 data uses CC BY-SA 4.0. FastPitch v1 is a promising longer-training candidate but its model card declares `other`, and its complete data rights are not established. OpenBible VITS is a potential alternative, not a measured quality winner. No unlicensed or noncommercial-only model is automatically substituted.
+
+The `voice-sample.yml` workflow now renders the same Nepali devotional script at 95% and 100% rate using local CPU inference, records probe measurements and uploads held listening artifacts. It no longer invokes the online Edge service or pushes MP3s to main. No rating of pronunciation/naturalness is inferred from duration, and no sample is approved for publication. The existing online voice module remains for legacy evaluation paths only; the new review workflow uses the offline module directly.
