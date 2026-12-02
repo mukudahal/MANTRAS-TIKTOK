@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "status": "held",
+  "category": "https://commons.wikimedia.org/wiki/Category:Gita_C_2_Sankhya_Yoga",
+  "note": "Filename/incpit matches are discovery evidence only, not exact recorded words, reviewer approval or reuse approval. 2.64 already has a separate verified-byte held packet.",
+  "entries": [
+    {
+      "scripture_id": "bhagavad_gita_2_13",
+      "asset": "देहिनोऽस्मिन्यथा देहे.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%A6%E0%A5%87%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8B%E0%A4%BD%E0%A4%B8%E0%A5%8D%E0%A4%AE%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%A5%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%B9%E0%A5%87.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_14",
+      "asset": "मात्रास्पर्शास्तु कौन्तेय.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%81_%E0%A4%95%E0%A5%8C%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%87%E0%A4%AF.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_15",
+      "asset": "यं हि न व्यथयन्त्येते.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%AF%E0%A4%82_%E0%A4%B9%E0%A4%BF_%E0%A4%A8_%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%A5%E0%A4%AF%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A5%87%E0%A4%A4%E0%A5%87.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_20",
+      "asset": "न जायते म्रियते वा.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%A8_%E0%A4%9C%E0%A4%BE%E0%A4%AF%E0%A4%A4%E0%A5%87_%E0%A4%AE%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%A4%E0%A5%87_%E0%A4%B5%E0%A4%BE.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_22",
+      "asset": "वासांसि जीर्णानि यथा.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%B5%E0%A4%BE%E0%A4%B8%E0%A4%BE%E0%A4%82%E0%A4%B8%E0%A4%BF_%E0%A4%9C%E0%A5%80%E0%A4%B0%E0%A5%8D%E0%A4%A3%E0%A4%BE%E0%A4%A8%E0%A4%BF_%E0%A4%AF%E0%A4%A5%E0%A4%BE.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_23",
+      "asset": "नैनं छिन्दन्ति शस्त्राणि.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%A8%E0%A5%88%E0%A4%A8%E0%A4%82_%E0%A4%9B%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A4%BF_%E0%A4%B6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%A3%E0%A4%BF.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_27",
+      "asset": "जातस्य हि ध्रुवो मृत्युः.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%9C%E0%A4%BE%E0%A4%A4%E0%A4%B8%E0%A5%8D%E0%A4%AF_%E0%A4%B9%E0%A4%BF_%E0%A4%A7%E0%A5%8D%E0%A4%B0%E0%A5%81%E0%A4%B5%E0%A5%8B_%E0%A4%AE%E0%A5%83%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A5%81%E0%A4%83.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_40",
+      "asset": "नेहाभिक्रमनाशोऽस्ति.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%A8%E0%A5%87%E0%A4%B9%E0%A4%BE%E0%A4%AD%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A4%A8%E0%A4%BE%E0%A4%B6%E0%A5%8B%E0%A4%BD%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BF.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_47",
+      "asset": "कर्मण्येवाधिकारस्ते.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%A3%E0%A5%8D%E0%A4%AF%E0%A5%87%E0%A4%B5%E0%A4%BE%E0%A4%A7%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87.wav",
+      "status": "held",
+      "metadata_review": "file page declares own work by NehalDaveND and CC BY-SA 4.0",
+      "creator": "NehalDaveND",
+      "declared_license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_48",
+      "asset": "योगस्थः कुरु कर्माणि.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%AF%E0%A5%8B%E0%A4%97%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%83_%E0%A4%95%E0%A5%81%E0%A4%B0%E0%A5%81_%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%BE%E0%A4%A3%E0%A4%BF.wav",
+      "status": "held",
+      "metadata_review": "file page declares own work by NehalDaveND and CC BY-SA 4.0",
+      "creator": "NehalDaveND",
+      "declared_license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_50",
+      "asset": "बुद्धियुक्तो जहातीह.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%AC%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%A7%E0%A4%BF%E0%A4%AF%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A5%8B_%E0%A4%9C%E0%A4%B9%E0%A4%BE%E0%A4%A4%E0%A5%80%E0%A4%B9.wav",
+      "status": "held",
+      "metadata_review": "file page declares own work by NehalDaveND and CC BY-SA 4.0",
+      "creator": "NehalDaveND",
+      "declared_license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "publisher_sha1": "1cc906cc3987dae5d8c375cedab2244d01d76e75",
+      "size_bytes": 1299594,
+      "duration_seconds": 14.7338321995465,
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_55",
+      "asset": "प्रजहाति यदा कामान्.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%9C%E0%A4%B9%E0%A4%BE%E0%A4%A4%E0%A4%BF_%E0%A4%AF%E0%A4%A6%E0%A4%BE_%E0%A4%95%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A5%8D.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_56",
+      "asset": "दुःखेष्वनुद्विग्नमनाः.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%A6%E0%A5%81%E0%A4%83%E0%A4%96%E0%A5%87%E0%A4%B7%E0%A5%8D%E0%A4%B5%E0%A4%A8%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%B5%E0%A4%BF%E0%A4%97%E0%A5%8D%E0%A4%A8%E0%A4%AE%E0%A4%A8%E0%A4%BE%E0%A4%83.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_57",
+      "asset": "यः सर्वत्रानभिस्नेहः.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%AF%E0%A4%83_%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%A8%E0%A4%AD%E0%A4%BF%E0%A4%B8%E0%A5%8D%E0%A4%A8%E0%A5%87%E0%A4%B9%E0%A4%83.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_58",
+      "asset": "यदा संहरते चायं.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%AF%E0%A4%A6%E0%A4%BE_%E0%A4%B8%E0%A4%82%E0%A4%B9%E0%A4%B0%E0%A4%A4%E0%A5%87_%E0%A4%9A%E0%A4%BE%E0%A4%AF%E0%A4%82.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_62",
+      "asset": "ध्यायतो विषयान्पुंसः.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AF%E0%A4%A4%E0%A5%8B_%E0%A4%B5%E0%A4%BF%E0%A4%B7%E0%A4%AF%E0%A4%BE%E0%A4%A8%E0%A5%8D%E0%A4%AA%E0%A5%81%E0%A4%82%E0%A4%B8%E0%A4%83.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_63",
+      "asset": "क्रोधाद्भवति सम्मोहः.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A5%8B%E0%A4%A7%E0%A4%BE%E0%A4%A6%E0%A5%8D%E0%A4%AD%E0%A4%B5%E0%A4%A4%E0%A4%BF_%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AE%E0%A5%8B%E0%A4%B9%E0%A4%83.wav",
+      "status": "held",
+      "metadata_review": "file page declares own work by NehalDaveND and CC BY-SA 4.0",
+      "creator": "NehalDaveND",
+      "declared_license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_65",
+      "asset": "प्रसादे सर्वदुःखानां.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B8%E0%A4%BE%E0%A4%A6%E0%A5%87_%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%A6%E0%A5%81%E0%A4%83%E0%A4%96%E0%A4%BE%E0%A4%A8%E0%A4%BE%E0%A4%82.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_66",
+      "asset": "नास्ति बुद्धिरयुक्तस्य.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%A8%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BF_%E0%A4%AC%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%A7%E0%A4%BF%E0%A4%B0%E0%A4%AF%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%B8%E0%A5%8D%E0%A4%AF.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_70",
+      "asset": "आपूर्यमाणमचल.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%86%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%AE%E0%A4%BE%E0%A4%A3%E0%A4%AE%E0%A4%9A%E0%A4%B2.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    },
+    {
+      "scripture_id": "bhagavad_gita_2_71",
+      "asset": "विहाय कामान्यः सर्वान्.wav",
+      "source": "https://commons.wikimedia.org/wiki/File:%E0%A4%B5%E0%A4%BF%E0%A4%B9%E0%A4%BE%E0%A4%AF_%E0%A4%95%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%83_%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A8%E0%A5%8D.wav",
+      "status": "held",
+      "metadata_review": "category listing only; inspect file-specific creator and license",
+      "hold_reason": "No verified original SHA-256, exact words/pronunciation or phrase times; no release approval."
+    }
+  ]
+}

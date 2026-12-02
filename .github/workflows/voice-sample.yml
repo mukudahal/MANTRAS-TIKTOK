@@ -31,6 +31,13 @@ jobs:
         run: |
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
           python -m pip install numpy==2.4.6 scipy==1.17.1 Cython==3.3.2
+      - name: Restore only immutable model files
+        uses: actions/cache@v4
+        with:
+          path: |
+            output/nepali-voice-cache/G_100000.pth
+            output/nepali-voice-cache/nepali_base.json
+          key: nepali-vits-100k-2eddfa14-1bd6939f
       - name: Prepare pinned original model
         run: bash scripts/prepare_nepali_voice.sh output/nepali-voice-cache
       - name: Generate matching devotional samples for listening only
