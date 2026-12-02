@@ -7,7 +7,7 @@ A phase is complete after verification on its PR and merge into `main`.
 | --- | --- | --- |
 | 0 · Audit and baseline | [x] | [PR #1](https://github.com/mukudahal/MANTRAS-TIKTOK/pull/1) merged. [Registry CI](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/46942807259) and [safety CI](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/46942807273) passed on main. |
 | 1 · Scripture pipeline | [x] | [PR #2](https://github.com/mukudahal/MANTRAS-TIKTOK/pull/2) merged at `9062ddd` after [registry CI](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/46948588511) and [safety CI](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/46948588590) passed. 69 verified shlokas, 61 eligible for media preparation, and 8 held. |
-| 2 · Nepali story and screenplay engine | [~] | [Story compiler and pilot](STORY_ENGINE.md). Hosted verification and merge tracked in the Phase 2 PR. |
+| 2 · Nepali story and screenplay engine | [~] | [Story compiler and pilot](STORY_ENGINE.md). 63 main and 9 motion tests passed locally. Hosted verification and merge tracked in [PR #3](https://github.com/mukudahal/MANTRAS-TIKTOK/pull/3/checks). |
 | 3 · Sanskrit chanting and Nepali voice | [ ] | Pending. |
 | 4 · Cinematic 3D animation and benchmarks | [ ] | Pending. |
 | 5 · Near-duplicate prevention | [ ] | Pending. |
