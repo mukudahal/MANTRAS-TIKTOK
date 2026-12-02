@@ -12,7 +12,12 @@
       "training_data": "OpenSLR SLR43, Google LLC, CC BY-SA 4.0",
       "training_data_evidence": "https://www.openslr.org/43",
       "output_sample_license": "CC BY-SA 4.0",
-      "notes": "Offline Nepali preview. Pronunciation and production acceptance remain separate."
+      "notes": "Selected primary offline evaluation voice: author recommends 100k checkpoint for clearest pronunciation over 211k; CPU pilot timing measured. Independent naturalness and pronunciation acceptance remain outstanding. Attribute Dragneel, Ichigo369 (collaboration credit) and Google LLC OpenSLR 43; retain dataset terms where applicable.",
+      "selection_evidence": [
+        "https://huggingface.co/Dragneel/nepali-vits-tts",
+        "https://huggingface.co/Ichigo369/nepali-vits-tts",
+        "https://www.openslr.org/43"
+      ]
     },
     "vits_runtime": {
       "status": "evaluation",
@@ -87,6 +92,27 @@
       "source": "https://huggingface.co/datasets/prathoshap/sushrota-sanskrit-asr-data",
       "license": "CC BY 4.0 (dataset declaration)",
       "hold_reason": "Contains human and synthetic subsets. A recitation_corpus preview row resembles Gita 3.30, but the registry holds that verse for doctrinal review. Its transcript also differs orthographically from the registered edition. Recording-level origin, reuse evidence, pronunciation, exact asset hash and phrase cues remain unverified."
+    },
+    "nepali_vits2_candidate": {
+      "status": "held",
+      "creator": "Dragneel",
+      "source": "https://huggingface.co/Dragneel/nepali-vits2-tts",
+      "license": "MIT; inherited OpenSLR 43 terms",
+      "hold_reason": "Experimental 54k checkpoint; author recommends VITS1 instead. No independent improvement demonstrated."
+    },
+    "nepali_fastpitch_candidate": {
+      "status": "held",
+      "creator": "waglesameer5",
+      "source": "https://huggingface.co/waglesameer5/nepali-tts-v1",
+      "license": "other (model card)",
+      "hold_reason": "65.69-hour model is promising but commercial model license and complete training-data provenance are not established. Do not install or use for public output until resolved."
+    },
+    "nepali_openbible_candidate": {
+      "status": "held",
+      "creator": "multilingual-tts",
+      "source": "https://huggingface.co/multilingual-tts/VITS-OpenBible-Nepali",
+      "license": "CC BY-SA 4.0",
+      "hold_reason": "Potential offline alternative; speaker selection and independent naturalness on Nepali devotional scripts not yet benchmarked. No production substitution."
     }
   }
 }
