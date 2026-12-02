@@ -5,11 +5,11 @@ Audit date: 2026-12-02. Repository: `mukudahal/MANTRAS-TIKTOK` (public). Baselin
 ## Evidence and scope
 
 - GitHub reported `push=true`, the feature branch was created, and a full local clone confirmed the `main` baseline. The Nov 28 commit was checked out in a separate worktree.
-- [Failed registry run (Nov 28)](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/46186569538/job/141107715089): 47 unittest results, 45 passing, one discovery/import error, one skipped render test. Failure: `tests/test_ingest.py`, line 8, `import numpy as np`; CI installed only `requirements.txt`, but NumPy is in `requirements-motion.txt`. Registry fingerprint assertions themselves passed. 
+- [Failed registry run (Nov 28)](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/46186569538/job/141107715089): 47 unittest results, 45 passing, one discovery/import error, one skipped render test. Failure: `tests/test_ingest.py`, line 8, `import numpy as np`; CI installed only `requirements.txt`, but NumPy is in `requirements-motion.txt`. Registry fingerprint assertions themselves passed.
 - The historical and current registry workflow use the same Git blob (`ca2413eecfd994c9c834d1ee3a42dbb9b44981b8`). Locally, isolating the historical commit with only `requirements.txt` reproduced `ModuleNotFoundError: No module named 'numpy'` in `test_ingest`. It ran 47 tests in 1.122 s, with 46 passing and one import error. Local FFmpeg was available, so the historical runner's skipped smoke test executed locally. Both updated CI workflows install all three existing Python dependency manifests and explicitly provision FFmpeg and Devanagari fonts. Both run on pull requests with read-only workflow permissions.
 - Recent scheduled runs: [Dec 2](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/46866360789), [Dec 1](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/46639530168), [Nov 30](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/46351724596), [Nov 29](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/46307396855) skipped. Dec 2 job `143408779062` had no executed steps. All four runs reached the scheduler and skipped the post job before any steps executed.
 
-Local verification with all three dependency manifests installed passed 50 main tests and nine motion tests, including the four ingestion cases and the FFmpeg H.264/AAC smoke test. Credential-free preflight measured one verified verse, zero eligible bundles and zero publication reservations.
+Local Python 3.11.18 verification with all three dependency manifests installed passed 50 main tests in 2.934 s and nine motion tests in 0.863 s, including the four ingestion cases and the FFmpeg H.264/AAC smoke test. Credential-free preflight measured one verified verse, zero eligible bundles and zero publication reservations.
 
 ## Current architecture
 
@@ -96,7 +96,7 @@ The CI font package `fonts-noto-core` declares SIL Open Font License 1.1 for the
 
 | Phase | Status |
 |---|---|
-| 0 · Audit and baseline | [~] Reproduced historical failure, traced gates, prepared CI fix. Local main and motion suites passed. Remote checks pending. |
+| 0 · Audit and baseline | [x] Historical failure reproduced, publishing gates traced, local CI baseline verified. See [PR #1 checks](https://github.com/mukudahal/MANTRAS-TIKTOK/pull/1/checks) for hosted verification and merge status. |
 | 1 · Content database and scripture pipeline | [ ] Pending |
 | 2 · Original story engine | [ ] Pending |
 | 3 · Natural voice | [ ] Pending |
