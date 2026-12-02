@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "sources": {
+    "nepali_vits_comparison": {
+      "status": "evaluation",
+      "creator": "Dragneel",
+      "source": "https://huggingface.co/Dragneel/nepali-vits-tts",
+      "revision": "2a25b14d913131f0673ef2bcab7b2fa4eade28d1",
+      "asset": "G_100000.pth",
+      "sha256": "2eddfa14bcc4f4b4780d525da0a5233dd76957d5e09f36312952112f533e57b4",
+      "license": "MIT",
+      "training_data": "OpenSLR SLR43, Google LLC, CC BY-SA 4.0",
+      "training_data_evidence": "https://www.openslr.org/43",
+      "output_sample_license": "CC BY-SA 4.0",
+      "notes": "Offline Nepali preview. Pronunciation and production acceptance remain separate."
+    },
+    "vits_runtime": {
+      "status": "evaluation",
+      "creator": "Jaehyeon Kim and VITS contributors",
+      "source": "https://github.com/jaywalnut310/vits/blob/2e561ba58618d021b5b8323d3765880f7e0ecfdb/LICENSE",
+      "revision": "2e561ba58618d021b5b8323d3765880f7e0ecfdb",
+      "license": "MIT"
+    },
+    "sagar_existing_sample": {
+      "status": "reference_only",
+      "asset": "samples/sagar_nepali_sample.mp3",
+      "notes": "Existing online voice sample. Production service and redistribution rights are unverified."
+    },
+    "gayatri_commons": {
+      "status": "held",
+      "scripture_id": "rigveda_3_62_10",
+      "creator": "Wilfredor",
+      "source": "https://commons.wikimedia.org/wiki/File:Gayatri_mantra.ogg",
+      "asset": "Gayatri_mantra.ogg",
+      "sha256": "5ee305bed7630cc4a98803f3d00ecb3b913d643dde929209e4bc1af2efa258c3",
+      "license": "CC0-1.0",
+      "duration_seconds": 20.924059,
+      "hold_reason": "Verified file and license. Source metadata does not establish the exact recited words, Vedic accent, or cue times for the registered verse."
+    },
+    "gita_2_64_commons": {
+      "status": "held",
+      "scripture_id": "bhagavad_gita_2_64",
+      "creator": "NehalDaveND",
+      "source": "https://commons.wikimedia.org/wiki/File:रागद्वेषवियुक्तैस्तु.wav",
+      "license": "CC BY-SA 4.0",
+      "hold_reason": "Candidate recording matches the verse incipit in the title. Exact words, pronunciation and phrase timing remain unverified."
+    }
+  }
+}

@@ -127,27 +127,40 @@ def concat_audio(chant: Path, meaning: list[Path], output: Path, gap: float) -> 
     return audio_duration(output)
 
 
-def normalized_audio(source: Path, destination: Path, *, music_path: Path | None = None) -> None:
-    """Two-pass loudnorm to -14 LUFS, -1.5dBTP; preserve chant pitch and tempo."""
+def normalized_audio(source: Path, destination: Path, *, music_path: Path | None = None,
+                     sfx_path: Path | None = None) -> None:
+    """Duck music under speech and master to -14 LUFS without changing speech timing."""
     with tempfile.TemporaryDirectory(prefix="mantra_mix_") as tempdir:
         mixed = Path(tempdir) / "mix.wav"
+        duration = audio_duration(source)
+        inputs = ["-i", source]
+        chain = ["[0:a]aresample=48000,aformat=channel_layouts=stereo[voice]"]
+        primary = "voice"
         if music_path:
-            d = audio_duration(source)
-            fade = max(0, d - 2.0)
-            filtergraph = (
-                "[0:a]aresample=48000,aformat=channel_layouts=stereo[voice];"
+            fade = max(0, duration - 2.0)
+            inputs.extend(["-stream_loop", "-1", "-i", music_path])
+            chain.extend([
+                "[voice]asplit=2[voicekey][voicemix]",
                 f"[1:a]aresample=48000,aformat=channel_layouts=stereo,"
-                f"volume=0.07,afade=t=in:st=0:d=1,afade=t=out:st={fade:.3f}:d=2[bed];"
-                "[bed][voice]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=450[duck];"
-                "[voice][duck]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[m]"
-            )
-            execute("ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-                    "-i", source, "-stream_loop", "-1", "-i", music_path,
-                    "-filter_complex", filtergraph, "-map", "[m]",
-                    "-t", f"{d:.6f}", "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", mixed)
-        else:
-            execute("ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-                    "-i", source, "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", mixed)
+                f"volume=0.07,afade=t=in:st=0:d=1,afade=t=out:st={fade:.3f}:d=2[bed]",
+                "[bed][voicekey]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=450[duck]",
+                "[voicemix][duck]amix=inputs=2:duration=first:normalize=0[withmusic]",
+            ])
+            primary = "withmusic"
+        if sfx_path:
+            sfx_index = 2 if music_path else 1
+            inputs.extend(["-i", sfx_path])
+            chain.extend([
+                f"[{sfx_index}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.18[fx]",
+                f"[{primary}][fx]amix=inputs=2:duration=first:normalize=0[withfx]",
+            ])
+            primary = "withfx"
+        if music_path or sfx_path:
+            chain.append(f"[{primary}]alimiter=limit=0.95:latency=1[out]")
+            primary = "out"
+        execute("ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                *inputs, "-filter_complex", ";".join(chain), "-map", f"[{primary}]",
+                "-t", f"{duration:.6f}", "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", mixed)
 
         result = execute("ffmpeg", "-hide_banner", "-nostats", "-i", mixed, "-af",
                          "loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json",
@@ -158,7 +171,7 @@ def normalized_audio(source: Path, destination: Path, *, music_path: Path | None
             raise RuntimeError("Could not measure first-pass loudness")
         values = json.loads(matches[-1])
         measurements = ("input_i", "input_tp", "input_lra", "input_thresh", "target_offset")
-        if not all(k in values for k in measurements):
+        if not all(k in values and math.isfinite(float(values[k])) for k in measurements):
             raise RuntimeError("Incomplete loudnorm measurements")
         params = ":".join([
             "loudnorm=I=-14", "TP=-1.5", "LRA=9",
