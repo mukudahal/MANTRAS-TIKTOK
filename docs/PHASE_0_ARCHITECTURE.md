@@ -97,7 +97,7 @@ The CI font package `fonts-noto-core` declares SIL Open Font License 1.1 for the
 | Phase | Status |
 |---|---|
 | 0 · Audit and baseline | [x] Historical failure reproduced, publishing gates traced, local CI baseline verified. See [PR #1 checks](https://github.com/mukudahal/MANTRAS-TIKTOK/pull/1/checks) for hosted verification and merge status. |
-| 1 · Content database and scripture pipeline | [ ] Pending |
+| 1 · Content database and scripture pipeline | See [Phase 1 catalog and verification](SCRIPTURE_CATALOG.md). |
 | 2 · Original story engine | [ ] Pending |
 | 3 · Natural voice | [ ] Pending |
 | 4 · Real animation and graphics | [ ] Pending |

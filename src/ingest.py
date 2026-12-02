@@ -13,11 +13,19 @@ from PIL import Image, ImageStat
 
 from .chant_gate import audio_duration, sha256_file
 from .config import ROOT
-from .mantra_registry import fingerprint
+from .dual_automation import persist_json
+from .mantra_registry import fingerprint, load_verified
+from .scripture_catalog import CATALOG, load_catalog, require_morning_entry
 
 AUDIO = (".ogg", ".mp3", ".wav", ".m4a", ".flac")
 IMAGES = (".jpg", ".jpeg", ".png")
 NEED = ("id", "title", "source", "reference", "sanskrit", "lines", "meaning_lines", "scripture_evidence")
+PRODUCTION_FIELDS = ("chant_review_file", "scene_images", "narration_files")
+CATALOG_FIELDS = (
+    "id", "kind", "source", "source_id", "reference", "scripture_evidence",
+    "title", "category", "sanskrit", "iast", "lines", "meaning_lines",
+    "nepali_explanation", "provenance",
+)
 
 
 def _plain(text: str) -> str:
@@ -77,18 +85,47 @@ def propose_cues(path: Path, lines: list[str]):
             for t, (a, b) in zip(lines, sound)]
 
 
-def prepare(root: Path = ROOT, speak=None, clean: bool = False) -> list[str]:
-    if speak is None:
-        from .voice import speak_nepali as speak
+def _same_passage(existing: dict, incoming: dict) -> bool:
+    return (existing["source"] == incoming["source"]
+            and existing["reference"] == incoming["reference"]
+            and fingerprint(existing["sanskrit"]) == fingerprint(incoming["sanskrit"]))
+
+
+def prepare(root: Path = ROOT, speak=None, clean: bool = False,
+            catalog_ids: list[str] | None = None) -> list[str]:
     inc = root / "incoming"
-    verses = json.loads((inc / "verses.json").read_text(encoding="utf-8"))
-    catalog = json.loads((root / "data" / "verified_mantras.json").read_text(encoding="utf-8"))
-    known = {i["id"] for i in catalog}
+    if catalog_ids:
+        inventory = load_catalog(root)
+        unknown = set(catalog_ids) - inventory.keys()
+        if unknown:
+            raise ValueError(f"Unknown scripture catalog IDs: {sorted(unknown)}")
+        verses = [inventory[mid] for mid in dict.fromkeys(catalog_ids)]
+    else:
+        verses = json.loads((inc / "verses.json").read_text(encoding="utf-8"))
+        inventory = load_catalog(root) if (root / CATALOG).is_file() else {}
+    catalog = load_verified(root / "data" / "verified_mantras.json")
+    known = {item["id"]: item for item in catalog}
+    known_text = {fingerprint(item["sanskrit"]): item["id"] for item in catalog}
     done = []
     for v in verses:
+        mid = v.get("id")
+        source_entry = inventory.get(mid)
+        if source_entry:
+            require_morning_entry(source_entry)
         check_verse(v)
-        mid = v["id"]
-        if mid in known or (root / "data" / "candidates" / f"{mid}.json").is_file():
+        if source_entry:
+            if (not _same_passage(source_entry, v) or v["lines"] != source_entry["lines"]
+                    or v["meaning_lines"] != source_entry["meaning_lines"]):
+                raise ValueError(f"{mid}: input differs from the verified catalog")
+            v = source_entry
+        existing = known.get(mid)
+        if existing and not _same_passage(existing, v):
+            raise ValueError(f"{mid}: cannot change existing scripture identity")
+        if known_text.get(fingerprint(v["sanskrit"]), mid) != mid:
+            raise ValueError(f"{mid}: scripture already exists under another id")
+        if (existing and all(existing.get(field) for field in PRODUCTION_FIELDS)) or (
+            root / "data" / "candidates" / f"{mid}.json"
+        ).is_file():
             print(f"{mid}: already prepared, skipped")
             continue
         chant_src = _find_chant(inc / "chants", mid)
@@ -106,6 +143,11 @@ def prepare(root: Path = ROOT, speak=None, clean: bool = False) -> list[str]:
             if digest in seen or digest in used:
                 raise ValueError(f"{mid}: image {p.name} was already used; every image must be new")
             seen.add(digest)
+        local_narration = [inc / "narration" / mid / f"{n}.mp3"
+                           for n in range(1, len(v["meaning_lines"]) + 1)]
+        if source_entry and any(not path.is_file() or path.stat().st_size < 4096
+                                or audio_duration(path) < .5 for path in local_narration):
+            raise ValueError(f"{mid}: supply reviewed Nepali MP3s in incoming/narration/{mid}/")
         chant_dest = root / "assets" / "chanting" / f"{mid}{chant_src.suffix.lower()}"
         chant_dest.parent.mkdir(parents=True, exist_ok=True)
         chant_dest.write_bytes(chant_src.read_bytes())
@@ -119,7 +161,11 @@ def prepare(root: Path = ROOT, speak=None, clean: bool = False) -> list[str]:
         for n, line in enumerate(v["meaning_lines"], 1):
             d = root / "assets" / "narration" / f"{mid}_{n}.mp3"
             d.parent.mkdir(parents=True, exist_ok=True)
-            if not d.is_file():
+            if source_entry:
+                d.write_bytes(local_narration[n - 1].read_bytes())
+            elif not d.is_file():
+                if speak is None:
+                    from .voice import speak_nepali as speak
                 speak(line, d)
             narration.append(d.relative_to(root).as_posix())
         review = root / "data" / "chant_reviews" / f"{mid}.json"
@@ -136,16 +182,16 @@ def prepare(root: Path = ROOT, speak=None, clean: bool = False) -> list[str]:
                 "license_evidence": "", "release_approved_by": "", "release_approved_at": "",
                 "cues": cues}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         cand = root / "data" / "candidates" / f"{mid}.json"
-        cand.parent.mkdir(parents=True, exist_ok=True)
-        cand.write_text(json.dumps({
-            "id": mid, "title": v["title"], "source": v["source"], "reference": v["reference"],
-            "sanskrit": v["sanskrit"], "lines": v["lines"], "meaning_lines": v["meaning_lines"],
-            "nepali_explanation": " ".join(v["meaning_lines"]),
-            "verification_status": "pending", "scripture_evidence": v["scripture_evidence"],
+        metadata = {key: v[key] for key in (CATALOG_FIELDS if source_entry else NEED)}
+        metadata["nepali_explanation"] = v.get("nepali_explanation") or " ".join(v["meaning_lines"])
+        persist_json({
+            **metadata,
+            "verification_status": "pending",
             "chant_file": chant_dest.relative_to(root).as_posix(),
             "chant_review_file": review.relative_to(root).as_posix(),
-            "scene_images": scenes, "narration_files": narration},
-            ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            "scene_images": scenes,
+            "narration_files": narration,
+        }, cand)
         if clean:
             chant_src.unlink()
             for p in scene_src:
@@ -157,18 +203,42 @@ def prepare(root: Path = ROOT, speak=None, clean: bool = False) -> list[str]:
 def promote(mantra_id: str, text_verified: bool, root: Path = ROOT) -> None:
     if not text_verified:
         raise PermissionError("Check the verse text against its source, then pass --text-verified")
+    if not re.fullmatch(r"[a-z0-9_]+", mantra_id):
+        raise ValueError("Invalid mantra id")
     from .auto_renderer import approved_catalog_item
     cand = root / "data" / "candidates" / f"{mantra_id}.json"
     item = json.loads(cand.read_text(encoding="utf-8"))
+    if item["id"] != mantra_id:
+        raise ValueError("Candidate ID does not match the requested ID")
+    source_entry = load_catalog(root).get(mantra_id) if (root / CATALOG).is_file() else None
+    if source_entry:
+        require_morning_entry(source_entry)
+        if any(item.get(field) != source_entry[field] for field in CATALOG_FIELDS):
+            raise ValueError(f"{mantra_id}: staged candidate differs from approved scripture inventory")
+        for field in ("doctrinal_review", "doctrinal_reviewer", "doctrinal_reviewed_at"):
+            if field in source_entry:
+                item[field] = source_entry[field]
     item["verification_status"] = "verified"
-    approved_catalog_item(item, root)  # raises if review, cues, images or audio are not approved
+    approved_catalog_item(item, root)
     cat = root / "data" / "verified_mantras.json"
-    items = json.loads(cat.read_text(encoding="utf-8"))
+    items = load_verified(cat)
     fp = fingerprint(item["sanskrit"])
-    if any(i["id"] == item["id"] or fingerprint(i["sanskrit"]) == fp for i in items):
-        raise ValueError(f"{mantra_id} is already in the catalog")
-    items.append(item)
-    cat.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for index, existing in enumerate(items):
+        if existing["id"] == mantra_id:
+            if not _same_passage(existing, item):
+                raise ValueError(f"{mantra_id}: cannot change existing scripture identity")
+            if all(existing.get(field) for field in PRODUCTION_FIELDS):
+                raise ValueError(f"{mantra_id}: production catalog entry already exists")
+            enriched = {**existing, **item}
+            if not enriched.get("music_license_file"):
+                enriched.pop("music_file", None)
+            items[index] = enriched
+            break
+        if fingerprint(existing["sanskrit"]) == fp:
+            raise ValueError(f"{mantra_id}: scripture already exists under another id")
+    else:
+        items.append(item)
+    persist_json(items, cat)
     cand.unlink()
 
 
@@ -177,17 +247,18 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     prep = sub.add_parser("prepare")
     prep.add_argument("--clean", action="store_true", help="delete the incoming copies after they are stored")
+    prep.add_argument("--catalog-id", action="append", help="Select a verified inventory entry")
     pr = sub.add_parser("promote")
     pr.add_argument("mantra_id")
     pr.add_argument("--text-verified", action="store_true")
     args = ap.parse_args(argv)
     if args.cmd == "prepare":
-        for mid in prepare(clean=args.clean):
+        for mid in prepare(clean=args.clean, catalog_ids=args.catalog_id):
             print(f"{mid}: prepared. Next: listen to the chant, fix the cue times and set the "
                   f"checks to true in data/chant_reviews/{mid}.json, then run promote.")
     else:
         promote(args.mantra_id, args.text_verified)
-        print(f"{args.mantra_id}: added to the verified catalog.")
+        print(f"{args.mantra_id}: saved to the verified catalog.")
     return 0
 
 
