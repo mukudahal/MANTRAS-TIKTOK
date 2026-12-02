@@ -14,6 +14,9 @@ on:
       - '.github/workflows/dual-daily-publish.yml'
       - '.github/workflows/dual-preflight-ci.yml'
       - 'data/verified_mantras.json'
+      - 'requirements*.txt'
+      - '.github/actions/test-environment/**'
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,9 +29,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install dependencies needed for all new publishing gates
-        run: |
-          python -m pip install -r requirements.txt -r requirements-motion.txt -r requirements-publish.txt
+          cache: pip
+          cache-dependency-path: 'requirements*.txt'
+      - uses: ./.github/actions/test-environment
       - name: Run no-network automation unit tests
         run: python -m unittest discover -s tests -v
       - name: Inspect content readiness WITHOUT credentials or uploads

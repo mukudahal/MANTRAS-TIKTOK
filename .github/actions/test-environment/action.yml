@@ -1,0 +1,22 @@
+name: Install and verify CI test dependencies
+description: Shared no-secret environment for registry, ingestion, render and publisher tests
+runs:
+  using: composite
+  steps:
+    - name: Install all repository Python dependencies
+      shell: bash
+      run: |
+        python -m pip install -r requirements.txt -r requirements-motion.txt -r requirements-publish.txt
+        python -m pip check
+    - name: Install required media tools and fonts
+      shell: bash
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y ffmpeg fontconfig fonts-noto-core
+    - name: Verify test prerequisites (no network or credentials)
+      shell: bash
+      run: |
+        python -c "import numpy, PIL, requests, edge_tts, cv2, regex, fontTools, googleapiclient, google.auth, nacl"
+        ffmpeg -version
+        ffprobe -version
+        fc-match --format '%{family}\n' 'Noto Sans Devanagari' | grep -i 'Noto Sans Devanagari'
