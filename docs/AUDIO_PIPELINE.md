@@ -62,11 +62,24 @@ uses synthetic tones. Production audio still requires rights evidence.
 The CC0 Gayatri file checksum agrees with Wikimedia metadata, and
 FFprobe measured 20.924 s. Its source identifies the work and creator.
 It does not document pronunciation, verse-exact words or phrase cues for the
-registered Rigveda excerpt. The CC BY-SA 4.0 Bhagavad Gita 2.64 candidate
-also lacks this evidence. The existing chant gate remains the release
-boundary and checks recording identity, words, pronunciation, cue timing
-and rights. Keep these candidates held until a qualified source provides
-that evidence. No synthetic Sanskrit is substituted.
+registered Rigveda excerpt. The original CC BY-SA 4.0 Bhagavad Gita 2.64
+WAV matched the publisher's checksum and measured 15.448 s. Its source
+title matches the first words of the verse. Its TimedText page provides
+no verified phrase cues, and pronunciation remains unchecked.
+
+The Gita audio dataset declares Apache-2.0 and aligns recordings by
+verse. Its documentation does not identify the recording provenance
+or show that the compiler can grant reuse rights for the recordings. The Matheson
+Trust names a human performer for its Gayatri recording, but publishes
+it with a copyright notice and no established reuse grant. The IIT Bombay
+speech corpus carries noncommercial terms. Those sources remain held.
+
+The chant gate checks the exact audio hash, human pronunciation and
+words, rights, timing and one cue per Sanskrit phrase. It rejects
+non-finite and Boolean cue times, invalid probe durations and malformed
+review records. Keep the references held until a qualified source
+provides evidence for the specific recording. Sanskrit is supplied by
+a verified original recitation.
 
 See [the audio-source manifest](../data/audio_sources.json) for cited origins,
 licenses, hashes and hold reasons.

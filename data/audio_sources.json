@@ -43,7 +43,32 @@
       "creator": "NehalDaveND",
       "source": "https://commons.wikimedia.org/wiki/File:रागद्वेषवियुक्तैस्तु.wav",
       "license": "CC BY-SA 4.0",
-      "hold_reason": "Candidate recording matches the verse incipit in the title. Exact words, pronunciation and phrase timing remain unverified."
+      "asset": "रागद्वेषवियुक्तैस्तु.wav",
+      "sha256": "110c180438d55700aca61401040c3cb73c5e9f700e80945b636ad49cf6f65087",
+      "duration_seconds": 15.448118,
+      "hold_reason": "Verified original WAV checksum against Wikimedia metadata. The title matches the verse incipit. The source provides no verified phrase cues or pronunciation review."
+    },
+    "gita_verse_aligned_dataset": {
+      "status": "held",
+      "creator": "Dhruv Jaradi (dataset compiler)",
+      "source": "https://huggingface.co/datasets/JDhruv14/Bhagavad-Gita_Audio",
+      "license": "Apache-2.0 (dataset declaration)",
+      "hold_reason": "Verse alignment at the dataset row level does not establish who made the recordings, the compiler's rights to license the voices, or exact phrase timing."
+    },
+    "gayatri_matheson_reference": {
+      "status": "held",
+      "scripture_id": "rigveda_3_62_10",
+      "creator": "Pandit Jasraj (reciter credited by The Matheson Trust)",
+      "source": "https://www.themathesontrust.org/library/gayatri",
+      "license": "Copyrighted; no reuse permission established",
+      "hold_reason": "The page identifies the human performer and text. The recording includes repeated liturgical recitation, and this specific asset has no verified reuse permission."
+    },
+    "vaksancayah_sanskrit_corpus": {
+      "status": "held",
+      "creator": "IIT Bombay",
+      "source": "https://www.cse.iitb.ac.in/~asr/",
+      "license": "CC BY-NC 4.0",
+      "hold_reason": "Noncommercial terms and no verified chant clip and phrase cues for an intake verse."
     }
   }
 }

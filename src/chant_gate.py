@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -36,9 +37,9 @@ def audio_duration(path: Path) -> float:
         if not report.get("streams") or report["streams"][0].get("codec_type") != "audio":
             raise ChantRejected("Source has no audio stream")
         duration = float(report["format"]["duration"])
-    except (OSError, subprocess.CalledProcessError, json.JSONDecodeError, ValueError, KeyError) as exc:
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as exc:
         raise ChantRejected(f"ffprobe could not verify the chant: {exc}") from exc
-    if duration <= 0:
+    if not math.isfinite(duration) or duration <= 0:
         raise ChantRejected("Chant has invalid duration")
     return duration
 
@@ -47,18 +48,24 @@ def validate_cues(
     cues: list[dict[str, Any]], lines: list[str], duration_seconds: float
 ) -> list[dict[str, Any]]:
     """Validate exact manual/aligned cues; do not divide a recording by guesses."""
+    if not math.isfinite(duration_seconds) or duration_seconds <= 0:
+        raise ChantRejected("Chant has invalid duration")
     if len(cues) != len(lines) or not lines:
         raise ChantRejected("Exactly one verified cue per original Sanskrit phrase is required")
     last_end = 0.0
     clean: list[dict[str, Any]] = []
     for index, (cue, expected) in enumerate(zip(cues, lines)):
-        if cue.get("text") != expected:
+        if not isinstance(cue, dict) or cue.get("text") != expected:
             raise ChantRejected(f"Cue {index + 1} Sanskrit text differs from the scripture")
         try:
-            start = float(cue["start_seconds"])
-            end = float(cue["end_seconds"])
-        except (ValueError, TypeError, KeyError) as exc:
-            raise ChantRejected(f"Cue {index + 1} needs numeric times") from exc
+            raw_start, raw_end = cue["start_seconds"], cue["end_seconds"]
+            if isinstance(raw_start, bool) or isinstance(raw_end, bool):
+                raise TypeError("Boolean times are invalid")
+            start, end = float(raw_start), float(raw_end)
+        except (ValueError, TypeError, KeyError, OverflowError) as exc:
+            raise ChantRejected(f"Cue {index + 1} needs finite numeric times") from exc
+        if not math.isfinite(start) or not math.isfinite(end):
+            raise ChantRejected(f"Cue {index + 1} needs finite numeric times")
         if start < 0 or end - start < 0.4 or end > duration_seconds + 0.08:
             raise ChantRejected(f"Cue {index + 1} timing is outside the actual recording")
         if start < last_end - 0.025:
@@ -82,7 +89,12 @@ def approve_recording(
     review_path = Path(review_path)
     if not review_path.is_file():
         raise ChantRejected(f"Signed-off audio review missing: {review_path}")
-    review = json.loads(review_path.read_text(encoding="utf-8"))
+    try:
+        review = json.loads(review_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ChantRejected("Could not read the audio review JSON") from exc
+    if not isinstance(review, dict):
+        raise ChantRejected("Audio review must be a JSON object")
     required_true = (
         "is_human_recitation", "words_checked_by_human",
         "pronunciation_checked_by_human", "usage_rights_checked",
@@ -90,7 +102,8 @@ def approve_recording(
     )
     if any(review.get(k) is not True for k in required_true):
         raise ChantRejected("Human pronunciation, authenticity and rights review not approved")
-    if not review.get("reviewer") or not review.get("reviewed_at") or not review.get("license_evidence"):
+    evidence = ("reviewer", "reviewed_at", "license_evidence")
+    if any(not isinstance(review.get(key), str) or not review[key].strip() for key in evidence):
         raise ChantRejected("Reviewer name, date and rights evidence are mandatory")
     if review.get("mantra_id") != scripture["id"]:
         raise ChantRejected("Recording approved for the wrong mantra")
@@ -98,7 +111,8 @@ def approve_recording(
     if review.get("sha256") != digest:
         raise ChantRejected("Chant file has changed since the pronunciation review")
     duration = audio_duration(chant_path)
-    if review.get("audio_kind") != "human_original" or review.get("speed_factor", 1.0) != 1.0:
+    speed = review.get("speed_factor", 1.0)
+    if review.get("audio_kind") != "human_original" or isinstance(speed, bool) or speed != 1.0:
         raise ChantRejected("AI-voice chanting and altered-speed recordings are prohibited")
     cue_rows = review.get("cues")
     if not isinstance(cue_rows, list):
