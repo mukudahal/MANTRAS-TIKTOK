@@ -2,12 +2,75 @@
 import argparse
 import hashlib
 import json
+import os
+import re
+import tempfile
+import time
+import urllib.error
 from pathlib import Path
 import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 5 * 1024 * 1024
+
+
+def validate_original(audio, candidate):
+    if (len(audio) > MAX_BYTES or len(audio) != candidate["size_bytes"]
+            or hashlib.sha1(audio).hexdigest() != candidate["publisher_sha1"]
+            or hashlib.sha256(audio).hexdigest() != candidate["sha256"]):
+        raise ValueError("Original WAV identity mismatch")
+    if audio[:4] != b"RIFF" or audio[8:12] != b"WAVE":
+        raise ValueError("Expected original WAV")
+
+
+def fetch_original(candidate):
+    request = urllib.request.Request(candidate["download_url"], headers={
+        "User-Agent": "MANTRAS-TIKTOK-review/1.0 (https://github.com/mukudahal/MANTRAS-TIKTOK)"
+    })
+    with urllib.request.urlopen(request, timeout=60) as source:
+        return source.read(MAX_BYTES + 1)
+
+
+def cached_original(candidate, cache_dir, *, fetch=fetch_original, pause=time.sleep):
+    """Use only exact bytes; recover corrupt cache and retry transient failures."""
+    digest = candidate["sha256"]
+    if not re.fullmatch(r"[a-f0-9]{64}", digest):
+        raise ValueError("Invalid original SHA-256")
+    cache_dir = Path(cache_dir)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    path = cache_dir / (digest + ".wav")
+    if path.is_file() and not path.is_symlink():
+        with path.open("rb") as source:
+            cached = source.read(MAX_BYTES + 1)
+        try:
+            validate_original(cached, candidate)
+            return cached
+        except ValueError:
+            pass
+    for attempt in range(3):
+        try:
+            audio = fetch(candidate)
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
+                raise
+        except (OSError, TimeoutError):
+            if attempt == 2:
+                raise
+        pause(2 ** attempt)
+    validate_original(audio, candidate)
+    with tempfile.NamedTemporaryFile(dir=cache_dir, delete=False) as tmp:
+        name = Path(tmp.name)
+        try:
+            tmp.write(audio)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+            tmp.close()
+            name.replace(path)
+        finally:
+            name.unlink(missing_ok=True)
+    return audio
 
 
 def make_packet(audio, candidate, review, verse, output):
@@ -17,13 +80,9 @@ def make_packet(audio, candidate, review, verse, output):
             or verse["verification_status"] != "verified"
             or verse["doctrinal_review"] != "not_required"):
         raise ValueError("Not an eligible held candidate")
-    if (len(audio) != candidate["size_bytes"]
-            or hashlib.sha1(audio).hexdigest() != candidate["publisher_sha1"]
-            or hashlib.sha256(audio).hexdigest() != candidate["sha256"]
-            or review["sha256"] != candidate["sha256"]):
+    validate_original(audio, candidate)
+    if review["sha256"] != candidate["sha256"]:
         raise ValueError("Original WAV identity mismatch")
-    if audio[:4] != b"RIFF" or audio[8:12] != b"WAVE":
-        raise ValueError("Expected original WAV")
     flags = ("is_human_recitation", "recording_listened_to", "words_checked_by_human",
              "pronunciation_checked_by_human", "usage_rights_checked", "no_time_stretch")
     if (any(review.get(k) is not False for k in flags)
@@ -61,6 +120,7 @@ def make_packet(audio, candidate, review, verse, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audio", type=Path)
+    parser.add_argument("--cache-dir", type=Path, default=ROOT / "output/chant-cache")
     parser.add_argument("--output", type=Path, default=Path("output/gita-2-64-review.zip"))
     args = parser.parse_args()
     data = ROOT / "data"
@@ -71,11 +131,7 @@ def main():
         with args.audio.open("rb") as source:
             audio = source.read(MAX_BYTES + 1)
     else:
-        request = urllib.request.Request(candidate["download_url"], headers={
-            "User-Agent": "MANTRAS-TIKTOK-review/1.0 (https://github.com/mukudahal/MANTRAS-TIKTOK)"
-        })
-        with urllib.request.urlopen(request, timeout=60) as source:
-            audio = source.read(MAX_BYTES + 1)
+        audio = cached_original(candidate, args.cache_dir)
     if len(audio) > MAX_BYTES:
         raise ValueError("Audio exceeds download size limit")
     print(make_packet(audio, candidate, review, verse, args.output))

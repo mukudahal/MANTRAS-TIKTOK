@@ -1,0 +1,7 @@
+# Phase 3 remaining intake: source and cache recovery
+
+The chapter 2 Wikimedia category contains 72 filename entries. The separate candidate index maps 21 additional eligible catalog verses by filename incipit, plus the previously checked Gita 2.64 packet. Four individual pages (2.47, 2.48, 2.50, 2.63) declare original work by NehalDaveND and CC BY-SA 4.0. Other rows are discovery only. This is not evidence of correct full recitation, reusable final video rights, or actual SHA-256; retain the holds. Review each original recording and all relevant license conditions before use.
+
+The Gita 2.64 packet now uses a content-addressed cache, rechecks exact size and both hashes before returning data, retries transient network errors at most twice, replaces corrupted cache only with verified bytes, and never caches an invalid download. The offline model installer similarly checks hashes and repairs corrupt model files atomically after bounded retries. The listening workflow caches only model data, not upstream executable Python code. No external paid service or publication is enabled.
+
+Human review remains necessary: check the original Sanskrit recording's exact verse, pronunciation, and measured phrase cues; assess both Nepali speed samples for naturalness, correctness and devotional delivery. Do not manufacture review flags. The approved visual lock and original schedule are unchanged.
