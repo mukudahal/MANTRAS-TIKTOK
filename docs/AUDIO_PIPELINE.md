@@ -62,11 +62,32 @@ uses synthetic tones. Production audio still requires rights evidence.
 The CC0 Gayatri file checksum agrees with Wikimedia metadata, and
 FFprobe measured 20.924 s. Its source identifies the work and creator.
 It does not document pronunciation, verse-exact words or phrase cues for the
-registered Rigveda excerpt. The CC BY-SA 4.0 Bhagavad Gita 2.64 candidate
-also lacks this evidence. The existing chant gate remains the release
-boundary and checks recording identity, words, pronunciation, cue timing
-and rights. Keep these candidates held until a qualified source provides
-that evidence. No synthetic Sanskrit is substituted.
+registered Rigveda excerpt. The original CC BY-SA 4.0 Bhagavad Gita 2.64
+WAV matched the publisher's checksum and measured 15.448 s. Its source
+title matches the first words of the verse. Its TimedText page provides
+no verified phrase cues, and pronunciation remains unchecked.
+
+The Gita audio dataset declares Apache-2.0 and aligns recordings by
+verse. Its documentation does not identify the recording provenance
+or show that the compiler can grant reuse rights for the recordings. The Matheson
+Trust names a human performer for its Gayatri recording, but publishes
+it with a copyright notice and no established reuse grant. The IIT Bombay
+speech corpus carries noncommercial terms. Those sources remain held.
+
+The chant gate checks the exact audio hash, human pronunciation and
+words, rights, timing and one cue per Sanskrit phrase. It rejects
+non-finite and Boolean cue times, invalid probe durations and malformed
+review records. Keep the references held until a qualified source
+provides evidence for the specific recording. Sanskrit is supplied by
+a verified original recitation.
 
 See [the audio-source manifest](../data/audio_sources.json) for cited origins,
 licenses, hashes and hold reasons.
+
+## Additional human-recording candidates and review intake
+
+The [Vāgdhenu original chant corpus](https://huggingface.co/datasets/prathoshap/vagdhenu-data) documents 1,467 clips, one reciter (the author), original recordings and CC BY 4.0 licensing. It is classical non-Vedic chanting, not verified Vedic svara. No currently eligible registry match or clip-level review has been established. The separate synthesized model output is not an original human recording.
+
+The [Su-śrotā dataset](https://huggingface.co/datasets/prathoshap/sushrota-sanskrit-asr-data) declares CC BY 4.0 and includes both recitation and synthetic subsets. Its preview includes a Gita 3.30-like recitation row, but that verse is currently doctrinally held and its transcript has a spelling difference from the registered edition. Do not approve it or infer recording-specific rights from the dataset label alone.
+
+The first reviewer-ready candidate remains Gita 2.64. Use the exact original WAV linked in the manifest; verify SHA-256 `110c180438d55700aca61401040c3cb73c5e9f700e80945b636ad49cf6f65087` before listening. The [held review template](../data/chant_reviews/bhagavad_gita_2_64.template.json) contains the exact catalog phrases and the previously measured asset hash. All review flags remain false, reviewer identity is empty, and timings are null. A qualified human reviewer must supply observed phrase start/end times, word and pronunciation review, and rights evidence including CC BY-SA attribution and applicable adaptation obligations. Keep public-release approval separate. Do not rename or install this template as an approved production review until the actual evidence exists.

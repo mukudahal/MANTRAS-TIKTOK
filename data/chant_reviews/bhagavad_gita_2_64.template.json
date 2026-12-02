@@ -1,0 +1,32 @@
+{
+  "_instruction": "HELD TEMPLATE ONLY. A qualified reviewer must listen to the exact original WAV, verify all words, pronunciation and reuse rights, and supply actual phrase times. Never approve based on this template or source title alone.",
+  "mantra_id": "bhagavad_gita_2_64",
+  "audio_kind": "human_original",
+  "is_human_recitation": false,
+  "recording_listened_to": false,
+  "words_checked_by_human": false,
+  "pronunciation_checked_by_human": false,
+  "usage_rights_checked": false,
+  "no_time_stretch": false,
+  "speed_factor": 1,
+  "sha256": "110c180438d55700aca61401040c3cb73c5e9f700e80945b636ad49cf6f65087",
+  "reviewer": "",
+  "reviewed_at": "",
+  "license_evidence": "",
+  "candidate_license": "CC BY-SA 4.0",
+  "candidate_source": "https://commons.wikimedia.org/wiki/File:रागद्वेषवियुक्तैस्तु.wav",
+  "release_approved_by": "",
+  "release_approved_at": "",
+  "cues": [
+    {
+      "text": "रागद्वेषवियुक्तैस्तु विषयानिन्द्रियैश्चरन्।",
+      "start_seconds": null,
+      "end_seconds": null
+    },
+    {
+      "text": "आत्मवश्यैर्विधेयात्मा प्रसादमधिगच्छति ॥",
+      "start_seconds": null,
+      "end_seconds": null
+    }
+  ]
+}
