@@ -15,6 +15,32 @@ class ChantGateTests(unittest.TestCase):
             {"text": self.lines[1], "start_seconds": 4.3, "end_seconds": 7.5},
         ]
 
+    def test_held_gita_template_matches_catalog_and_fails_closed(self):
+        data = Path(__file__).resolve().parents[1] / "data"
+        template_path = data / "chant_reviews" / "bhagavad_gita_2_64.template.json"
+        review = json.loads(template_path.read_text(encoding="utf-8"))
+        catalog = json.loads((data / "scripture_catalog.json").read_text(encoding="utf-8"))
+        sources = json.loads((data / "audio_sources.json").read_text(encoding="utf-8"))["sources"]
+        scripture = next(row for row in catalog["entries"] if row["id"] == review["mantra_id"])
+        candidate = sources["gita_2_64_commons"]
+        self.assertEqual(candidate["status"], "held")
+        self.assertEqual(review["sha256"], candidate["sha256"])
+        self.assertEqual(review["candidate_source"], candidate["source"])
+        self.assertEqual([cue["text"] for cue in review["cues"]], scripture["lines"])
+        for cue in review["cues"]:
+            self.assertIsNone(cue["start_seconds"])
+            self.assertIsNone(cue["end_seconds"])
+        for key in ("is_human_recitation", "recording_listened_to", "words_checked_by_human",
+                    "pronunciation_checked_by_human", "usage_rights_checked", "no_time_stretch"):
+            self.assertIs(review[key], False)
+        self.assertFalse(review["release_approved_by"])
+        self.assertFalse(review["release_approved_at"])
+        with tempfile.TemporaryDirectory() as folder:
+            audio = Path(folder) / "fixture.wav"
+            audio.write_bytes(b"x" * 8192)
+            with self.assertRaisesRegex(ChantRejected, "not approved"):
+                approve_recording(audio, template_path, scripture)
+
     def test_rejects_unaligned_text(self):
         bad = [dict(self.cues[0], text="गायत्री"), self.cues[1]]
         with self.assertRaises(ChantRejected):
