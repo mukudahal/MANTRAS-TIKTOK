@@ -69,14 +69,21 @@ def main():
     verse = next(v for v in catalog["entries"] if v["id"] == source["scripture_id"])
     if verse["verification_status"] != "verified" or verse["doctrinal_review"] != "not_required":
         raise ValueError("Verse not eligible for held evaluation")
+    reflection = json.loads((ROOT / "data/gita_2_64_reflection.json").read_text(encoding="utf-8"))
+    if reflection["scripture_id"] != verse["id"] or reflection["kind"] != "original_practical_reflection" or reflection["status"] != "held" or reflection["source"] != verse["scripture_evidence"]:
+        raise ValueError("Invalid held commentary provenance")
     narration = synth(verse["nepali_explanation"], "gita-2-64-nepali", out, model)
+    commentary = synth(reflection["text"], "gita-2-64-reflection", out, model)
     combined = out / "gita-2-64-combined-raw.wav"
-    seconds = concat_audio(chant, [narration], combined, gap=.4)
+    seconds = concat_audio(chant, [narration, commentary], combined, gap=.4)
+    if not 30 <= seconds <= 60:
+        raise ValueError(f"Morning audio must be 30–60 seconds; measured {seconds:.3f}; do not stretch or pad")
     master = out / "gita-2-64-held-master.wav"
     normalized_audio(combined, master)
     results = {"status": "HELD", "human_review": False, "release_approved": False,
                "chant_source": source, "voice": "pinned offline VITS 100k",
                "background_music": "none; no unverified music used",
+               "commentary": reflection,
                "gita": {**measure(master, seconds), "morning_duration_target_met": 30 <= seconds <= 60},
                "stories": []}
     for episode in (1, 2):

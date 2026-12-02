@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/benchmark_audio.py'
       - 'tests/test_audio_benchmark.py'
+      - 'data/gita_2_64_reflection.json'
       - '.github/workflows/audio-benchmark.yml'
 permissions:
   contents: read

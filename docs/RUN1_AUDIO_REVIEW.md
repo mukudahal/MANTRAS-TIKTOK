@@ -1,0 +1,11 @@
+# Run 1 — outstanding listening review and audio release gates
+
+Technical benchmark evidence: [PR 9 integrated audio](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/46977534918/artifacts/15657544247), [Nepali voice A/B](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/46972966453/artifacts/15658136345), [original Gita 2.64](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/46967423077/artifacts/15654616111). GitHub artifacts require login and expire after seven days; rerun the named read-only workflows if needed.
+
+1. Sanskrit: qualified reviewer downloads the current original chant packet, listens to the entire original recording, verifies each exact phrase, pronunciation, licensing evidence and measured phrase boundaries. Complete the supplied JSON only after real checks. Separate release permission remains blank. No Sanskrit TTS, time-stretch or guessed cue timings.
+2. Nepali: fluent listener compares VITS 95% and 100% samples against the supplied script and the full revised morning and evening benchmark. Record chosen rate, reviewer/date, clip hashes, word errors, naturalness, prosody, intelligibility and devotional delivery. Default 95% is a technical evaluation choice, not an independently approved voice. If unacceptable, leave held and report the concrete pronunciation errors.
+3. Revised morning benchmark adds separately identified original practical commentary based on Gita 2.64, not new scripture or artificial silence. Technical workflow rejects a duration outside 30–60s. Stories remain within their existing 100/102s planned budgets.
+4. Music/SFX are optional, disabled for the baseline. Never substitute unlicensed media. Before enabling any bed or effect, document actual rights, attribution and audible suitability; preserve intelligibility of chant and speech. No paid generation or public publication.
+5. 21 extra chant candidates in the held index need individual source/rights/byte/words/cue review. They are not 21 approved recordings. Expand the library toward 365 unique morning slots as a continuing inventory requirement.
+
+Phase 3 remains blocked on genuine human listening/rights evidence; technical CI and a merged design lock do not change that status. No changes to the two Nepal publication times or approved visual style.
