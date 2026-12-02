@@ -6,6 +6,12 @@ on:
       - 'src/dual_poster.py'
       - 'src/auto_renderer.py'
       - 'src/story_engine.py'
+      - 'src/offline_voice.py'
+      - 'src/narration_plan.py'
+      - 'src/maha_v4_video.py'
+      - 'scripts/prepare_nepali_voice.sh'
+      - 'tests/test_narration_plan.py'
+      - 'motion_tests/**'
       - 'src/youtube_api.py'
       - 'src/tiktok_api.py'
       - 'src/tiktok_oauth.py'
@@ -18,6 +24,7 @@ on:
       - 'data/verified_mantras.json'
       - 'data/stories/**'
       - 'data/story_plans/**'
+      - 'data/audio_sources.json'
       - 'requirements*.txt'
       - '.github/actions/test-environment/**'
   pull_request:
@@ -38,6 +45,10 @@ jobs:
       - uses: ./.github/actions/test-environment
       - name: Run no-network automation unit tests
         run: python -m unittest discover -s tests -v
+      - name: Check the pinned voice installer shell syntax
+        run: bash -n scripts/prepare_nepali_voice.sh
+      - name: Check motion and audio fixtures
+        run: python -m unittest discover -s motion_tests -v
       - name: Compile the evening pilot screenplay
         run: python -m src.story_engine nachiketa > /dev/null
       - name: Inspect content readiness WITHOUT credentials or uploads
