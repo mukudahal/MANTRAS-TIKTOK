@@ -83,3 +83,11 @@ a verified original recitation.
 
 See [the audio-source manifest](../data/audio_sources.json) for cited origins,
 licenses, hashes and hold reasons.
+
+## Additional human-recording candidates and review intake
+
+The [Vāgdhenu original chant corpus](https://huggingface.co/datasets/prathoshap/vagdhenu-data) documents 1,467 clips, one reciter (the author), original recordings and CC BY 4.0 licensing. It is classical non-Vedic chanting, not verified Vedic svara. No currently eligible registry match or clip-level review has been established. The separate synthesized model output is not an original human recording.
+
+The [Su-śrotā dataset](https://huggingface.co/datasets/prathoshap/sushrota-sanskrit-asr-data) declares CC BY 4.0 and includes both recitation and synthetic subsets. Its preview includes a Gita 3.30-like recitation row, but that verse is currently doctrinally held and its transcript has a spelling difference from the registered edition. Do not approve it or infer recording-specific rights from the dataset label alone.
+
+The first reviewer-ready candidate remains Gita 2.64. Use the exact original WAV linked in the manifest; verify SHA-256 `110c180438d55700aca61401040c3cb73c5e9f700e80945b636ad49cf6f65087` before listening. The [held review template](../data/chant_reviews/bhagavad_gita_2_64.template.json) contains the exact catalog phrases and the previously measured asset hash. All review flags remain false, reviewer identity is empty, and timings are null. A qualified human reviewer must supply observed phrase start/end times, word and pronunciation review, and rights evidence including CC BY-SA attribution and applicable adaptation obligations. Keep public-release approval separate. Do not rename or install this template as an approved production review until the actual evidence exists.

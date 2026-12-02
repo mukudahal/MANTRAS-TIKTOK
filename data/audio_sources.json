@@ -69,6 +69,20 @@
       "source": "https://www.cse.iitb.ac.in/~asr/",
       "license": "CC BY-NC 4.0",
       "hold_reason": "Noncommercial terms and no verified chant clip and phrase cues for an intake verse."
+    },
+    "vagdhenu_human_recordings": {
+      "status": "held",
+      "creator": "Prathosh A P (dataset author and reciter)",
+      "source": "https://huggingface.co/datasets/prathoshap/vagdhenu-data",
+      "license": "CC BY 4.0",
+      "hold_reason": "Author explicitly owns the single-speaker original recordings. Dataset card lists classical non-Vedic sessions, not a verified match to a currently eligible registry verse. No exact asset hash, qualified clip-level pronunciation review or phrase cues established. Do not substitute synthesized Vāgdhenu output."
+    },
+    "sushrota_recitation_corpus": {
+      "status": "held",
+      "creator": "Prathosh A P (dataset author); individual reciters unnamed",
+      "source": "https://huggingface.co/datasets/prathoshap/sushrota-sanskrit-asr-data",
+      "license": "CC BY 4.0 (dataset declaration)",
+      "hold_reason": "Contains human and synthetic subsets. A recitation_corpus preview row resembles Gita 3.30, but the registry holds that verse for doctrinal review. Its transcript also differs orthographically from the registered edition. Recording-level origin, reuse evidence, pronunciation, exact asset hash and phrase cues remain unverified."
     }
   }
 }
