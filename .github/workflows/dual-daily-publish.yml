@@ -25,12 +25,13 @@ concurrency:
 
 jobs:
   post:
-    # Avoid consuming paid/private-repo runner minutes while publishing is gated.
-    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_DUAL_PUBLICATION == 'true'
+    # Owner-requested publishing pause. Preserve the Nepal schedule for later resumption.
+    # Only non-publishing preflight is permitted while the pause is in place.
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'preflight'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      ENABLE_DUAL_PUBLICATION: ${{ vars.ENABLE_DUAL_PUBLICATION || 'false' }}
+      ENABLE_DUAL_PUBLICATION: 'false'
       TIKTOK_APP_AUDITED: ${{ vars.TIKTOK_APP_AUDITED || 'false' }}
       TIKTOK_CREATOR_CONSENT: ${{ vars.TIKTOK_CREATOR_CONSENT || 'false' }}
       YOUTUBE_PUBLIC_APPROVED: ${{ vars.YOUTUBE_PUBLIC_APPROVED || 'false' }}
