@@ -1,0 +1,38 @@
+name: Automatic Sanskrit and Nepali audio screening
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/automated_audio_qa.py'
+      - 'scripts/screen_audio.py'
+      - 'tests/test_automated_audio_qa.py'
+      - '.github/workflows/automatic-audio-screening.yml'
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: ./.github/actions/test-environment
+      - run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          python -m pip install numpy==2.4.6 scipy==1.17.1 Cython==3.3.2 onnxruntime==1.23.2 faster-whisper==1.2.1 huggingface-hub==0.36.0
+          python -m pip check
+      - run: bash scripts/prepare_nepali_voice.sh output/nepali-voice-cache
+      - run: python -m unittest discover -s tests -p test_automated_audio_qa.py -v
+      - run: python -m scripts.benchmark_audio
+      - run: python -m scripts.screen_audio
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HELD-automatic-audio-screening
+          path: output/held-audio-benchmark/
+          if-no-files-found: warn
+          retention-days: 7
