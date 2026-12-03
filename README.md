@@ -27,7 +27,7 @@ are not production voice validation.
 
 VoiceStudio's installation-only check passed without private recordings.
 **Neither owner clone nor an accepted production voice profile exists yet.**
-[Model qualification](docs/VOICE_MODEL_QUALIFICATION.md) is the next checkpoint.
+[Model qualification](docs/VOICE_MODEL_QUALIFICATION.md) selected a pinned Volt-TTS candidate for private evaluation. The next checkpoint is persistent private inference infrastructure.
 Installation, language listings and model-card similarity claims do not prove
 correct Sanskrit chanting or a native Nepali cloned voice.
 
