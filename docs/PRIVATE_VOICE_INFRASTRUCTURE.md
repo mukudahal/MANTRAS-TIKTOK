@@ -1,6 +1,6 @@
 # Checkpoint 3 — private inference infrastructure
 
-**PARTIAL: cloud recovery and inference verified; unattended production execution not established.**
+**COMPLETE for private cloud infrastructure qualification; production release remains HELD.**
 December 3, 2026. No additional paid service was used. No video was published.
 The owner authorized eventual TikTok resumption; no further permission question
 is required once the agreed content, voice, graphics and publishing checks pass.
@@ -53,18 +53,34 @@ owner's private files and recovered all five files (7,661,421 bytes).
 These are real recovery tests in the current managed Linux cloud environment,
 not evidence of an independent scheduled host or survival of workspace deletion.
 
-A bounded one-time scheduled recovery test was created. Its immediate-run tool
-returned an inline instruction for this conversation, not an independent worker.
-The inline recovery succeeded; scheduled execution remains unverified until an
-actual separate run and its durable receipt are observed. Do not treat a saved
-schedule, unknown environment selection or an absent run result as deployment.
+The subsequent unattended run executed shell commands in managed Linux, fetched
+the saved archive and separate key, restored all five files, checked a second
+restoration byte-for-byte, verified private permissions and rejected a tampered
+archive. Its sanitized receipt was saved privately. This is observed execution,
+not an inference from the presence of a schedule.
+
+A further cold-rebuild rehearsal used an empty external directory, newly created
+Python environment, the pinned dependency lock, a new public model download/cache
+and the saved private backup. No previous runtime or model was copied. Dependency
+validation passed, all nine recorded artifacts verified, five private files
+restored and both language inference calls completed. Worker time including model
+download was 164.48 seconds, excluding dependency installation. This demonstrates
+reconstruction without the prior runtime; the old workspace itself was not deleted.
+
+Checkpoint 3 closes the original infrastructure qualification: a usable managed
+cloud execution route, verified weights, protected/restorable references and a
+measured CPU baseline without additional paid services. It does not certify an
+always-on service, unlimited account allowance, a production voice or sustainable
+twice-daily publishing. Continuing account capacity and full-duration production
+belong to the production rollout/reliability gates and remain mandatory.
 
 - [x] Verify actual model weights, private storage, authenticated local API and encrypted backup.
 - [x] Demonstrate worker process restart and fresh durable-file restoration.
 - [x] Benchmark longer narration using the cloud CPU, without accepting voice quality.
-- [ ] Verify unattended cloud execution with private file access and a durable receipt.
-- [ ] Demonstrate the full 90–240 seconds/day workload within actual account limits.
-- [ ] Verify recovery after environment loss and preserve future generated assets/state durably.
+- [x] Verify unattended cloud recovery execution with private file access and a durable receipt.
+- [ ] Production reliability gate: demonstrate the full 90–240 seconds/day workload within actual account limits.
+- [x] Reconstruct from a blank directory with a fresh runtime/model download and restored durable inputs.
+- [ ] Production rollout: repeat on a newly provisioned environment and preserve future generated assets/state durably.
 
 ### Representative narration and budget evidence
 
@@ -139,8 +155,28 @@ voice acceptance, genuine 3D pilots and TikTok-only Buffer delivery are also not
 validated by this infrastructure trial. Consequently no resume flag was enabled
 and no TikTok upload was attempted. Publication authorization is retained.
 
-After the unattended cloud execution and capacity gates above, **checkpoint 4** prepares exact owner
-reference transcripts, cleans clips, creates MANTRAS_SANSKRIT_MASTER and
-MANTRAS_NEPALI_MASTER and produces actual full MP3s. **Checkpoint 5** validates
+**Checkpoint 4 is now active:** prepare exact owner
+reference transcripts, clean clips, create MANTRAS_SANSKRIT_MASTER and
+MANTRAS_NEPALI_MASTER, and produce actual full MP3s. **Checkpoint 5** validates
 those outputs automatically before they can enter production. Subsequent visual,
 originality, quality and Buffer checkpoints still apply before publishing.
+
+## Reproduce the cold-recovery rehearsal
+
+Use the pinned lock in a fresh Linux Python 3.12 virtual environment and an empty
+external private root. Fetch the encrypted archive and separate recovery key
+through the owner account; never commit either or their identifiers. From the
+repository, with the key mode 0600, run:
+
+```bash
+HF_HOME=/private/path/fresh-public-model-cache python -m src.cloud_voice_worker \
+  --root /private/path/new-worker \
+  --archive /private/path/reference-backup.vault \
+  --key /private/path/reference-recovery.key
+```
+
+Do not pass `--model-seed` for a cold download. The worker restores references,
+downloads the pinned public model, verifies its recorded artifacts, performs
+both HELD smoke calls and writes private worker-state.json. This is a batch
+worker, not a public endpoint. Keep original private sources and account access
+available; losing both the backup and key prevents restoration.

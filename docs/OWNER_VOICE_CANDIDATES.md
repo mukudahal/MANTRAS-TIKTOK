@@ -1,0 +1,67 @@
+# Checkpoint 4 — owner voice profiles and MP3s
+
+**IN PROGRESS; candidate profiles are inactive and production remains HELD.**
+
+The owner supplied both original recordings and consented to voice cloning.
+Checkpoint 3 qualifies the managed cloud runtime and recoverable private state;
+it does not approve any voice output. No paid provider, generic voice fallback,
+personal-device processing or publication is enabled here.
+
+## Prepared references
+
+The Sanskrit candidate uses 12.04 seconds between quiet regions; the Nepali
+candidate uses 12.10 seconds. Processing is mono 24 kHz PCM, pause boundaries
+and bounded gain only (approximately +1.36 dB Sanskrit and +3.25 dB Nepali).
+There is no speech-rate change or automatic denoising that could damage vowels.
+Quiet boundaries are acoustic heuristics, not proof of complete words or exact
+transcripts. References, source hashes, profiles and embeddings remain private.
+
+The logical identifiers `MANTRAS_SANSKRIT_MASTER` and `MANTRAS_NEPALI_MASTER`
+have versioned candidate records with `candidate_not_activated` status. They
+must not be described as validated masters. Missing exact reference transcripts
+remain explicit null values. Reference-embedding-only generation does not
+pretend to provide transcript-conditioned cloning or verified chanting prosody.
+
+The generation script verifies each private reference against its profile and
+checks the pinned model revision. It creates reusable private speaker-embedding
+files without pickle, generates owner-conditioned audio and encodes actual MP3s.
+Output status is always HELD; changing a candidate to release-approved makes
+this script reject it rather than accepting an unauthorized configuration.
+
+## Run privately
+
+In the verified Linux environment, from the repository:
+
+```bash
+python -m src.owner_voice_candidates --root /private/path/candidates \
+  --language sanskrit --original /private/path/owner-sanskrit.mp3
+python -m src.owner_voice_candidates --root /private/path/candidates \
+  --language nepali --original /private/path/owner-nepali.mp3
+python -m scripts.generate_owner_voice_candidates \
+  --root /private/path/candidates --model-root /private/path/verified-runtime
+```
+
+Keep originals and references outside Git with mode 0600 and private directories
+0700. The candidate profiles record private original/reference hashes; never
+copy those profiles into public artifacts. The script refuses overwrites of
+previous candidates, so a failed job requires inspecting its private outputs
+before another attempt. Never blindly rerun an uncertain generation job.
+
+The requested Sanskrit text is the catalog's verified Bhagavad Gita 2.64.
+The Nepali sample contains the existing context, meaning and distinct original
+reflection. The evening sample is an excerpt of the existing source-backed
+Nachiketa retelling, not a complete evening episode or an approved final script.
+These samples are voice evaluation material, not finished video audio.
+
+## Remaining before checkpoint 4 is complete
+
+- [ ] Pair each selected owner reference with an exact, verified transcript.
+- [ ] Verify requested-text coverage in every generated sample; elapsed audio
+  length does not prove complete speech or correct pronunciation.
+- [ ] Produce complete evening narration in addition to the excerpt.
+- [ ] Preserve private source-to-output comparison evidence and all candidates.
+- [ ] Keep profiles inactive until checkpoint 5 calibrates automatic identity,
+  Sanskrit/Nepali pronunciation, accent, rhythm and naturalness acceptance.
+
+Checkpoint 5 remains the next checkpoint after this work. Uncalibrated ASR or a
+speaker similarity score alone must never activate a master or resume publishing.
