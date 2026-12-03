@@ -1,0 +1,348 @@
+{
+  "volt": {
+    "revision": "57319e57c7dd9643e82e8021668c8e1aaec1187c",
+    "files": {
+      "README.md": {
+        "sha256": "77e76a57f8fb246833d778d3ff492ce7623db030eed6a3590139c844b7c0aab2",
+        "bytes": 14437
+      },
+      "config.json": {
+        "sha256": "93b9879a61b674a43f025bd280ae7bf9db9022d9a6b6dd03bb30e0426e282f11",
+        "bytes": 5035
+      },
+      "tokenizer.json": {
+        "sha256": "f438aee06b19bca325ab1bf4e6dfed8643f1a2b43f26fee2a8fc64c0c6cb77b8",
+        "bytes": 9026662
+      },
+      "tokenizer_config.json": {
+        "sha256": "be86cf0e27a4b47daf0650584cb2cb0d25efd17832915cc68e6701496fac489a",
+        "bytes": 7354
+      },
+      "vocab.json": {
+        "sha256": "0e3c1e7022f3139f8adadc7c019e93f0c5379ae58e042c69c6daa79974e8135d",
+        "bytes": 4649361
+      },
+      "merges.txt": {
+        "sha256": "20f1c8fa168c197d6f7a9f50682f23e3e4344d8ee7e0587656b98a7b0b73d3ee",
+        "bytes": 2791207
+      },
+      "speech_tokenizer/config.json": {
+        "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+        "bytes": 2336
+      },
+      "speech_tokenizer/model.safetensors": {
+        "sha256": "c73257b91f79be52d1067cdcba332dde58d04ad357ad66d219dea465e77756a2",
+        "bytes": 134,
+        "lfs_oid": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+        "lfs_bytes": 682293092,
+        "downloaded_weights": false
+      },
+      "model.safetensors": {
+        "sha256": "26f58d2f634b5afaac93ee34cd436bdec144766b59fa689977d8c0d06c58bb4b",
+        "bytes": 135,
+        "lfs_oid": "a316c8eccf4ae863893ae5f92f0226a49ab8b11634ee726c438e3f4d84987d34",
+        "lfs_bytes": 4043216528,
+        "downloaded_weights": false
+      }
+    }
+  },
+  "base": {
+    "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+    "files": {
+      "README.md": {
+        "sha256": "621b7e88f1867bc03d817176fc1f7f55f4b5a70654b2a07fdcda1e169efb024b",
+        "bytes": 57817
+      },
+      "config.json": {
+        "sha256": "b4f01752d15a488abde3e1ab44723ae4f4b9e68a4037257b098b3737893cc1f9",
+        "bytes": 4494
+      },
+      "tokenizer_config.json": {
+        "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670",
+        "bytes": 7344
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "merges.txt": {
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "bytes": 1671839
+      },
+      "speech_tokenizer/config.json": {
+        "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+        "bytes": 2336
+      },
+      "speech_tokenizer/model.safetensors": {
+        "sha256": "c73257b91f79be52d1067cdcba332dde58d04ad357ad66d219dea465e77756a2",
+        "bytes": 134,
+        "lfs_oid": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+        "lfs_bytes": 682293092,
+        "downloaded_weights": false
+      },
+      "model.safetensors": {
+        "sha256": "9952c5574c76729bde1deffc1feac63deca776acfdcd4fd07d994203cb398f1d",
+        "bytes": 135,
+        "lfs_oid": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c",
+        "lfs_bytes": 3857413744,
+        "downloaded_weights": false
+      }
+    }
+  },
+  "runtime": {
+    "revision": "022e286b98fbec7e1e916cb940cdf532cd9f488e",
+    "files": {
+      "README.md": {
+        "sha256": "51f4497e70e9ae024b10ee4bbcb470366f10592edeab56c58d2194ba2dadb745",
+        "bytes": 60501
+      },
+      "LICENSE": {
+        "sha256": "a44a6081c73ad75f0255bb2bb5cab74ef1829565a895a24e53a4f11290ab7655",
+        "bytes": 11343
+      },
+      "pyproject.toml": {
+        "sha256": "3e82fcb21b9d48bba789a7c0a2c2dcb88ad60c4d297d60ae4575ee3eb4e4d5aa",
+        "bytes": 1099
+      },
+      "qwen_tts/inference/qwen3_tts_model.py": {
+        "sha256": "e1da450732857c1f5fe3e36ebab85db2f6dc6a48caaff6973f463384e30275e4",
+        "bytes": 37121
+      },
+      "qwen_tts/core/models/modeling_qwen3_tts.py": {
+        "sha256": "25c42656bcf810f06ef6bc1839bd7083f3c8cfedac3a147c4060b4262b1c96a0",
+        "bytes": 100211
+      }
+    }
+  },
+  "normalizer": {
+    "revision": "82616c391228a892485128b5ce3b92075f5cde85",
+    "files": {
+      "README.md": {
+        "sha256": "6ab17334b89824ad2a5d4982e6452ac72101aca8e87f9ea342ae9b2eceed20c7",
+        "bytes": 3325
+      },
+      "LICENSE": {
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "bytes": 11358
+      },
+      "NOTICE": {
+        "sha256": "25f4705b044cb0cb38a709949a0ab8902b51db2c266ac37685dacd3085a792a7",
+        "bytes": 2270
+      },
+      "pyproject.toml": {
+        "sha256": "c476564a0a24e4e682bc9eee7453db527a47e016f29d0d9ee213d11a28235544",
+        "bytes": 1634
+      }
+    }
+  },
+  "language_ids": {
+    "nepali": 2516,
+    "sanskrit": 2519
+  },
+  "codec_pointer_identical_to_base": true,
+  "voice_mode": "base",
+  "reviewed_on": "2026-12-03",
+  "qualification_status": "qualified_for_private_trial",
+  "checkpoint_2_complete": true,
+  "production_approved": false,
+  "runtime_verified": false,
+  "owner_voice_verified": false,
+  "public_release_approved": false,
+  "model_repository": "openarcane/Volt-TTS",
+  "checks": {
+    "weights_explicit_apache_declaration": true,
+    "runtime_full_apache_license": true,
+    "normalizer_full_apache_license": true,
+    "normalizer_unicode_notice": true,
+    "nepali_language_id": true,
+    "sanskrit_language_id": true,
+    "model_is_reference_conditioned_base": true,
+    "clone_interface_has_owner_reference": true,
+    "missing_reference_rejected": true,
+    "base_codec_pointer_matches": true,
+    "weights_not_downloaded": true
+  },
+  "package_license_samples_not_environment_lock": [
+    {
+      "name": "accelerate",
+      "version": "1.12.0",
+      "license": "Apache",
+      "classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "notice_files": [
+        {
+          "path": "accelerate-1.12.0.dist-info/licenses/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357
+        }
+      ],
+      "archive_sha256": "3e2091cd341423207e2f084a6654b1efcd250dc326f2a37d6dde446e07cabb11"
+    },
+    {
+      "name": "einops",
+      "version": "0.8.1",
+      "license": "MIT",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "notice_files": [
+        {
+          "path": "einops-0.8.1.dist-info/licenses/LICENSE",
+          "sha256": "30d984364296f51ffaecad4b01ee127e95250c5068918d4b66fc96206723e434",
+          "bytes": 1073
+        }
+      ],
+      "archive_sha256": "919387eb55330f5757c6bea9165c5ff5cfe63a642682ea788a6d472576d81737"
+    },
+    {
+      "name": "gradio",
+      "version": "6.0.2",
+      "license": "Apache-2.0",
+      "classifiers": [],
+      "notice_files": [
+        {
+          "path": "gradio-6.0.2.dist-info/licenses/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357
+        }
+      ],
+      "archive_sha256": "bcb8b9d147b313c958f811977527415cfd7871ee9547ccd92ef1911970c49a2c"
+    },
+    {
+      "name": "librosa",
+      "version": "0.11.0",
+      "license": "ISC",
+      "classifiers": [
+        "License :: OSI Approved :: ISC License (ISCL)"
+      ],
+      "notice_files": [
+        {
+          "path": "librosa-0.11.0.dist-info/LICENSE.md",
+          "sha256": "1746ca32b53fa31941c38b63a986e4126ab998e81a2f73a566000847a588e2a3",
+          "bytes": 766
+        }
+      ],
+      "archive_sha256": "0b6415c4fd68bff4c29288abe67c6d80b587e0e1e2cfb0aad23e4559504a7fa1"
+    },
+    {
+      "name": "onnxruntime",
+      "version": "1.23.2",
+      "license": "MIT License",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "notice_files": [
+        {
+          "path": "onnxruntime/LICENSE",
+          "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+          "bytes": 1073
+        },
+        {
+          "path": "onnxruntime/ThirdPartyNotices.txt",
+          "sha256": "e9e90971a8e75a9a8ac0c6412e29c1202d079998389915aa485f46c816c3b4cc",
+          "bytes": 326866
+        }
+      ],
+      "archive_sha256": "0f9b4ae77f8e3c9bee50c27bc1beede83f786fe1d52e99ac85aa8d65a01e9b77"
+    },
+    {
+      "name": "qwen-tts",
+      "version": "0.1.1",
+      "license": "Apache-2.0",
+      "classifiers": [],
+      "notice_files": [
+        {
+          "path": "qwen_tts-0.1.1.dist-info/licenses/LICENSE",
+          "sha256": "a44a6081c73ad75f0255bb2bb5cab74ef1829565a895a24e53a4f11290ab7655",
+          "bytes": 11343
+        }
+      ],
+      "archive_sha256": "11a290d8dabc7ef91a90c54478c8ab19b3edb1d85c0882313721892bdc4af15d"
+    },
+    {
+      "name": "soundfile",
+      "version": "0.13.1",
+      "license": "BSD 3-Clause License",
+      "classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "notice_files": [
+        {
+          "path": "_soundfile_data/COPYING",
+          "sha256": "ad01ea5cd2755f6048383c8d54c88459cd6fcb17757c5c8892f8c5ea060f6140",
+          "bytes": 26518
+        },
+        {
+          "path": "soundfile-0.13.1.dist-info/LICENSE",
+          "sha256": "0dd2e411fed553ba891845077e5a32c5b726d1bbc46ff31a2118ae1ccf816752",
+          "bytes": 1512
+        }
+      ],
+      "archive_sha256": "03267c4e493315294834a0870f31dbb3b28a95561b80b134f0bd3cf2d5f0e618"
+    },
+    {
+      "name": "sox",
+      "version": "1.5.0",
+      "license": "BSD-3-Clause",
+      "notice_files": [
+        {
+          "path": "sox-1.5.0/LICENSE",
+          "sha256": "852a7b5216348945fe66a6481b522fc1b4d5f8e209f9704e1d156482fd4af47e",
+          "bytes": 1477
+        }
+      ],
+      "archive_sha256": "12c7be5bb1f548d891fe11e82c08cf5f1a1d74e225298f60082e5aeb2469ada0"
+    },
+    {
+      "name": "torchaudio",
+      "version": "2.8.0",
+      "license": null,
+      "classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "notice_files": [
+        {
+          "path": "torchaudio-2.8.0.dist-info/licenses/LICENSE",
+          "sha256": "93a58861a858cc108e6b6b833e08e76e8b2a66339e4a8007c8a5a8c1ff9c40d6",
+          "bytes": 1338
+        }
+      ],
+      "archive_sha256": "93a8583f280fe83ba021aa713319381ea71362cc87b67ee38e97a43cb2254aee"
+    },
+    {
+      "name": "transformers",
+      "version": "4.57.3",
+      "license": "Apache 2.0 License",
+      "classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "notice_files": [
+        {
+          "path": "transformers-4.57.3.dist-info/licenses/LICENSE",
+          "sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049",
+          "bytes": 11418
+        }
+      ],
+      "archive_sha256": "c77d353a4851b1880191603d36acb313411d3577f6e2897814f333841f7003f4"
+    }
+  ],
+  "published_training_sources": [
+    {
+      "name": "Rasa",
+      "license": "CC-BY-4.0",
+      "source": "https://huggingface.co/datasets/ai4bharat/Rasa"
+    },
+    {
+      "name": "SYSPIN",
+      "license": "CC-BY-4.0 plus dataset access terms",
+      "source": "https://ee.iisc.ac.in/limmitsdataset/SYSPIN-Dataset-Terms.pdf"
+    },
+    {
+      "name": "LibriTTS-R",
+      "license": "CC-BY-4.0",
+      "source": "https://www.openslr.org/141/"
+    }
+  ],
+  "scope": "Published license and static language/interface qualification only; downloaded-weight integrity, deployment closure and synthesis acceptance remain checkpoints 3-5."
+}

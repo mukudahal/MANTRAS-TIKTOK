@@ -35,12 +35,14 @@ YouTube and Dark Human Psyche separate. No additional spending authorized.
 
 **Checkpoint 1 — repository reconciliation:** complete in scope above. Both older PRs are merged, current schedule is 06:00/19:00 Kathmandu, generic fallback generation is blocked, and obsolete automatic benchmarks are retired. The historical cancelled runs are superseded by passing checks on the corrected head.
 
-**Next checkpoint 2 — cloning model qualification:** in progress. See [model qualification evidence](VOICE_MODEL_QUALIFICATION.md). Check model/weights/dependency licenses, both languages and private hardware feasibility before selecting an engine. No production engine is selected yet.
+**Checkpoint 2 — cloning model qualification:** complete for static selection. Volt-TTS revision `57319e57c7dd9643e82e8021668c8e1aaec1187c` is selected for a private trial after separate published weight/application license review, actual Sanskrit/Nepali config checks and source/interface inspection. See [qualification evidence](VOICE_MODEL_QUALIFICATION.md), [notices](VOICE_MODEL_NOTICES.md) and [artifact/check record](../data/voice_model_qualification.json). This is not a validated production clone.
+
+**Next checkpoint 3 — private inference infrastructure:** establish a persistent authenticated private host, resolve/pin its environment, download and verify actual weights, benchmark device/memory/throughput and secure owner reference storage/backups. Existing generic-generation and publication holds remain in force. Host feasibility and sustainable $0 computing are still unverified.
 
 ## Ordered delivery checkpoints
 
 1. [x] Reconcile PR #18/#19, cancelled checks, retired generic workflows and current schedule/status docs; merge only verified changes.
-2. [ ] Identify a commercially usable zero-cost cloning model with evidence for both languages; verify application and weights licenses separately.
+2. [x] Identify a zero-license-fee commercial-compatible cloning candidate for private evaluation, with static evidence for both languages and separate published application/weight license review; runtime and voice acceptance remain checkpoints 3–5.
 3. [ ] Establish persistent private inference, authenticated access, private reference storage/backups and versioned configurations; prevent public artifacts and credential/model exposure.
 4. [ ] Clean original clips, pair exact transcripts, create both master profiles; synthesize NEW Sanskrit and Nepali text plus evening narration. Deliver actual MP3s and preserve comparison evidence.
 5. [ ] Calibrate automatic voice/pronunciation validation against real human recordings; lock validated configuration, pronunciation dictionary and recovery. No generic fallback.
