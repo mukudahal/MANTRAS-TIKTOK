@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 from .config import Config
 
-PAUSE_SEC = 0.45
+PAUSE_SEC = 0.20
 _SPLIT = re.compile(r"(?<=[।\.\?!])\s+")
 
 def split_sentences(text: str) -> list[str]:
@@ -40,16 +40,15 @@ def polish(parts: list[Path], dest: Path) -> Path:
         f"{joined}concat=n={n}:v=0:a=1,"
         "highpass=f=80,equalizer=f=200:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.2:g=-2,"
         "acompressor=threshold=-20dB:ratio=2:attack=10:release=150,"
-        "aecho=0.8:0.85:55:0.12,"
         "aformat=channel_layouts=stereo[out]"
     )
     cmd += ["-filter_complex", ";".join(chain), "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "192k", str(dest)]
     subprocess.run(cmd, check=True)
     return dest
 
-def speak_nepali(text: str, dest: Path, cfg: Config = Config()) -> Path:
-    from .owner_voice_policy import block_unverified_voice
-    block_unverified_voice("Edge TTS narrator")
+def speak_nepali(text: str, dest: Path, cfg: Config = Config(), *, preview_only: bool = False) -> Path:
+    from .owner_voice_policy import require_male_preview
+    require_male_preview(cfg.voice, preview_only, text)
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     parts = split_sentences(text)

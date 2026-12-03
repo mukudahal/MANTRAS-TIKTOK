@@ -10,5 +10,5 @@ SAMPLE = (
 
 if __name__ == "__main__":
     output = Path("output/sagar_nepali_sample.mp3")
-    speak_nepali(SAMPLE, output)
+    speak_nepali(SAMPLE, output, preview_only=True)
     print(f"Created narration sample: {output} ({output.stat().st_size} bytes)")

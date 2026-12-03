@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class Config:
     root: Path = ROOT
     voice: str = "ne-NP-SagarNeural"
-    voice_rate: str = "-6%"
-    voice_pitch: str = "-3Hz"
+    voice_rate: str = "+0%"
+    voice_pitch: str = "+0Hz"
     width: int = 1080
     height: int = 1920
     fps: int = 30

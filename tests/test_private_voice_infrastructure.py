@@ -13,6 +13,7 @@ from nacl.exceptions import CryptoError
 from nacl.secret import SecretBox
 from src.private_voice_vault import private_root, new_private_file, secret_file, backup, restore
 from src.private_voice_host import make_server, HeldRuntime, verify_snapshot
+from src.owner_voice_policy import OwnerVoiceUnavailable
 
 
 class PrivateVoiceInfrastructureTests(unittest.TestCase):
@@ -89,7 +90,7 @@ class PrivateVoiceInfrastructureTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             runtime = HeldRuntime(Path(folder) / "vault", {})
             runtime.load = Mock()
-            with self.assertRaises(ValueError):
+            with self.assertRaises(OwnerVoiceUnavailable):
                 runtime.benchmark("nepali", "नमस्ते।")
             runtime.load.assert_not_called()
 
@@ -103,7 +104,7 @@ class PrivateVoiceInfrastructureTests(unittest.TestCase):
             new_private_file(runtime.root / "profiles/benchmark-references.json", json.dumps(registry).encode())
             reference.write_bytes(b"substituted reference")
             runtime.load = Mock()
-            with self.assertRaises(ValueError):
+            with self.assertRaises(OwnerVoiceUnavailable):
                 runtime.benchmark("nepali", "नमस्ते।")
             runtime.load.assert_not_called()
 

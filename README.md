@@ -1,3 +1,5 @@
+> Current audio direction: owner cloning is discontinued. Restore male Sanskrit chanting, natural male Nepali narration and the previous devotional music. See [current audio direction](docs/MALE_DEVOTIONAL_AUDIO.md). Older owner-only/clone notes are historical.
+
 # MANTRAS-TIKTOK 🕉️
 
 An autonomous devotional-video project under development. **Publishing is paused.**
@@ -27,7 +29,7 @@ are not production voice validation.
 
 VoiceStudio's installation-only check passed without private recordings.
 Held owner-conditioned CPU/API samples have now been generated. **Neither validated master voice profile nor accepted production narration exists yet.**
-[Model qualification](docs/VOICE_MODEL_QUALIFICATION.md) selected a pinned Volt-TTS candidate for private evaluation. [Private infrastructure](docs/PRIVATE_VOICE_INFRASTRUCTURE.md) has passed cloud CPU/API, unattended encrypted-backup recovery, process restart and a fresh-runtime/model-download rebuild. Checkpoint 3 infrastructure qualification is complete; daily production capacity remains unverified. No Mac is required. [Checkpoint 4](docs/OWNER_VOICE_CANDIDATES.md) is active with HELD owner-voice candidates.
+[Model qualification](docs/VOICE_MODEL_QUALIFICATION.md) selected a pinned Volt-TTS candidate for private evaluation. [Private infrastructure](docs/PRIVATE_VOICE_INFRASTRUCTURE.md) has passed cloud CPU/API, unattended encrypted-backup recovery, process restart and a fresh-runtime/model-download rebuild. Checkpoint 3 infrastructure qualification is complete; daily production capacity remains unverified. No Mac is required. [Checkpoint 4](docs/MALE_DEVOTIONAL_AUDIO.md) now restores male chanting/narration and devotional music. Owner-voice candidates are rejected and inactive.
 Installation, language listings and model-card similarity claims do not prove
 correct Sanskrit chanting or a native Nepali cloned voice.
 

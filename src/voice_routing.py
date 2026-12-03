@@ -25,7 +25,7 @@ def preview_routing_report(offline_ready: bool) -> list[dict]:
         for name in PROVIDER_ORDER[:-1]
     ] + [{"provider": "offline_vits",
           "decision": "blocked",
-          "reason": "Generic VITS is not the owner voice; historical fallback retired"}]
+          "reason": "Unverified narrator gender/naturalness; male-only policy forbids automatic fallback"}]
 
 
 def choose_preview_backend(offline_ready: bool) -> str:

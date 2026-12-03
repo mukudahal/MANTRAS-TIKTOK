@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "owner_cloning_enabled": false,
+  "rejected_audio": "Owner-conditioned Volt-TTS candidates; owner reported robotic delivery",
+  "voice_policy": "male_chant_and_male_nepali_narration",
+  "nepali_preview_voice": "ne-NP-SagarNeural",
+  "female_fallback_enabled": false,
+  "paid_fallback_enabled": false,
+  "sanskrit_style": "genuine human chanting; retain earlier source only where male voice, verse match and rights are verified",
+  "music": "reuse the original cinematic_pilot.music_array devotional drone and flute arrangement; duck beneath voices",
+  "morning_sequence": [
+    "brief sourced speaker/listener/context introduction",
+    "Sanskrit chanting",
+    "natural Nepali meaning",
+    "distinct practical reflection"
+  ],
+  "duration_policy": "allow longer videos for complete natural explanation; never truncate, stretch or pad to old 30–60 second target",
+  "publishing_enabled": false,
+  "sagar_preview_authorized_text_sha256": [],
+  "sagar_text_transfer_status": "pending explicit owner authorization after automatic approval review rejection",
+  "narration_delivery": {
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "extra_sentence_pause_seconds": 0.2,
+    "artificial_echo": false,
+    "writing": "short conversational Nepali sentences; avoid report-like delivery",
+    "listening_validated": false
+  }
+}

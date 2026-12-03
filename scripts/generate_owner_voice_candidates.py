@@ -30,6 +30,8 @@ def checked_reference(root, language, qualification):
 
 
 def main():
+    from src.owner_voice_policy import require_owner_clone_enabled
+    require_owner_clone_enabled()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--model-root", required=True, type=Path)

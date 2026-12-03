@@ -1,3 +1,5 @@
+> Historical evidence: the owner has discontinued voice cloning and rejected the cloned samples. Do not run clone generation or activate these profiles. Private backups are retained inactive. The current direction is [male devotional audio](MALE_DEVOTIONAL_AUDIO.md).
+
 # VoiceStudio private cloning evaluation (held)
 
 Owner supplied and explicitly consented to cloning their own Nepali and Sanskrit recordings. Do not commit the recordings, reference excerpts, voice embeddings, voice IDs or private generated previews to this public repo or public Actions artifacts. Owner requests zero additional expenditure and their own male voice, no substitution by an unrelated voice.

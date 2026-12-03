@@ -72,6 +72,8 @@ class HeldRuntime:
             raise ValueError("Both target languages must be supported")
 
     def benchmark(self, language, text):
+        from .owner_voice_policy import require_owner_clone_enabled
+        require_owner_clone_enabled()
         if language not in LANGUAGES or not isinstance(text, str) or not 1 <= len(text.strip()) <= 300:
             raise ValueError("Explicit target language and 1–300 characters required")
         reference = self.root / "references" / (language + "-benchmark.wav")
