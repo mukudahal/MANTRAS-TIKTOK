@@ -1,3 +1,5 @@
+> Historical evidence: the owner has discontinued voice cloning and rejected the cloned samples. Do not run clone generation or activate these profiles. Private backups are retained inactive. The current direction is [male devotional audio](MALE_DEVOTIONAL_AUDIO.md).
+
 # Checkpoint 3 — private inference infrastructure
 
 **COMPLETE for private cloud infrastructure qualification; production release remains HELD.**

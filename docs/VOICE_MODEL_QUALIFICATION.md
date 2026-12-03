@@ -1,3 +1,5 @@
+> Historical evidence: the owner has discontinued voice cloning and rejected the cloned samples. Do not run clone generation or activate these profiles. Private backups are retained inactive. The current direction is [male devotional audio](MALE_DEVOTIONAL_AUDIO.md).
+
 # Checkpoint 2 — voice model qualification
 
 **Status: COMPLETE for model selection and static qualification, December 3, 2026.**

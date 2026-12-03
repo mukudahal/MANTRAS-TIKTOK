@@ -4,7 +4,7 @@ from src.voice_routing import CLOUD_BLOCKS, PROVIDER_ORDER, choose_preview_backe
 
 class VoiceRoutingTests(unittest.TestCase):
     def test_generic_offline_blocked_with_cloud_disabled(self):
-        with self.assertRaisesRegex(RuntimeError, "Owner-only"):
+        with self.assertRaisesRegex(RuntimeError, "Male-only"):
             choose_preview_backend(True)
         self.assertEqual(set(CLOUD_BLOCKS), set(PROVIDER_ORDER[:-1]))
 

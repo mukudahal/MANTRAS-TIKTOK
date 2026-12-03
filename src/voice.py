@@ -47,9 +47,9 @@ def polish(parts: list[Path], dest: Path) -> Path:
     subprocess.run(cmd, check=True)
     return dest
 
-def speak_nepali(text: str, dest: Path, cfg: Config = Config()) -> Path:
-    from .owner_voice_policy import block_unverified_voice
-    block_unverified_voice("Edge TTS narrator")
+def speak_nepali(text: str, dest: Path, cfg: Config = Config(), *, preview_only: bool = False) -> Path:
+    from .owner_voice_policy import require_male_preview
+    require_male_preview(cfg.voice, preview_only, text)
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     parts = split_sentences(text)

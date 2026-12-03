@@ -51,6 +51,8 @@ def select_reference(waveform, rate):
 
 
 def prepare(root, language, original, qualification):
+    from .owner_voice_policy import require_owner_clone_enabled
+    require_owner_clone_enabled()
     import numpy as np
     import soundfile as sf
     if language not in {"sanskrit", "nepali"}:

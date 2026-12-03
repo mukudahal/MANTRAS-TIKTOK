@@ -1,3 +1,5 @@
+> Historical evidence: the owner has discontinued voice cloning and rejected the cloned samples. Do not run clone generation or activate these profiles. Private backups are retained inactive. The current direction is [male devotional audio](MALE_DEVOTIONAL_AUDIO.md).
+
 # Checkpoint 4 — owner voice profiles and MP3s
 
 **IN PROGRESS; candidate profiles are inactive and production remains HELD.**

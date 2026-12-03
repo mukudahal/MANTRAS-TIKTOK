@@ -92,7 +92,7 @@ async def _sagar_nepali(lines: list[str], folder: Path) -> list[Path]:
     files = []
     for index, text in enumerate(lines):
         path = folder / f"nepali_{index+1:02d}.mp3"
-        await asyncio.to_thread(speak_nepali, text, path)
+        await asyncio.to_thread(speak_nepali, text, path, preview_only=True)
         if not path.is_file() or path.stat().st_size < 1200:
             raise RuntimeError(f"No Nepali narration for explanation {index+1}")
         files.append(path)
