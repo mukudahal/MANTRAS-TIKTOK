@@ -1,6 +1,6 @@
 {
   "checkpoint": 3,
-  "status": "trial_verified_persistent_deployment_pending",
+  "status": "private_cloud_infrastructure_qualified_production_held",
   "model_revision": "57319e57c7dd9643e82e8021668c8e1aaec1187c",
   "weights": {
     "status": "weights_verified",
@@ -99,6 +99,47 @@
   "publish_ready_video_verified": false,
   "publishing_enabled": false,
   "additional_paid_services_used": false,
-  "next_requirement": "Select and verify a persistent owner-controlled host, deploy startup/recovery, test service reachability and restart recovery. Then checkpoint 4 prepares exact transcripts/master profiles and full MP3s.",
-  "publication_scope": "TikTok @mukundapdahal via Buffer, after the agreed release checks pass"
+  "next_requirement": "Checkpoint 4: exact transcripts, inactive master-profile candidates and actual Sanskrit/Nepali MP3s. Continued production capacity and newly provisioned-environment recovery remain rollout/reliability gates.",
+  "publication_scope": "TikTok @mukundapdahal via Buffer, after the agreed release checks pass",
+  "cloud_worker": {
+    "cold_restore_files": 5,
+    "restart_validated_files": 5,
+    "previous_run_link_verified": true,
+    "fresh_durable_file_restore_files": 5,
+    "fresh_durable_file_restore_bytes": 7661421,
+    "independent_scheduled_execution_verified": true,
+    "personal_computer_required": false,
+    "scope": "unattended recovery in existing managed cloud workspace; fresh runtime/model rebuild rehearsal separately passed"
+  },
+  "representative_narration": {
+    "audio_seconds": [
+      26.88,
+      28.72
+    ],
+    "wall_seconds": [
+      150.798284463,
+      160.573969565
+    ],
+    "cpu_seconds": [
+      596.676181,
+      636.384932
+    ],
+    "sampled_peak_rss_bytes": 6040854528,
+    "production_approved": false
+  },
+  "cold_rebuild": {
+    "fresh_virtual_environment": true,
+    "dependency_check_passed": true,
+    "fresh_public_model_download": true,
+    "old_model_or_runtime_copied": false,
+    "restored_files": 5,
+    "verified_model_artifacts": 9,
+    "both_language_smoke_passed": true,
+    "worker_wall_seconds": 164.484547123,
+    "dependency_installation_included": false,
+    "old_workspace_deleted": false,
+    "newly_provisioned_environment_tested": false
+  },
+  "checkpoint_3_qualification_complete": true,
+  "production_cloud_capacity_verified": false
 }
