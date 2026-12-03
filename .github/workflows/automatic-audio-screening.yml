@@ -5,6 +5,7 @@ on:
     paths:
       - 'src/automated_audio_qa.py'
       - 'scripts/screen_audio.py'
+      - 'scripts/compare_audio_candidates.py'
       - 'tests/test_automated_audio_qa.py'
       - '.github/workflows/automatic-audio-screening.yml'
 permissions:
@@ -12,7 +13,7 @@ permissions:
 jobs:
   screen:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,6 +30,14 @@ jobs:
       - run: python -m unittest discover -s tests -p test_automated_audio_qa.py -v
       - run: python -m scripts.benchmark_audio
       - run: python -m scripts.screen_audio
+      - name: Install checksum-locked Kala evaluation wheel
+        run: |
+          mkdir -p /tmp/kala-wheel
+          python -m pip download --no-deps --only-binary=:all: kala-tts==0.1.4 -d /tmp/kala-wheel
+          echo 'e3940d177d5164a4ec2ba09427cfe1dcf19bcdf51e74bbf57311d1463681dfad  /tmp/kala-wheel/kala_tts-0.1.4-py3-none-any.whl' | sha256sum -c -
+          python -m pip install /tmp/kala-wheel/kala_tts-0.1.4-py3-none-any.whl
+          python -m pip check
+      - run: python -m scripts.compare_audio_candidates
       - uses: actions/upload-artifact@v4
         if: always()
         with:
