@@ -1,20 +1,22 @@
-name: Natural Nepali offline neural voice - listening samples
+name: Owner-only voice policy checks
 on:
   workflow_dispatch:
   pull_request:
     paths:
       - '.github/workflows/voice-sample.yml'
+      - 'src/owner_voice_policy.py'
+      - 'src/voice.py'
       - 'src/offline_voice.py'
       - 'src/voice_routing.py'
+      - 'scripts/held_male_gita.py'
+      - 'tests/test_owner_voice_policy.py'
       - 'tests/test_voice_routing.py'
-      - 'src/narration_plan.py'
-      - 'scripts/prepare_nepali_voice.sh'
 permissions:
   contents: read
 jobs:
-  offline-listening:
+  owner-voice-policy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,43 +24,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install FFmpeg and verify ffprobe
+      - name: Verify generic voices stop before synthesis
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg
-          ffprobe -version
-      - name: Install pinned CPU synthesis dependencies
-        run: |
-          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
-          python -m pip install numpy==2.4.6 scipy==1.17.1 Cython==3.3.2
-      - name: Restore only immutable model files
-        uses: actions/cache@v4
-        with:
-          path: |
-            output/nepali-voice-cache/G_100000.pth
-            output/nepali-voice-cache/nepali_base.json
-          key: nepali-vits-100k-2eddfa14-1bd6939f
-      - name: Prepare pinned original model
-        run: bash scripts/prepare_nepali_voice.sh output/nepali-voice-cache
-      - name: Generate matching devotional samples for listening only
-        shell: bash
-        run: |
-          mkdir -p output/voice-review
-          python -c 'from src.voice_sample import SAMPLE; print(SAMPLE)' > output/voice-review/script.txt
-          for rate in 95 100; do
-            python -m src.voice_routing --script output/voice-review/script.txt \
-              --vits-repo output/nepali-voice-cache/vits --model-dir output/nepali-voice-cache \
-              --rate "$rate" --pause-ms 350 --output "output/voice-review/vits-${rate}.wav" \
-              --ssml "output/voice-review/vits-${rate}.ssml" | tee "output/voice-review/vits-${rate}.json"
-            ffprobe -v error -show_entries format=duration:stream=codec_name,sample_rate,channels \
-              -of json "output/voice-review/vits-${rate}.wav" > "output/voice-review/vits-${rate}-probe.json"
-          done
-          printf '%s\n' 'HELD: pronunciation and naturalness not yet independently reviewed.' \
-            'Dragneel / Ichigo369, Nepali VITS (MIT), Google LLC OpenSLR 43 (CC BY-SA 4.0).' \
-            'Evaluation audio: CC BY-SA 4.0. No public posting or online TTS fallback.' > output/voice-review/README.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: HELD-nepali-offline-listening
-          path: output/voice-review/
-          if-no-files-found: error
-          retention-days: 7
+          python -m unittest discover -s tests -p test_owner_voice_policy.py -v
+          python -m unittest discover -s tests -p test_voice_routing.py -v

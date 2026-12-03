@@ -23,11 +23,17 @@ YouTube and Dark Human Psyche separate. No additional spending authorized.
 ## Current evidence and first change
 
 - Main baseline: fb37bd85a2ce837548005041667f90fb81dd405e.
-- PR #18 remains a draft; its premade male ElevenLabs path conflicts with the later owner-only requirement.
+- PR #18: generic narrator entry points blocked; automatic generic-listening workflow replaced with owner-policy tests. Other generic synthesis benchmarks retired. Merge and exact-commit CI verification pending.
 - PR #19 remains a draft; installation-only verification and owner-only documentation, no actual clone.
 - Original Sanskrit and Nepali MP3s located; not yet materialized, transcribed or used to create a clone in this workspace.
 - Neither persistent private inference nor sustainable final-quality render capacity has been demonstrated.
 - First implementation on this branch retires generic voice generation entry points and the PR #18 automatic preview generation job, and corrects the legacy Nepal schedule to 06:00/19:00. Publishing stays paused. These changes require review/merge; they do not finish Phase 3 or Buffer integration.
+
+## Active checkpoint
+
+**Checkpoint 1 — repository reconciliation:** in progress. Registry and publishing safety passed for dcd32b6; retiring obsolete benchmark workflows requires fresh CI. PR #19 installation-only checks passed for bb2ea8f. No clone or posting readiness inferred.
+
+**Next checkpoint 2 — cloning model qualification:** verify zero-cost commercial-compatible model and weights licenses, explicit Sanskrit/Nepali support and private CPU/GPU requirements. This checkpoint is complete only when evidence supports an eligible candidate; installation alone is insufficient.
 
 ## Ordered delivery checkpoints
 
