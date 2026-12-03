@@ -25,8 +25,9 @@ concurrency:
 
 jobs:
   post:
-    # Owner-requested publishing pause. Preserve the Nepal schedule for later resumption.
-    # Only non-publishing preflight is permitted while the pause is in place.
+    # Owner authorized resumption once release prerequisites pass (2026-12-03).
+    # Hold remains technical: owner voice, final videos and Buffer delivery are unvalidated.
+    # Only non-publishing preflight is permitted until that integration is verified.
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'preflight'
     runs-on: ubuntu-latest
     timeout-minutes: 120

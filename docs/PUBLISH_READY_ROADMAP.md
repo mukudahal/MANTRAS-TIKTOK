@@ -28,7 +28,9 @@ YouTube and Dark Human Psyche separate. No additional spending authorized.
 - PR #19 head bb2ea8f passed [installation](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/47174244274), registry and safety checks. No voice recordings were supplied to its public runner.
 - Local integration of both PRs: 103 repository tests and 10 motion/audio tests passed. No-upload preflight, screenplay compilation, dependency check and shell syntax were verified during this checkpoint.
 - The old automatic ElevenLabs account diagnostic returned HTTP 401 in [run 47177836387](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/47177836387). Credentials were not repaired or exposed. This unused diagnostic is now manual-only; it does not validate or enable an owner clone and is not a production dependency.
-- Original Sanskrit and Nepali MP3s located; not materialized, transcribed or cloned in this workspace. Neither persistent private inference nor sustainable final-quality rendering has been demonstrated.
+- Original Sanskrit and Nepali recordings are now privately staged. Actual pinned weights passed byte-level checks, and held owner-conditioned CPU/API trials completed. Exact transcripts and validated production master profiles remain outstanding. Persistent deployment and sustainable final-quality rendering have not been demonstrated.
+- Checkpoint 3 trial evidence: [private infrastructure status](PRIVATE_VOICE_INFRASTRUCTURE.md). The encrypted reference/profile backup and separate recovery key were saved privately; neither is committed here.
+- Owner requested publishing resumption on December 3. Authorization is recorded for this project’s TikTok account via Buffer. No additional publishing approval is needed once the agreed release requirements pass; current blockers are technical and quality prerequisites. No post was made.
 - Publishing remains paused. Repository reconciliation is complete; the broader infrastructure workstream and production readiness are not complete.
 
 ## Active checkpoint
@@ -37,7 +39,9 @@ YouTube and Dark Human Psyche separate. No additional spending authorized.
 
 **Checkpoint 2 — cloning model qualification:** complete for static selection. Volt-TTS revision `57319e57c7dd9643e82e8021668c8e1aaec1187c` is selected for a private trial after separate published weight/application license review, actual Sanskrit/Nepali config checks and source/interface inspection. See [qualification evidence](VOICE_MODEL_QUALIFICATION.md), [notices](VOICE_MODEL_NOTICES.md) and [artifact/check record](../data/voice_model_qualification.json). This is not a validated production clone.
 
-**Next checkpoint 3 — private inference infrastructure:** establish a persistent authenticated private host, resolve/pin its environment, download and verify actual weights, benchmark device/memory/throughput and secure owner reference storage/backups. Existing generic-generation and publication holds remain in force. Host feasibility and sustainable $0 computing are still unverified.
+**Active checkpoint 3 — private inference infrastructure: PARTIAL.** Downloaded and verified actual weights; ran offline CPU inference and authenticated API tests; protected the owner references; encrypted, restored and durably saved a private backup with a separate key file; recorded the observed environment and retained package notices. Persistent owner-host selection, deployment/restart recovery and sustained throughput remain unverified. See [exact status and setup](PRIVATE_VOICE_INFRASTRUCTURE.md).
+
+**After checkpoint 3: checkpoint 4 — owner voice production profiles and MP3s.** Prepare clean references with exact transcripts, create both master profiles and generate full Sanskrit/Nepali narration for validation. Neither benchmark greetings nor successful installation satisfy that checkpoint.
 
 ## Ordered delivery checkpoints
 

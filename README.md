@@ -26,8 +26,8 @@ it does not generate a listening sample. Retired generic synthesis benchmarks
 are not production voice validation.
 
 VoiceStudio's installation-only check passed without private recordings.
-**Neither owner clone nor an accepted production voice profile exists yet.**
-[Model qualification](docs/VOICE_MODEL_QUALIFICATION.md) selected a pinned Volt-TTS candidate for private evaluation. The next checkpoint is persistent private inference infrastructure.
+Held owner-conditioned CPU/API samples have now been generated. **Neither validated master voice profile nor accepted production narration exists yet.**
+[Model qualification](docs/VOICE_MODEL_QUALIFICATION.md) selected a pinned Volt-TTS candidate for private evaluation. [Private infrastructure](docs/PRIVATE_VOICE_INFRASTRUCTURE.md) has passed a temporary CPU/API and encrypted-backup trial; persistent deployment is still pending the owner-host choice.
 Installation, language listings and model-card similarity claims do not prove
 correct Sanskrit chanting or a native Nepali cloned voice.
 

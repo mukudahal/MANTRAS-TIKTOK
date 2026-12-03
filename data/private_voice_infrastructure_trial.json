@@ -1,0 +1,104 @@
+{
+  "checkpoint": 3,
+  "status": "trial_verified_persistent_deployment_pending",
+  "model_revision": "57319e57c7dd9643e82e8021668c8e1aaec1187c",
+  "weights": {
+    "status": "weights_verified",
+    "download_and_hash_seconds": 137.8231321600001,
+    "files": [
+      {
+        "file": "model.safetensors",
+        "bytes": 4043216528,
+        "sha256": "a316c8eccf4ae863893ae5f92f0226a49ab8b11634ee726c438e3f4d84987d34",
+        "verified": true
+      },
+      {
+        "file": "speech_tokenizer/model.safetensors",
+        "bytes": 682293092,
+        "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+        "verified": true
+      }
+    ],
+    "private_audio_used": false
+  },
+  "runtime": {
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "threads": 4,
+    "load_seconds": 2.2947074219996466,
+    "peak_rss_bytes": 5288157184,
+    "network_attempts_blocked": 0,
+    "elapsed_seconds": 30.985429013000157,
+    "rows": [
+      {
+        "language": "nepali",
+        "generation_seconds": 18.64449162300025,
+        "audio_seconds": 0.72,
+        "sample_rate": 24000,
+        "max_new_tokens": 32,
+        "x_vector_only_mode": true,
+        "pronunciation_accepted": false,
+        "output": "private held benchmark"
+      },
+      {
+        "language": "sanskrit",
+        "generation_seconds": 5.3718302269999185,
+        "audio_seconds": 0.8,
+        "sample_rate": 24000,
+        "max_new_tokens": 32,
+        "x_vector_only_mode": true,
+        "pronunciation_accepted": false,
+        "output": "private held benchmark"
+      }
+    ],
+    "memory_sampling_interval_seconds": 0.1
+  },
+  "authenticated_api_trial": {
+    "unauthenticated_status": 401,
+    "authenticated_health_status": 200,
+    "bind": "127.0.0.1",
+    "rows": [
+      {
+        "language": "nepali",
+        "request_seconds": 14.53792945799978,
+        "generation_seconds": 5.164692318000107,
+        "audio_seconds": 0.72,
+        "release_approved": false
+      },
+      {
+        "language": "sanskrit",
+        "request_seconds": 4.626914073999615,
+        "generation_seconds": 4.624914791000265,
+        "audio_seconds": 0.8,
+        "release_approved": false
+      }
+    ],
+    "production_approved": false,
+    "scope": "single host execution session; cross-session persistence not established"
+  },
+  "backup": {
+    "encryption": "PyNaCl SecretBox (XSalsa20-Poly1305)",
+    "restore_verified": true,
+    "private_files": 5,
+    "durable_archive_saved": true,
+    "durable_key_saved_separately": true,
+    "independent_key_custody_established": false
+  },
+  "environment": {
+    "python": "3.12",
+    "platform": "Linux x86_64 CPU",
+    "installed_distributions": 94,
+    "retained_notice_files": 198,
+    "dependency_check_passed": true
+  },
+  "persistent_host_established": false,
+  "cross_session_service_reachability_verified": false,
+  "sustained_production_throughput_verified": false,
+  "master_voice_profiles_validated": false,
+  "publication_authorized_by_owner": true,
+  "publish_ready_video_verified": false,
+  "publishing_enabled": false,
+  "additional_paid_services_used": false,
+  "next_requirement": "Select and verify a persistent owner-controlled host, deploy startup/recovery, test service reachability and restart recovery. Then checkpoint 4 prepares exact transcripts/master profiles and full MP3s.",
+  "publication_scope": "TikTok @mukundapdahal via Buffer, after the agreed release checks pass"
+}
