@@ -27,7 +27,7 @@ are not production voice validation.
 
 VoiceStudio's installation-only check passed without private recordings.
 Held owner-conditioned CPU/API samples have now been generated. **Neither validated master voice profile nor accepted production narration exists yet.**
-[Model qualification](docs/VOICE_MODEL_QUALIFICATION.md) selected a pinned Volt-TTS candidate for private evaluation. [Private infrastructure](docs/PRIVATE_VOICE_INFRASTRUCTURE.md) has passed a temporary CPU/API and encrypted-backup trial; persistent deployment is still pending the owner-host choice.
+[Model qualification](docs/VOICE_MODEL_QUALIFICATION.md) selected a pinned Volt-TTS candidate for private evaluation. [Private infrastructure](docs/PRIVATE_VOICE_INFRASTRUCTURE.md) has passed cloud CPU/API, encrypted-backup restoration and process-restart trials; unattended cloud execution and daily capacity remain unverified. No Mac is required.
 Installation, language listings and model-card similarity claims do not prove
 correct Sanskrit chanting or a native Nepali cloned voice.
 

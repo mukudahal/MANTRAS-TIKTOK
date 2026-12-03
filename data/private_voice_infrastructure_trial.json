@@ -99,6 +99,31 @@
   "publish_ready_video_verified": false,
   "publishing_enabled": false,
   "additional_paid_services_used": false,
-  "next_requirement": "Select and verify a persistent owner-controlled host, deploy startup/recovery, test service reachability and restart recovery. Then checkpoint 4 prepares exact transcripts/master profiles and full MP3s.",
-  "publication_scope": "TikTok @mukundapdahal via Buffer, after the agreed release checks pass"
+  "next_requirement": "Verify an unattended cloud executor, environment-loss recovery and daily capacity within the $0 target. Then checkpoint 4 prepares exact transcripts/master profiles and full MP3s.",
+  "publication_scope": "TikTok @mukundapdahal via Buffer, after the agreed release checks pass",
+  "cloud_worker": {
+    "cold_restore_files": 5,
+    "restart_validated_files": 5,
+    "previous_run_link_verified": true,
+    "fresh_durable_file_restore_files": 5,
+    "fresh_durable_file_restore_bytes": 7661421,
+    "independent_scheduled_execution_verified": false,
+    "personal_computer_required": false
+  },
+  "representative_narration": {
+    "audio_seconds": [
+      26.88,
+      28.72
+    ],
+    "wall_seconds": [
+      150.798284463,
+      160.573969565
+    ],
+    "cpu_seconds": [
+      596.676181,
+      636.384932
+    ],
+    "sampled_peak_rss_bytes": 6040854528,
+    "production_approved": false
+  }
 }

@@ -1,6 +1,6 @@
 # Checkpoint 3 — private inference infrastructure
 
-**PARTIAL: temporary trial verified; persistent production host not established.**
+**PARTIAL: cloud recovery and inference verified; unattended production execution not established.**
 December 3, 2026. No additional paid service was used. No video was published.
 The owner authorized eventual TikTok resumption; no further permission question
 is required once the agreed content, voice, graphics and publishing checks pass.
@@ -35,23 +35,56 @@ The HTTP benchmark has a 64-token generation cap and all results are HELD.
 It has no publishing endpoint and always returns release approval false.
 Master profiles are not created by this trial.
 
-## What remains before checkpoint 3 is complete
+## Cloud-only deployment decision and remaining gates
 
-- [ ] Owner selects an existing machine and supplies chip/GPU/RAM and access path.
-- [ ] Deploy on that persistent private host; verify service reachability from its intended production worker.
-- [ ] Configure startup/restart and demonstrate recovery after a process/host restart.
-- [ ] Validate the host's actual device, memory, disk and resolved environment. The supplied Linux lock is not a macOS deployment result.
-- [ ] Benchmark representative narration/chunk lengths and resource limits; the sub-second greetings cannot certify twice-daily production.
-- [ ] Restore the saved backup on the production host and establish owner-controlled key custody. Keep the key separate from any shared archive.
+The owner works from a phone. The deployment target is cloud-only, with no Mac,
+phone compute or additional paid service required by this implementation. A
+restartable job can restore durable private state instead of keeping a personal
+computer running. This architecture still needs a verified unattended executor.
 
-A server started in one workspace command session was not reachable from a
-separate command session. The same-session authenticated API tests succeeded.
-Cross-session persistence/reachability is therefore **unverified**, not an
-established always-on service. Temporary workspace files and processes are not a
-production host or its restart mechanism. No server is intentionally left running
-by the completed trial.
+The cloud worker in `src/cloud_voice_worker.py` authenticates the encrypted
+backup on every invocation, refuses modified cached references, verifies pinned
+model bytes before inference and writes private restart state atomically. It
+never approves production or publishes. In an actual cold-worker test it restored
+five private files and generated both held greetings. A separate process then
+validated those five cached files and linked its receipt to the previous run.
+An additional restoration fetched the saved archive and key afresh through the
+owner's private files and recovered all five files (7,661,421 bytes).
+These are real recovery tests in the current managed Linux cloud environment,
+not evidence of an independent scheduled host or survival of workspace deletion.
 
-## Reproducible Linux CPU setup for the selected host
+A bounded one-time scheduled recovery test was created. Its immediate-run tool
+returned an inline instruction for this conversation, not an independent worker.
+The inline recovery succeeded; scheduled execution remains unverified until an
+actual separate run and its durable receipt are observed. Do not treat a saved
+schedule, unknown environment selection or an absent run result as deployment.
+
+- [x] Verify actual model weights, private storage, authenticated local API and encrypted backup.
+- [x] Demonstrate worker process restart and fresh durable-file restoration.
+- [x] Benchmark longer narration using the cloud CPU, without accepting voice quality.
+- [ ] Verify unattended cloud execution with private file access and a durable receipt.
+- [ ] Demonstrate the full 90–240 seconds/day workload within actual account limits.
+- [ ] Verify recovery after environment loss and preserve future generated assets/state durably.
+
+### Representative narration and budget evidence
+
+Two held Nepali narration trials produced 26.88 and 28.72 seconds of audio in
+150.80 and 160.57 seconds wall time. Sampled peak RSS reached 6,040,854,528 bytes
+(about 5.63 GiB). CPU consumption was approximately 22.2 CPU-seconds per generated
+audio-second. This is a throughput measurement, not a voice/pronunciation pass.
+
+Vercel Sandbox's documented Hobby allowance of five active CPU-hours/month would
+not cover that measured baseline: even 90 audio-seconds/day for 31 days projects
+to about 17.2 CPU-hours before setup/retries. No hosting resource or upgrade was
+created. The existing ChatGPT cloud can perform the demonstrated tests, but
+unlimited free daily production capacity and unattended execution are not yet
+proven. Keep the $0 target as a gate, not a guarantee.
+
+A server started in one workspace command session was not reachable from another.
+Same-session API checks passed. The batch worker avoids relying on that endpoint;
+no always-on server is claimed or intentionally left running.
+
+## Reproducible Linux CPU setup for a cloud worker
 
 The observed lock targets CPython 3.12 on Linux x86_64. It contains exact versions
 and a pinned Qwen source commit, not a complete wheel-hash lock. Resolve and audit
@@ -59,7 +92,7 @@ a separate environment for macOS or another platform rather than treating these
 CPU wheel pins as portable. Docker and a GPU were not needed for the demonstrated
 short CPU trial.
 
-Run from the repository on the selected host after creating an external private
+Run from the repository on a managed Linux cloud worker after creating an external private
 root. The setup below downloads public model weights only; it does not upload
 owner recordings or enable production generation.
 
@@ -84,7 +117,7 @@ key through the owner's private files, set key permissions to 0600, then use:
 ```
 
 The final command runs in the foreground; it is not an installed persistent
-service. Deploy supervision on the selected host and verify it before claiming
+service. Deploy supervision on a managed Linux cloud worker and verify it before claiming
 startup/recovery. The host binds only 127.0.0.1 and refuses a public bind address.
 Read the token locally from auth.token as raw bytes and hex-encode it for the
 Bearer header; never paste it into Git, logs, a workflow variable or a public URL.
@@ -106,7 +139,7 @@ voice acceptance, genuine 3D pilots and TikTok-only Buffer delivery are also not
 validated by this infrastructure trial. Consequently no resume flag was enabled
 and no TikTok upload was attempted. Publication authorization is retained.
 
-After the persistent-host work above, **checkpoint 4** prepares exact owner
+After the unattended cloud execution and capacity gates above, **checkpoint 4** prepares exact owner
 reference transcripts, cleans clips, creates MANTRAS_SANSKRIT_MASTER and
 MANTRAS_NEPALI_MASTER and produces actual full MP3s. **Checkpoint 5** validates
 those outputs automatically before they can enter production. Subsequent visual,
