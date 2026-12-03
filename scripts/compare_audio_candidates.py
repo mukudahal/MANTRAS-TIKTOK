@@ -4,6 +4,7 @@ import json
 import subprocess
 import time
 import wave
+from unittest.mock import patch
 from pathlib import Path
 
 from src.automated_audio_qa import error_rate, narration_result, normalized
@@ -20,10 +21,26 @@ PATTERNS = ["config.json", "model.bin", "tokenizer.json", "vocabulary.*", "prepr
 def pinned_snapshot(repo, revision, patterns):
     from huggingface_hub import snapshot_download
     path = Path(snapshot_download(repo, revision=revision, allow_patterns=patterns))
-    if not path.name.startswith(revision):
+    if path.name != revision:
         raise RuntimeError("Unexpected model revision")
     return path, {"repository": repo, "revision": path.name,
                   "files": {p.name: sha256_file(p) for p in path.iterdir() if p.is_file()}}
+
+
+def pinned_kala_download(snapshot, repo_id, filename=None, **kwargs):
+    """Resolve package requests only from the verified local model snapshot."""
+    if repo_id != "ampixa/real-nepali-v0.2-kala":
+        raise RuntimeError("Unexpected Kala model repository")
+    if filename is None:
+        return str(snapshot)
+    if Path(filename).name != filename or filename not in {
+        "real_nepali_v02_kala.fp32.onnx", "config.json", "speaker_id_map.json", "README.md"
+    }:
+        raise RuntimeError("Unexpected Kala model filename")
+    path = snapshot / filename
+    if not path.is_file():
+        raise RuntimeError("Pinned Kala model asset is missing: " + filename)
+    return str(path)
 
 
 def candidate_audio(script, output, speaker):
@@ -56,16 +73,11 @@ def transcribe(recognizer, path, reference):
 
 def main():
     from faster_whisper import WhisperModel
-    from huggingface_hub import snapshot_download
-    # Pin and record the exact assets. The package resolves main locally;
-    # verify it resolves to the same commit before using it.
+    # Resolve immutable model assets; never depend on the moving main branch.
     kala_repo = "ampixa/real-nepali-v0.2-kala"
-    kala, kala_meta = pinned_snapshot(kala_repo, "90a66e8", ["*.onnx", "*.onnx.json", "*.json", "README.md"])
-    cached_main = Path(snapshot_download(kala_repo, revision="main", allow_patterns=["*.onnx", "*.onnx.json", "*.json", "README.md"]))
-    if cached_main != kala:
-        raise RuntimeError("Kala main differs from reviewed candidate revision")
+    kala, kala_meta = pinned_snapshot(kala_repo, "90a66e818fbb4e19a8ba9b191da422a70e46a296", ["*.onnx", "*.onnx.json", "*.json", "README.md"])
     small, small_meta = pinned_snapshot("Systran/faster-whisper-small", "536b0662742c02347bc0e980a01041f333bce120", PATTERNS)
-    medium, medium_meta = pinned_snapshot("Systran/faster-whisper-medium", "08e178d", PATTERNS)
+    medium, medium_meta = pinned_snapshot("Systran/faster-whisper-medium", "08e178d48790749d25932bbc082711ddcfdfbc4f", PATTERNS)
     sanskrit, sa_meta = pinned_snapshot("gnumanth/sushrota-sanskrit-asr-onnx", "d320b7aada7f844b2c78d4f6c935aba77d0327a0", ["preprocessor.onnx", "sushrota_sanskrit_ctc_int8.onnx", "sanskrit_vocab.json"])
     baseline = json.loads((OUT / "automatic-screening.json").read_text())
     report = {"mode": "held_candidate_comparison", "release_approved": False,
@@ -87,14 +99,20 @@ def main():
               "exact_match": normalized(hypothesis) == normalized(reference),
               "character_error_rate": error_rate(reference, hypothesis), "sha256": sha256_file(path)})
     prepared = []
-    for name in NAMES:
-        script = (OUT / (name + ".txt")).read_text(encoding="utf-8")
-        reference = " ".join(p["spoken"] for p in plan_narration(script)["phrases"])
-        prepared.append((name, "baseline", OUT / (name + "-raw.wav"), reference, None))
-        for speaker in ("kala", "barsha"):
-            path = OUT / (name + "-" + speaker + ".wav")
-            elapsed = candidate_audio(script, path, speaker)
-            prepared.append((name, speaker, path, reference, elapsed))
+    # The public package auto-downloads model files. Bind its first import and
+    # every synthesis call to verified local files; no mutable main lookup.
+    def local_download(repo_id, filename=None, **kwargs):
+        return pinned_kala_download(kala, repo_id, filename, **kwargs)
+    with patch("huggingface_hub.hf_hub_download", side_effect=local_download), \
+         patch("huggingface_hub.snapshot_download", side_effect=local_download):
+        for name in NAMES:
+            script = (OUT / (name + ".txt")).read_text(encoding="utf-8")
+            reference = " ".join(p["spoken"] for p in plan_narration(script)["phrases"])
+            prepared.append((name, "baseline", OUT / (name + "-raw.wav"), reference, None))
+            for speaker in ("kala", "barsha"):
+                path = OUT / (name + "-" + speaker + ".wav")
+                elapsed = candidate_audio(script, path, speaker)
+                prepared.append((name, speaker, path, reference, elapsed))
     for model_name, model_path in (("small", small), ("medium", medium)):
         recognizer = WhisperModel(str(model_path), device="cpu", compute_type="int8",
                                   cpu_threads=4, local_files_only=True)

@@ -13,3 +13,5 @@ Sources:
 - https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/46999890306
 
 The report and WAVs are held in the existing workflow artifact. Do not promote a model until real measured results, independent pronunciation evidence and rights checks justify it.
+
+Run 47094865019 failed at the moving-main comparison after the baseline and package installation passed. Fix: resolve full immutable commits and bind the package download calls to the previously hashed local assets; do not accept a different main revision. Added allowlist and missing-file rejection tests. A successful execution still does not equal production audio approval.

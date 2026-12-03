@@ -7,6 +7,7 @@ on:
       - 'scripts/screen_audio.py'
       - 'scripts/compare_audio_candidates.py'
       - 'tests/test_automated_audio_qa.py'
+      - 'tests/test_pinned_audio_candidate.py'
       - '.github/workflows/automatic-audio-screening.yml'
 permissions:
   contents: read
@@ -37,6 +38,7 @@ jobs:
           echo 'e3940d177d5164a4ec2ba09427cfe1dcf19bcdf51e74bbf57311d1463681dfad  /tmp/kala-wheel/kala_tts-0.1.4-py3-none-any.whl' | sha256sum -c -
           python -m pip install /tmp/kala-wheel/kala_tts-0.1.4-py3-none-any.whl
           python -m pip check
+      - run: python -m unittest discover -s tests -p test_pinned_audio_candidate.py -v
       - run: python -m scripts.compare_audio_candidates
       - uses: actions/upload-artifact@v4
         if: always()
