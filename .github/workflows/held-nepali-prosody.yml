@@ -1,0 +1,41 @@
+name: Targeted held Nepali prosody benchmark
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prosody:
+    # Retired generic-voice evaluation. Owner-only clone validation will replace it.
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: ./.github/actions/test-environment
+      - run: python -m unittest discover -s tests -p test_voice_routing.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: HELD-automatic-audio-screening
+          repository: mukudahal/MANTRAS-TIKTOK
+          run-id: '47103366572'
+          github-token: ${{ github.token }}
+          path: output/held-audio-benchmark
+      - run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          python -m pip install numpy==2.4.6 scipy==1.17.1 Cython==3.3.2 onnxruntime==1.23.2 faster-whisper==1.2.1 huggingface-hub==0.36.0
+          python -m pip check
+      - run: bash scripts/prepare_nepali_voice.sh output/nepali-voice-cache
+      - run: python -m scripts.compare_offline_prosody
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HELD-nepali-prosody
+          path: output/held-audio-benchmark/
+          if-no-files-found: warn
+          retention-days: 7

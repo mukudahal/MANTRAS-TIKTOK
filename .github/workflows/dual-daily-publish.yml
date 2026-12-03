@@ -1,9 +1,9 @@
-name: Mantras dual-platform daily 5AM and 6PM Nepal
+name: Mantras dual-platform daily 6AM and 7PM Nepal
 on:
   schedule:
-    - cron: '0 5 * * *'
+    - cron: '0 6 * * *'
       timezone: 'Asia/Kathmandu'
-    - cron: '0 18 * * *'
+    - cron: '0 19 * * *'
       timezone: 'Asia/Kathmandu'
   workflow_dispatch:
     inputs:
@@ -65,8 +65,8 @@ jobs:
         run: |
           if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
             case "$SOURCE_CRON" in
-              '0 5 * * *') echo "slot=morning" >> "$GITHUB_OUTPUT" ;;
-              '0 18 * * *') echo "slot=evening" >> "$GITHUB_OUTPUT" ;;
+              '0 6 * * *') echo "slot=morning" >> "$GITHUB_OUTPUT" ;;
+              '0 19 * * *') echo "slot=evening" >> "$GITHUB_OUTPUT" ;;
               *) echo "Unknown schedule; fail closed"; exit 1 ;;
             esac
             echo "mode=scheduled" >> "$GITHUB_OUTPUT"

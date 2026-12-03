@@ -11,6 +11,8 @@ permissions:
   contents: read
 jobs:
   real-audio:
+    # Retired generic-voice evaluation. Owner-only clone validation will replace it.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

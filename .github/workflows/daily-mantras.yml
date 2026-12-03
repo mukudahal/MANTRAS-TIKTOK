@@ -61,9 +61,9 @@ jobs:
         env:
           CRON_SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ "$CRON_SCHEDULE" = "0 5 * * *" ]; then
+          if [ "$CRON_SCHEDULE" = "0 6 * * *" ]; then
             python -m src.main --mode scheduled --slot morning
-          elif [ "$CRON_SCHEDULE" = "0 18 * * *" ]; then
+          elif [ "$CRON_SCHEDULE" = "0 19 * * *" ]; then
             python -m src.main --mode scheduled --slot evening
           else
             echo "Unknown schedule: refusing production"

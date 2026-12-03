@@ -1,0 +1,33 @@
+name: Historical male narration tests (generation retired)
+on:
+  pull_request:
+    paths:
+      - 'scripts/held_male_gita.py'
+      - 'data/gita_2_64_premium_narration.json'
+      - 'tests/test_held_male_gita.py'
+      - 'src/elevenlabs_preflight.py'
+      - 'tests/test_elevenlabs_preflight.py'
+      - '.github/workflows/held-male-gita.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'data/gita_2_64_premium_narration.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: held-male-gita-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_held_male_gita.py -v
+      - run: python -m unittest discover -s tests -p test_elevenlabs_preflight.py -v

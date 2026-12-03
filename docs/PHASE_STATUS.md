@@ -1,5 +1,7 @@
 # Production phase status
 
+Current owner requirements and delivery checklist: [publish-ready roadmap](PUBLISH_READY_ROADMAP.md). The table below records historical foundation work, not completed production phases. Owner-only cloning and production readiness remain outstanding.
+
 The studio is being upgraded in order. Public publication remains disabled.
 A phase is complete after verification on its PR and merge into `main`.
 

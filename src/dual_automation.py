@@ -11,7 +11,7 @@ import json
 import os
 from .mantra_registry import fingerprint
 
-SLOTS = {"0 5 * * *": "morning", "0 18 * * *": "evening"}
+SLOTS = {"0 6 * * *": "morning", "0 19 * * *": "evening"}
 PLATFORMS = ("youtube", "tiktok")
 FINAL_STATES = {"complete", "blocked", "uncertain"}
 

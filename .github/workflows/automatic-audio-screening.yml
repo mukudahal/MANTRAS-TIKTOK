@@ -14,6 +14,8 @@ permissions:
   contents: read
 jobs:
   screen:
+    # Retired generic-voice evaluation. Owner-only clone validation will replace it.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

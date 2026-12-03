@@ -75,6 +75,8 @@ def _load_voice(repo: Path, model_dir: Path):
 def render_narration(plan, vits_repo: Path, model_dir: Path, output: Path) -> float:
     if output.suffix.lower() != ".wav":
         raise ValueError("Offline narration output must use a .wav path")
+    from .owner_voice_policy import block_unverified_voice
+    block_unverified_voice("generic offline VITS narrator")
     tokens = [encode_phrase(phrase["spoken"]) for phrase in plan["phrases"]]
     network, sample_rate = _load_voice(vits_repo, model_dir)
     import numpy as np

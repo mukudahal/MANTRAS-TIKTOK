@@ -1,0 +1,131 @@
+# MANTRAS-TIKTOK production roadmap
+
+Owner requirements consolidated December 3, 2026. This is a delivery checklist,
+not evidence that the capabilities below exist. Historical installation and
+benchmark successes do not establish production readiness. Keep FPL Vortex,
+YouTube and Dark Human Psyche separate. No additional spending authorized.
+
+## Locked output
+
+| Requirement | Target |
+| --- | --- |
+| Publishing | TikTok @mukundapdahal through Buffer |
+| Schedule | 06:00 and 19:00 Asia/Kathmandu, 14/week, 730/non-leap year |
+| Morning | 30–60 seconds; Sanskrit chant → sourced speaker/listener/context → यसको अर्थ / अर्थात् → natural Nepali meaning → practical reflection |
+| Evening | 60–180 seconds; original, scripture-based Nepali story |
+| Voice | Owner only; MANTRAS_SANSKRIT_MASTER and MANTRAS_NEPALI_MASTER are logical names, not created profiles |
+| Visuals | Locked premium cinematic stylized-realistic 3D, genuine character movement; no slideshow replacement |
+| Media | 1080×1920, 30 FPS; licensed music/SFX, verified Devanagari captions |
+| Automation | Automatic validation, no routine manual listening requirement; hold when evidence is insufficient |
+| Originality | No repeated shlokas, stories or substantially identical videos; reusable characters and owner voice permitted |
+| Cost | $0 additional target; sustainable capacity must be measured, not assumed |
+
+## Current evidence and first change
+
+- Main baseline: fb37bd85a2ce837548005041667f90fb81dd405e.
+- PR #18: generic narrator entry points blocked; automatic generic-listening workflow replaced with owner-policy tests. Other generic synthesis benchmarks retired. Merge and exact-commit CI verification pending.
+- PR #19 remains a draft; installation-only verification and owner-only documentation, no actual clone.
+- Original Sanskrit and Nepali MP3s located; not yet materialized, transcribed or used to create a clone in this workspace.
+- Neither persistent private inference nor sustainable final-quality render capacity has been demonstrated.
+- First implementation on this branch retires generic voice generation entry points and the PR #18 automatic preview generation job, and corrects the legacy Nepal schedule to 06:00/19:00. Publishing stays paused. These changes require review/merge; they do not finish Phase 3 or Buffer integration.
+
+## Active checkpoint
+
+**Checkpoint 1 — repository reconciliation:** in progress. Registry and publishing safety passed for dcd32b6; retiring obsolete benchmark workflows requires fresh CI. PR #19 installation-only checks passed for bb2ea8f. No clone or posting readiness inferred.
+
+**Next checkpoint 2 — cloning model qualification:** verify zero-cost commercial-compatible model and weights licenses, explicit Sanskrit/Nepali support and private CPU/GPU requirements. This checkpoint is complete only when evidence supports an eligible candidate; installation alone is insufficient.
+
+## Ordered delivery checkpoints
+
+1. [ ] Reconcile PR #18/#19, cancelled checks and outdated production docs; merge only verified changes.
+2. [ ] Identify a commercially usable zero-cost cloning model with evidence for both languages; verify application and weights licenses separately.
+3. [ ] Establish persistent private inference, authenticated access, private reference storage/backups and versioned configurations; prevent public artifacts and credential/model exposure.
+4. [ ] Clean original clips, pair exact transcripts, create both master profiles; synthesize NEW Sanskrit and Nepali text plus evening narration. Deliver actual MP3s and preserve comparison evidence.
+5. [ ] Calibrate automatic voice/pronunciation validation against real human recordings; lock validated configuration, pronunciation dictionary and recovery. No generic fallback.
+6. [ ] Complete licensed music/SFX and audio mastering, ducking, denoising, EQ/compression, clipping prevention, approximately −14 LUFS and −1.5 dBTP ceiling, verified duration and caption timing.
+7. [ ] Complete reusable original characters/environments and genuine animation matching the locked visual direction.
+8. [ ] Benchmark and optimize rendering at final quality within measured free capacity; preserve quality and resumable chunks.
+9. [ ] Expand to 365 verified morning shlokas and 365 unique evening plans, then continuously expand; complete story/screenplay engine.
+10. [ ] Implement durable content state, semantic/media duplicate prevention and safe reservation recovery.
+11. [ ] Complete calibrated automatic quality gates, independent hard rejections and bounded regeneration.
+12. [ ] Produce complete morning and evening pilot videos satisfying all gates.
+13. [ ] Complete TikTok-only Buffer upload, schedule, receipts, verification, reconciliation and safe retry; first end-to-end publication only after gates pass.
+14. [ ] Maintain seven-day/14-approved-video inventory; demonstrate seven consecutive days of reliable sustainable production and recovery.
+15. [ ] Activate twice-daily publishing, then validate analytics-driven improvement with comparable-age measurements.
+
+## Complete workstreams retained from owner's outstanding-work inventory
+
+### Phase 0 — Infrastructure
+
+- [ ] Repair incomplete mantra enrichment and strict publication-flag validation.
+- [ ] Handle delayed workflows using the intended Nepal publication date/time.
+- [ ] Release provably unused failed reservations safely; retain uncertain uploads for reconciliation.
+- [ ] Durable production state, dependency compatibility, private voice storage/backups and credential protection.
+- [ ] Monitor computing, storage and API limits; reconcile all live schedule references and Buffer's evening mismatch.
+
+### Phase 1 — Scripture
+
+- [ ] Expand Gita, Ramayana, Mahabharata, Shiva/Vishnu/other suitable Puranas, Upanishads and appropriate Vedic sources.
+- [ ] Verify Sanskrit spelling/grammar, IAST, chapter/verse/source, documented speaker/listener/context and doctrinal accuracy.
+- [ ] Accurate Nepali/English meanings; distinguish original motivational interpretation from scripture.
+- [ ] Automatic authoritative-source validation; reject fabricated/unsupported quotations; safeguards for Vedic recitation.
+- [ ] Baseline inventory reported as 69 verified/61 media-eligible/8 held; re-audit before claiming counts or finished videos.
+
+### Phase 2 — Story and screenplay
+
+- [ ] Original natural conversational Nepali, hooks, character introductions, emotional arcs, dialogue, continuity, conflict/resolution and meaningful endings.
+- [ ] Scene descriptions, camera/animation directions, unique episodes and permanent episode history.
+- [ ] Scriptural/factual validation, narration-duration estimates and enforced morning/evening limits.
+- [ ] Titles, descriptions, hashtags and accurate Devanagari subtitles; avoid robotic/repetitive/formal writing.
+
+### Phase 3 — Voice and audio mathematics
+
+- [ ] FFT/STFT, mel spectrograms/MFCC, speaker embeddings/cosine similarity, DTW, pitch/formants, phoneme alignment, calibrated statistical confidence and prosody.
+- [ ] Sanskrit vowel lengths, consonants/compounds, sandhi, pauses, traditional rhythm, required accents and full-verse text coverage; reliable calibrated Sanskrit recognition.
+- [ ] Native Nepali accent, speed, motivation/emotion, natural pauses, religious-name pronunciation and reliable calibrated Nepali recognition.
+- [ ] Compare genuine human baselines before setting thresholds; previous ASR errors make uncalibrated CER an unsafe acceptance gate. Similarity alone never certifies pronunciation.
+
+### Phase 4 — 3D assets, animation and mathematics
+
+- [ ] Original Shiva, Krishna, Arjuna, Rama, Hanuman, sages, kings/supporting characters; permanent references, facial structures, proportions, costumes, ornaments and sacred attributes.
+- [ ] Kailash, Kurukshetra, temples/palaces, forests/ashrams, rivers/mountains/celestial environments; textures/materials and rights-cleared asset library.
+- [ ] Skeleton/facial/eye animation, blinking, walk/run, hands/fingers, interaction, lip-sync/emotion, cloth/hair, foliage/wind, water/fire/smoke/particles, suitable mocap and smooth transitions.
+- [ ] Cinematic cameras, shadows/lighting, atmosphere and grading; verify temporal consistency and computational geometry.
+- [ ] Configure Blender's transforms/matrices, quaternions/SLERP, FK/IK, Bézier/spline paths, physics differential equations, numerical pose optimization, collisions, procedural noise, perspective, radiance and Monte Carlo rendering; benchmark rather than rebuild these engines.
+- [ ] Eevee/Cycles, adaptive samples/denoise, LOD, frustum/occlusion culling, mesh/texture/shader optimization, instancing, baking/caches, shot parallelism, CPU/memory tuning, free GPU evaluation, checkpoints, adaptive complexity, preview/final presets and FFmpeg encoding.
+- [ ] Reproduce throughput: reported 27.72 s/frame × 7,200 daily frames ≈55.44 serial hours at maximum durations. Historical rig/frame/vertex numbers require benchmark evidence before repeating as current facts.
+
+### Phase 5 — Originality and durable history
+
+- [ ] Scripture/story IDs; normalized Sanskrit hashes and Nepali fingerprints; semantic embeddings/cosine/near-duplicate story checks.
+- [ ] Audio fingerprints, perceptual image hashes, video-frame and scene similarity; repeated hooks/lessons.
+- [ ] Episode continuity, topic/character diversity and automatic duplicate replacement; preserve permanent history.
+
+### Phase 6 — Quality
+
+- [ ] Scripture/sources, natural grammar, originality, cultural accuracy, hook/conclusion, captions and rights/licenses.
+- [ ] Owner identity/pronunciation/naturalness, AV/lip-sync, character consistency, broken geometry/abnormal motion/flicker/black frames, caption overlap, clipping, dimensions/FPS and duration.
+- [ ] Calibrate provisional scoring: scripture/facts 25%, voice/pronunciation 25%, animation 20%, storytelling 15%, originality 10%, technical 5%.
+- [ ] Measure false accepts/rejects, anomalies, multi-objective tradeoffs and bounded regeneration. Wrong scripture, unrelated voice and missing rights reject independently of aggregate score. Proposed weights are not validated implementation.
+
+### Phase 7 — TikTok through Buffer
+
+- [ ] Verify @mukundapdahal identity/connection/authorization/API permissions, 06:00 and 19:00 Kathmandu slots, upload/file-size limits and secure direct asset upload.
+- [ ] Custom scheduling, titles/captions/hashtags, scheduled-post verification, actual TikTok publication verification and stuck/failed upload detection.
+- [ ] Duplicate-post prevention, durable receipts and safe retry/reconciliation; no uncertain-upload blind retry.
+- [ ] Replace separate legacy YouTube/direct-TikTok production coupling with TikTok-only Buffer integration; keep unrelated projects separate.
+
+### Phase 8 — Analytics and reliability
+
+- [ ] Views/likes/comments/shares, saves/watch time/completion/retention where accessible, follower growth and equivalent-age comparisons.
+- [ ] Evaluate topics/story patterns, pace/duration, hooks and soundtracks using descriptive stats, moving/exponential averages, regression, Bayesian inference, time series, A/B tests and bandits.
+- [ ] Validate multi-objective quality/engagement/cost optimization, failure prediction and resource allocation.
+- [ ] Automatic inventory replenishment, quota/capacity monitoring, checkpoints/recovery, retained audio/render chunks, computation reuse and corruption detection.
+- [ ] Secure backups, permanent history, versioned voices and license records, daily health/failure reports and sustainable seven-day reliability evidence.
+
+## Completion rule
+
+Every checkpoint needs runnable evidence, results and remaining limitations.
+Code merged, models installed and held previews generated are separate states.
+Never mark the whole project ready until end-to-end production, publication
+receipts and sustainable inventory/recovery have been verified.
