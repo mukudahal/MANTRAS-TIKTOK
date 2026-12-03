@@ -1,0 +1,60 @@
+name: VoiceStudio headless install check (no private audio)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/voicestudio-install-check.yml'
+      - 'docs/VOICESTUDIO_VOICE_CLONING.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IMAGE: ghcr.io/debpalash/voicestudio:0.5.8
+    steps:
+      - name: Pull exact release and start isolated CPU backend
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker pull "$IMAGE"
+          docker image inspect "$IMAGE" --format '{{json .RepoDigests}}'
+          key="$(openssl rand -hex 32)"
+          echo "::add-mask::$key"
+          docker run -d --name voicestudio-check -p 127.0.0.1:3900:3900 \
+            -e OMNIVOICE_API_KEY="$key" -e OMNIVOICE_DEVICE=cpu \
+            -e OMNIVOICE_ANALYTICS_DISABLED=1 \
+            -e OMNIVOICE_DATA_DIR=/app/omnivoice_data "$IMAGE"
+          echo "VOICE_LOCAL_KEY=$key" >> "$GITHUB_ENV"
+      - name: Verify local API and installed model catalogue (no generation)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output/voicestudio-check
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 5 -H "Authorization: Bearer $VOICE_LOCAL_KEY" http://127.0.0.1:3900/health > output/voicestudio-check/health.json; then break; fi
+            sleep 3
+          done
+          curl -fsS --max-time 20 -H "Authorization: Bearer $VOICE_LOCAL_KEY" http://127.0.0.1:3900/openapi.json > output/voicestudio-check/openapi.json
+          curl -fsS --max-time 20 -H "Authorization: Bearer $VOICE_LOCAL_KEY" http://127.0.0.1:3900/models > output/voicestudio-check/models.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("output/voicestudio-check")
+          assert json.loads((p / "health.json").read_text())
+          paths = json.loads((p / "openapi.json").read_text())["paths"]
+          assert paths
+          print("Local API responds; no voice clone or model synthesis attempted")
+          print("Voice/generation paths:", [k for k in paths if "voice" in k or "generate" in k])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: VOICESTUDIO-install-check-no-private-audio
+          path: output/voicestudio-check/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Remove disposable backend
+        if: always()
+        run: docker rm -f voicestudio-check || true
