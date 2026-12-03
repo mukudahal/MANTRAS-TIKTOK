@@ -2,6 +2,11 @@ name: Buffer TikTok read-only preflight
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/buffer_preflight.py'
+      - '.github/workflows/buffer-tiktok-preflight.yml'
 
 permissions:
   contents: read
@@ -12,10 +17,13 @@ jobs:
     timeout-minutes: 5
     env:
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BUFFER_CHANNEL_ID: ${{ vars.BUFFER_CHANNEL_ID }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Verify only the approved TikTok channel and paused queue
+      - name: Verify destination, paused queue and 14 Nepal-time slots
         run: python -m src.buffer_preflight
