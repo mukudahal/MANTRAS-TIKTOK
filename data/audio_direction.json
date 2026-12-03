@@ -17,5 +17,13 @@
   "duration_policy": "allow longer videos for complete natural explanation; never truncate, stretch or pad to old 30–60 second target",
   "publishing_enabled": false,
   "sagar_preview_authorized_text_sha256": [],
-  "sagar_text_transfer_status": "pending explicit owner authorization after automatic approval review rejection"
+  "sagar_text_transfer_status": "pending explicit owner authorization after automatic approval review rejection",
+  "narration_delivery": {
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "extra_sentence_pause_seconds": 0.2,
+    "artificial_echo": false,
+    "writing": "short conversational Nepali sentences; avoid report-like delivery",
+    "listening_validated": false
+  }
 }

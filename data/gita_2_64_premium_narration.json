@@ -5,10 +5,10 @@
   "listener": "अर्जुन",
   "context_source": "https://heritage.iitk.ac.in/SBG/2.54",
   "verse_source": "https://heritage.iitk.ac.in/SBG/2.64",
-  "context": "कुरुक्षेत्रमा अर्जुनको मन द्विविधामा थियो। स्थिर बुद्धि भएको मानिस कस्तो हुन्छ भन्ने उनको प्रश्नको उत्तरमा श्रीकृष्णले यो श्लोक सुनाउनुभयो।",
-  "meaning": "यसको अर्थ हो, मनपर्ने कुरामा अत्यधिक टाँसिने र मन नपर्ने कुरालाई घृणा गर्ने बानीबाट मुक्त हुँदै जानु। आफ्ना इन्द्रिय र प्रतिक्रियालाई सम्हालेर जिउँदा मन शान्त र प्रसन्न हुन्छ।",
-  "reflection": "मानौँ, कसैले तपाईंलाई नराम्रो भन्यो। तुरुन्त रिसाएर जवाफ दिनैपर्छ भन्ने छैन। एकछिन रोकिनुहोस्, गहिरो सास लिनुहोस्। त्यसपछि कसरी प्रतिक्रिया दिने भनेर आफैँ रोज्नुहोस्। आजको सानो अभ्यास यही हो, परिस्थिति बदल्न नसके पनि आफ्नो प्रतिक्रिया सम्हालौँ।",
+  "context": "कुरुक्षेत्रमा अर्जुनले सोधे, मन स्थिर भएको मानिस कस्तो हुन्छ? त्यसकै उत्तरमा श्रीकृष्णले यो श्लोक भन्नुभयो।",
+  "meaning": "यसको अर्थ हो, मनपर्ने कुरापछि अन्धाधुन्ध नलागौँ। मन नपरेको कुराले पनि मन अशान्त नबनाओस्। आफ्ना इन्द्रियलाई संयममा राखेर जिउँदा मनमा शान्ति र प्रसन्नता आउँछ।",
+  "reflection": "कसैले केही नराम्रो भन्यो भने हामीलाई रिस उठ्छ, हैन? तर हरेकपटक तुरुन्तै जवाफ दिनैपर्छ भन्ने छैन। एकछिन रोकिनुहोस्। सास लिनुहोस्। अनि शान्त भएर आफ्नो कुरा राख्नुहोस्। आज यति अभ्यास गरौँ, अरूको व्यवहारले आफ्नो मनको शान्ति खोस्न नदिऔँ।",
   "voice_gender": "male",
-  "style": "natural conversational Nepali, warm male narration; short context introduction before human chanting, clear meaning and practical reflection; no forced duration cutoff",
+  "style": "warm conversational male Nepali; neutral pitch and normal speaking rate; short sentences, purposeful pauses; dry narration without artificial echo; quiet devotional music; complete explanation without forced duration",
   "chant_sha256": "110c180438d55700aca61401040c3cb73c5e9f700e80945b636ad49cf6f65087"
 }

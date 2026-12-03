@@ -52,3 +52,12 @@ or creating audio outputs. No authorization hashes are stored until the owner
 answers. No paid provider or female/offline-voice fallback is enabled. Public
 publishing remains gated by independent scripture, audio, visual and rights
 requirements; removing the clone requirement does not approve a release.
+
+## Natural-delivery revision
+
+The owner requested a more natural delivery. The candidate now uses normal
+speaking rate (+0%), neutral pitch (+0 Hz), a smaller extra sentence gap (0.20 s)
+and no artificial echo. Keep gentle EQ/compression and devotional music ducking.
+The script uses a shorter context introduction and conversational Nepali, with
+one clear practical example. These are prepared settings, not a claim that a
+new listening test passed. Exact script-transfer authorization remains pending.
