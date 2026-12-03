@@ -74,7 +74,13 @@ def verify_channel(api_key: str, channel_id: str, *, opener=request.urlopen) -> 
         days.remove(row["day"])
         times = row.get("times")
         if row.get("paused") is not False or not isinstance(times, list) or len(times) != 2 or "06:00" not in times or "19:00" not in times:
-            raise BufferPreflightError("Set every day's slots to 06:00 and 19:00 Nepal time")
+            # Only allowlisted schedule metadata goes to logs, never raw API payloads.
+            import re
+            safe_times = [t for t in times if isinstance(t, str) and re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", t)] if isinstance(times, list) else []
+            raise BufferPreflightError(
+                f"Schedule mismatch on {row['day']}: paused={row.get('paused') is True}; "
+                f"valid slots={','.join(safe_times)}; expected active 06:00,19:00 Nepal time"
+            )
     return {"channel": "@mukundapdahal", "service": "tiktok", "queue_paused": True,
             "timezone": "Asia/Kathmandu", "posting_times": ["06:00", "19:00"],
             "weekly_slots": 14, "publishing_enabled": False}

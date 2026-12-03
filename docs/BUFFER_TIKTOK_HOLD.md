@@ -19,13 +19,7 @@ workflow before a real video passes the existing audio, visual, scripture,
 rights, and duplicate-content gates and the owner approves public release.
 Mocked tests are the only posting tests at this stage.
 
-Buffer's API requires a public, direct, stable HTTPS video URL that stays
-reachable until the scheduled post publishes. Buffer does not accept direct
-file uploads. Cloudinary currently offers a $0 Free plan with no card and 25
-monthly credits, but two daily HD videos may exceed that allowance depending
-on duration, storage, transformations, and delivery. Actual file size, video
-length, delivery behavior, and monthly cost must be measured before treating
-it as a production solution. No hosting account or paid plan is authorized.
+The current Buffer hosting documentation describes direct file uploads to uploads.buffer.com and attachment by asset ID, with assets:write scope and organization ID. This may remove external hosting entirely. The held pure request builders prepare single-request MP4 upload headers (up to 100 MiB) and an automatic customScheduled post at the locked 06:00/19:00 Nepal slots, but do not make network calls. Verify availability on the user's plan, API key scope, organization identity, media acceptance, and actual cost before activating. No external hosting account, paid plan, or public post is authorized by this change. Larger uploads require a resumable tus implementation. Persist intent before any future upload or createPost and reconcile uncertain outcomes; no automatic duplicate retry.
 
 The Free Buffer API includes 1,000 requests per channel per 30 days. A manual
 preflight uses one read-only request. No scheduled API requests are configured. The one-time main push check uses the
@@ -39,3 +33,5 @@ Sources:
 - https://developers.buffer.com/examples/create-video-post.html
 - https://developers.buffer.com/guides/hosting-media.html
 - https://cloudinary.com/documentation/billing_and_plans
+
+Direct upload reference: https://developers.buffer.com/guides/hosting-media.html (current page documents file uploads and asset IDs; older example pages may still show URL-based inputs). Schedule failures now report only sanitized daily slot metadata to help reconcile the confirmed dashboard with API output.
