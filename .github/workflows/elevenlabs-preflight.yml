@@ -1,11 +1,7 @@
 name: ElevenLabs read-only quota preflight
 on:
+  # Historical account diagnostic only; not part of owner-only local cloning.
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'src/elevenlabs_preflight.py'
-      - '.github/workflows/elevenlabs-preflight.yml'
 permissions:
   contents: read
 jobs:
