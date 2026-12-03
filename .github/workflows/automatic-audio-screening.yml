@@ -7,6 +7,9 @@ on:
       - 'scripts/screen_audio.py'
       - 'scripts/compare_audio_candidates.py'
       - 'scripts/calibrate_nepali_asr.py'
+      - 'scripts/compare_offline_prosody.py'
+      - 'src/voice_routing.py'
+      - 'tests/test_voice_routing.py'
       - 'tests/test_automated_audio_qa.py'
       - 'tests/test_pinned_audio_candidate.py'
       - '.github/workflows/automatic-audio-screening.yml'
@@ -42,6 +45,8 @@ jobs:
       - run: python -m unittest discover -s tests -p test_pinned_audio_candidate.py -v
       - run: python -m scripts.compare_audio_candidates
       - run: python -m scripts.calibrate_nepali_asr
+      - run: python -m unittest discover -s tests -p test_voice_routing.py -v
+      - run: python -m scripts.compare_offline_prosody
       - uses: actions/upload-artifact@v4
         if: always()
         with:

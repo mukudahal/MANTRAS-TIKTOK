@@ -8,13 +8,28 @@ from pathlib import Path
 
 PROVIDER_ORDER = ("creative_claw", "elevenlabs", "offline_vits")
 CLOUD_BLOCKS = {
-    "creative_claw": "No verified zero-charge automation contract or publication rights",
-    "elevenlabs": "Free-tier commercial rights not established; no zero-charge adapter",
+    "creative_claw": "Finite credits; no verified free balance or unattended zero-charge adapter",
+    "elevenlabs": "Free plan is noncommercial and requires attribution; no zero-charge production adapter",
 }
 
 
+def preview_routing_report(offline_ready: bool) -> list[dict]:
+    """Ordered decisions for the currently implemented, local-only preview.
+    
+    Do not infer current credit balance from a historical check. Cloud
+    providers cannot be enabled by setting a flag; a verified adapter is
+    required before any external generation.
+    """
+    return [
+        {"provider": name, "decision": "skipped", "reason": CLOUD_BLOCKS[name]}
+        for name in PROVIDER_ORDER[:-1]
+    ] + [{"provider": "offline_vits",
+          "decision": "selected" if offline_ready is True else "unavailable",
+          "reason": "Local evaluation; independent audio and rights checks still required"}]
+
+
 def choose_preview_backend(offline_ready: bool) -> str:
-    if offline_ready is not True:
+    if preview_routing_report(offline_ready)[-1]["decision"] != "selected":
         raise RuntimeError("Offline voice unavailable; no paid or unverified fallback")
     return "offline_vits"
 
