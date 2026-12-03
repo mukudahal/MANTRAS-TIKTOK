@@ -1,0 +1,47 @@
+name: Held Blender MPFB articulated motion benchmark
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/prepare_blender.sh'
+      - 'scripts/blender_rig_benchmark.py'
+      - 'scripts/check_blender_benchmark.py'
+      - '.github/workflows/blender-rig-benchmark.yml'
+permissions:
+  contents: read
+jobs:
+  cpu-motion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg libgl1 libxi6 libxrender1 libxfixes3 libxkbcommon0 libxxf86vm1 libsm6
+          python -m pip install -r requirements-motion.txt
+      - name: Install Blender and pinned MPFB
+        run: bash scripts/prepare_blender.sh output/blender-cache
+      - name: Render actual skinned humanoid motion
+        run: |
+          mkdir -p output/held-blender-rig
+          blender=$(cat output/blender-cache/blender-path.txt)
+          "$blender" -b --python-exit-code 1 --python scripts/blender_rig_benchmark.py -- output/held-blender-rig
+          cp output/blender-cache/asset-checksums.txt output/held-blender-rig/
+      - run: python scripts/check_blender_benchmark.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HELD-blender-rig-benchmark
+          path: |
+            output/held-blender-rig/*.mp4
+            output/held-blender-rig/keyframe.png
+            output/held-blender-rig/*.blend
+            output/held-blender-rig/*.json
+            output/held-blender-rig/asset-checksums.txt
+          if-no-files-found: warn
+          retention-days: 7
