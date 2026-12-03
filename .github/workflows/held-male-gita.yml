@@ -1,4 +1,4 @@
-name: Held male Nepali Gita listening evaluation
+name: Historical male narration tests (generation retired)
 on:
   pull_request:
     paths:
@@ -31,33 +31,3 @@ jobs:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -p test_held_male_gita.py -v
       - run: python -m unittest discover -s tests -p test_elevenlabs_preflight.py -v
-  held:
-    needs: tests
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.run_attempt == 1
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - uses: ./.github/actions/test-environment
-      - uses: actions/download-artifact@v4
-        with:
-          name: HELD-automatic-audio-screening
-          repository: mukudahal/MANTRAS-TIKTOK
-          run-id: '47103366572'
-          github-token: ${{ github.token }}
-          path: output/held-source
-      - run: python -m scripts.held_male_gita
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: HELD-male-gita-listening
-          path: output/held-male-gita/
-          if-no-files-found: warn
-          retention-days: 7

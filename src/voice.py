@@ -48,6 +48,8 @@ def polish(parts: list[Path], dest: Path) -> Path:
     return dest
 
 def speak_nepali(text: str, dest: Path, cfg: Config = Config()) -> Path:
+    from .owner_voice_policy import block_unverified_voice
+    block_unverified_voice("Edge TTS narrator")
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     parts = split_sentences(text)

@@ -1,7 +1,9 @@
 # MANTRAS-TIKTOK 🕉️
 
+Current delivery requirements and remaining work: [publish-ready roadmap](docs/PUBLISH_READY_ROADMAP.md). Owner-only voice generation is held until a validated private clone adapter exists. Historical generic-voice benchmarks are not production approval.
+
 > **November 2026 status — dual-platform scheduler installed, publishing NOT LIVE.**
-> GitHub Actions now defines **05:00 and 18:00 Asia/Kathmandu**, with a shared
+> GitHub Actions now defines **06:00 and 19:00 Asia/Kathmandu**, with a shared
 > no-repeat mantra/image ledger, reviewed real-human chanting requirement,
 > official YouTube and TikTok upload clients, and fail-closed retries.
 > **No TikTok or YouTube account has been authorized in this repository** and
@@ -23,8 +25,8 @@ A safety-first, zero-subscription prototype for two daily **unique Sanskrit mant
 **Repository state:** Production render pipeline, licensed-media download, duplicate-protection ledger, and timezone-aware GitHub Actions schedule are implemented. **TikTok autoposting is NOT activated.** Do not represent previews as published posts.
 
 ## Designed schedule
-- 05:00 Nepal time: morning mantra
-- 18:00 Nepal time: evening mantra
+- 06:00 Nepal time: morning mantra
+- 19:00 Nepal time: evening mantra
 
 Workflow: [daily-mantras.yml](.github/workflows/daily-mantras.yml), currently gated by repository variable `ENABLE_AUTOMATION=false`.
 

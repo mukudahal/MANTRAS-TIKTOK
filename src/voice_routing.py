@@ -24,14 +24,13 @@ def preview_routing_report(offline_ready: bool) -> list[dict]:
         {"provider": name, "decision": "skipped", "reason": CLOUD_BLOCKS[name]}
         for name in PROVIDER_ORDER[:-1]
     ] + [{"provider": "offline_vits",
-          "decision": "selected" if offline_ready is True else "unavailable",
-          "reason": "Local evaluation; independent audio and rights checks still required"}]
+          "decision": "blocked",
+          "reason": "Generic VITS is not the owner voice; historical fallback retired"}]
 
 
 def choose_preview_backend(offline_ready: bool) -> str:
-    if preview_routing_report(offline_ready)[-1]["decision"] != "selected":
-        raise RuntimeError("Offline voice unavailable; no paid or unverified fallback")
-    return "offline_vits"
+    from .owner_voice_policy import block_unverified_voice
+    block_unverified_voice("generic offline preview narrator")
 
 
 def main():

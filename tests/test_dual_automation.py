@@ -18,10 +18,15 @@ class DualPostingTests(unittest.TestCase):
         }
 
     def test_nepal_schedule_both_slots(self):
-        self.assertEqual(slot_name("0 5 * * *"), "morning")
-        self.assertEqual(slot_name("0 18 * * *"), "evening")
+        self.assertEqual(slot_name("0 6 * * *"), "morning")
+        self.assertEqual(slot_name("0 19 * * *"), "evening")
         with self.assertRaises(PublicationBlocked):
             slot_name("0 12 * * *")
+
+    def test_retired_schedule_is_rejected(self):
+        for cron in ("0 5 * * *", "0 18 * * *"):
+            with self.assertRaises(PublicationBlocked):
+                slot_name(cron)
 
     def test_same_mantra_never_reused_even_with_different_images(self):
         history = [{"slot_key": "2026-11-22:morning", "mantra_id": "a", "fingerprint": "unused",

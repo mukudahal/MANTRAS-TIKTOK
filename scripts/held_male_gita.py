@@ -67,6 +67,8 @@ def get_json(key, path):
 
 
 def main():
+    from src.owner_voice_policy import block_unverified_voice
+    block_unverified_voice("premade ElevenLabs narrator")
     from src.maha_v4_video import concat_audio, normalized_audio
     from scripts.benchmark_audio import measure
     key = os.getenv("ELEVENLABS_API_KEY", "").strip()
