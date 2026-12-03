@@ -142,6 +142,10 @@ def main():
     scene.frame_start, scene.frame_end = 1,60
     scene.render.image_settings.file_format = "PNG"
     scene.view_settings.view_transform = "AgX"
+    if "--setup-only" in sys.argv[sys.argv.index("--")+2:]:
+        scene.frame_set(1)
+        bpy.ops.wm.save_as_mainfile(filepath=str(OUT/"rig-test.blend"))
+        return
     scene.render.filepath = str(OUT/"keyframe.png")
     scene.frame_set(30)
     before = time.monotonic()
