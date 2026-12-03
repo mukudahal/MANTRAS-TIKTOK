@@ -17,14 +17,18 @@ class BufferPreflightError(RuntimeError):
     """A prerequisite for the held Buffer path was not verified."""
 
 
-def verify_channel(api_key: str, *, opener=request.urlopen) -> dict[str, str | bool]:
+def verify_channel(api_key: str, channel_id: str, *, opener=request.urlopen) -> dict[str, str | bool]:
     if not api_key.strip():
         raise BufferPreflightError("BUFFER_API_KEY is missing")
+
+    if channel_id != EXPECTED_CHANNEL_ID:
+        raise BufferPreflightError("BUFFER_CHANNEL_ID missing or does not match the mantra channel")
 
     query = (
         "query BufferChannelPreflight { "
         f'channel(input: {{ id: "{EXPECTED_CHANNEL_ID}" }}) '
-        "{ id name displayName service isQueuePaused } }"
+        "{ id name displayName service isQueuePaused isDisconnected isLocked timezone "
+        "postingSchedule { day times paused } } }"
     )
     req = request.Request(
         ENDPOINT,
@@ -56,12 +60,29 @@ def verify_channel(api_key: str, *, opener=request.urlopen) -> dict[str, str | b
         raise BufferPreflightError("Buffer channel handle does not match @mukundapdahal")
     if channel.get("isQueuePaused") is not True:
         raise BufferPreflightError("Buffer queue is not paused; keep publishing on hold")
-    return {"channel": "@mukundapdahal", "service": "tiktok", "queue_paused": True}
+    if channel.get("isDisconnected") is not False or channel.get("isLocked") is not False:
+        raise BufferPreflightError("TikTok channel disconnected, locked, or status unknown")
+    if channel.get("timezone") != "Asia/Kathmandu":
+        raise BufferPreflightError("Set Buffer timezone to Asia/Kathmandu")
+    schedule = channel.get("postingSchedule")
+    days = {"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
+    if not isinstance(schedule, list) or len(schedule) != 7:
+        raise BufferPreflightError("Expected seven daily posting schedules")
+    for row in schedule:
+        if not isinstance(row, dict) or row.get("day") not in days:
+            raise BufferPreflightError("Missing or duplicate posting day")
+        days.remove(row["day"])
+        times = row.get("times")
+        if row.get("paused") is not False or not isinstance(times, list) or len(times) != 2 or "06:00" not in times or "19:00" not in times:
+            raise BufferPreflightError("Set every day's slots to 06:00 and 19:00 Nepal time")
+    return {"channel": "@mukundapdahal", "service": "tiktok", "queue_paused": True,
+            "timezone": "Asia/Kathmandu", "posting_times": ["06:00", "19:00"],
+            "weekly_slots": 14, "publishing_enabled": False}
 
 
 def main() -> int:
     try:
-        result = verify_channel(os.getenv("BUFFER_API_KEY", ""))
+        result = verify_channel(os.getenv("BUFFER_API_KEY", ""), os.getenv("BUFFER_CHANNEL_ID", ""))
     except BufferPreflightError as exc:
         print(f"Buffer preflight blocked: {exc}", file=sys.stderr)
         return 1
