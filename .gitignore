@@ -9,3 +9,8 @@ assets/**/*.tmp
 .env
 *.key
 !.gitkeep
+.mantras-private/
+private-voice*/
+*.vault
+auth.token
+private-reference-manifest.json
