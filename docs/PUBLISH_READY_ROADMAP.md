@@ -20,24 +20,26 @@ YouTube and Dark Human Psyche separate. No additional spending authorized.
 | Originality | No repeated shlokas, stories or substantially identical videos; reusable characters and owner voice permitted |
 | Cost | $0 additional target; sustainable capacity must be measured, not assumed |
 
-## Current evidence and first change
+## Current verified status — December 3, 2026
 
-- Main baseline: fb37bd85a2ce837548005041667f90fb81dd405e.
-- PR #18: generic narrator entry points blocked; automatic generic-listening workflow replaced with owner-policy tests. Other generic synthesis benchmarks retired. Merge and exact-commit CI verification pending.
-- PR #19 remains a draft; installation-only verification and owner-only documentation, no actual clone.
-- Original Sanskrit and Nepali MP3s located; not yet materialized, transcribed or used to create a clone in this workspace.
-- Neither persistent private inference nor sustainable final-quality render capacity has been demonstrated.
-- First implementation on this branch retires generic voice generation entry points and the PR #18 automatic preview generation job, and corrects the legacy Nepal schedule to 06:00/19:00. Publishing stays paused. These changes require review/merge; they do not finish Phase 3 or Buffer integration.
+- PR #18 merged as 9dd1b95790c1f2b1a8fe48d8336122fc774d7c77: owner-only narration safeguards, corrected legacy schedule and consolidated roadmap.
+- PR #19 merged as 1287f5d391cc79f289d8371b6ee9a9f4bd5f9060: VoiceStudio installation-only evaluation and owner-voice requirement.
+- PR #18 head 93b357d passed [registry tests](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/47177580195), [publishing safety](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/47177580158), [owner voice policy](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/47177580159) and historical script tests. Generic synthesis benchmark workflows are explicitly retired, not passed synthesis tests.
+- PR #19 head bb2ea8f passed [installation](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/47174244274), registry and safety checks. No voice recordings were supplied to its public runner.
+- Local integration of both PRs: 103 repository tests and 10 motion/audio tests passed. No-upload preflight, screenplay compilation, dependency check and shell syntax were verified during this checkpoint.
+- The old automatic ElevenLabs account diagnostic returned HTTP 401 in [run 47177836387](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/47177836387). Credentials were not repaired or exposed. This unused diagnostic is now manual-only; it does not validate or enable an owner clone and is not a production dependency.
+- Original Sanskrit and Nepali MP3s located; not materialized, transcribed or cloned in this workspace. Neither persistent private inference nor sustainable final-quality rendering has been demonstrated.
+- Publishing remains paused. Repository reconciliation is complete; the broader infrastructure workstream and production readiness are not complete.
 
 ## Active checkpoint
 
-**Checkpoint 1 — repository reconciliation:** in progress. Registry and publishing safety passed for dcd32b6; retiring obsolete benchmark workflows requires fresh CI. PR #19 installation-only checks passed for bb2ea8f. No clone or posting readiness inferred.
+**Checkpoint 1 — repository reconciliation:** complete in scope above. Both older PRs are merged, current schedule is 06:00/19:00 Kathmandu, generic fallback generation is blocked, and obsolete automatic benchmarks are retired. The historical cancelled runs are superseded by passing checks on the corrected head.
 
-**Next checkpoint 2 — cloning model qualification:** verify zero-cost commercial-compatible model and weights licenses, explicit Sanskrit/Nepali support and private CPU/GPU requirements. This checkpoint is complete only when evidence supports an eligible candidate; installation alone is insufficient.
+**Next checkpoint 2 — cloning model qualification:** in progress. See [model qualification evidence](VOICE_MODEL_QUALIFICATION.md). Check model/weights/dependency licenses, both languages and private hardware feasibility before selecting an engine. No production engine is selected yet.
 
 ## Ordered delivery checkpoints
 
-1. [ ] Reconcile PR #18/#19, cancelled checks and outdated production docs; merge only verified changes.
+1. [x] Reconcile PR #18/#19, cancelled checks, retired generic workflows and current schedule/status docs; merge only verified changes.
 2. [ ] Identify a commercially usable zero-cost cloning model with evidence for both languages; verify application and weights licenses separately.
 3. [ ] Establish persistent private inference, authenticated access, private reference storage/backups and versioned configurations; prevent public artifacts and credential/model exposure.
 4. [ ] Clean original clips, pair exact transcripts, create both master profiles; synthesize NEW Sanskrit and Nepali text plus evening narration. Deliver actual MP3s and preserve comparison evidence.
