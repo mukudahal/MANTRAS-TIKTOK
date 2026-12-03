@@ -6,6 +6,7 @@ on:
       - 'src/automated_audio_qa.py'
       - 'scripts/screen_audio.py'
       - 'scripts/compare_audio_candidates.py'
+      - 'scripts/calibrate_nepali_asr.py'
       - 'tests/test_automated_audio_qa.py'
       - 'tests/test_pinned_audio_candidate.py'
       - '.github/workflows/automatic-audio-screening.yml'
@@ -14,7 +15,7 @@ permissions:
 jobs:
   screen:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,6 +41,7 @@ jobs:
           python -m pip check
       - run: python -m unittest discover -s tests -p test_pinned_audio_candidate.py -v
       - run: python -m scripts.compare_audio_candidates
+      - run: python -m scripts.calibrate_nepali_asr
       - uses: actions/upload-artifact@v4
         if: always()
         with:
