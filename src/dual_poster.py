@@ -195,7 +195,7 @@ def preflight() -> dict:
         "TIKTOK_REFRESH_TOKEN", "TIKTOK_SECRET_ROTATOR_PAT",
         "TIKTOK_APP_AUDITED", "TIKTOK_CREATOR_CONSENT", "YOUTUBE_PUBLIC_APPROVED"
     )
-    return {"schedule_nepal": ["05:00", "18:00"], "verified_verses": len(catalog),
+    return {"schedule_nepal": ["06:00", "19:00"], "verified_verses": len(catalog),
             "past_reservations": len(history), "next_ready": ready,
             "missing_approvals": [name for name in env_names if not os.getenv(name)],
             "content_blockers": missing,
