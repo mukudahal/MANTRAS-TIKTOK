@@ -53,6 +53,8 @@ def retrieve(source: dict[str, Any], out: Path) -> dict[str, Any]:
     url = f"https://www.gutenberg.org/cache/epub/{number}/pg{number}.txt"
     if source["download"] != url or source["rights_evidence"] != source["location"]:
         raise ValueError("Mismatched rights and download URLs")
+    if source.get("mirror"):
+        return retrieve_mirror(source, out, number)
     raw = b""
     for attempt in range(3):
         try:
@@ -72,6 +74,38 @@ def retrieve(source: dict[str, Any], out: Path) -> dict[str, Any]:
             "retrieved_at": datetime.now(timezone.utc).isoformat(),
             "sha256": digest(raw), "bytes": len(raw), "status": "held_reference",
             "production_ready": False}
+
+
+def validate_mirror(raw: bytes) -> None:
+    if len(raw) < 1000 or b"project gutenberg" not in raw.lower():
+        raise ValueError("Not a recognizable archived ebook")
+
+
+def retrieve_mirror(source: dict[str, Any], out: Path, number: str) -> dict[str, Any]:
+    pin = source["mirror"]
+    if (not re.fullmatch(r"GITenberg/[A-Za-z0-9_-]+_" + number, pin["repo"])
+            or not re.fullmatch(r"[0-9a-f]{40}", pin["commit"])
+            or not re.fullmatch(number + r"(?:-[08])?\.txt", pin["path"])
+            or not 0 < pin["size"] <= MAX_FILE):
+        raise ValueError("Invalid mirror pin")
+    url = f"https://raw.githubusercontent.com/{pin['repo']}/{pin['commit']}/{pin['path']}"
+    with urlopen(Request(url, headers={"User-Agent": "MANTRAS-TIKTOK-source-preserve"}), timeout=90) as response:
+        if response.geturl() != url:
+            raise ValueError("Unexpected mirror redirect")
+        raw = response.read(pin["size"] + 1)
+    blob = sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
+    if len(raw) != pin["size"] or blob != pin["git_blob_sha1"]:
+        raise ValueError("Pinned ebook mirror blob mismatch")
+    validate_mirror(raw)
+    path = out / f"{source['id']}.txt"
+    path.write_bytes(raw)
+    return {"source_id": source["id"], "file": path.name, "url": url,
+            "source_url": source["location"], "license": source["license"],
+            "license_url": source["license_url"], "rights_evidence": source["rights_evidence"],
+            "edition": source["edition"], "coverage": source["coverage"],
+            "retrieved_at": datetime.now(timezone.utc).isoformat(), "sha256": digest(raw),
+            "bytes": len(raw), "git_blob_sha1": blob, "format": "gutenberg_pinned",
+            "status": "held_reference", "production_ready": False}
 
 
 def validate_dcs(raw: bytes) -> None:
@@ -129,6 +163,10 @@ def verify(bundle: Path) -> dict[str, Any]:
                 raise ValueError("Checksum mismatch")
             if row.get("format") == "dcs_parse":
                 validate_dcs(raw)
+                if sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest() != row["git_blob_sha1"]:
+                    raise ValueError("Git blob mismatch")
+            elif row.get("format") == "gutenberg_pinned":
+                validate_mirror(raw)
                 if sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest() != row["git_blob_sha1"]:
                     raise ValueError("Git blob mismatch")
             else:

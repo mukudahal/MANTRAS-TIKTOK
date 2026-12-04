@@ -34,6 +34,8 @@ jobs:
           python -m ruff check src/scripture_preserve.py src/source_discovery.py tests/test_scripture_preserve.py
           python -m mypy --follow-imports=silent src/scripture_preserve.py
       - name: Download real ebook files and verify archive offline
+        id: acquisition
+        continue-on-error: true
         run: python -m src.scripture_preserve acquire output/step1
       - name: Reopen saved archive independently
         run: |
@@ -52,6 +54,9 @@ jobs:
           gh release download "$tag" --dir output/step1-restore
           (cd output/step1-restore && sha256sum -c bundle.sha256)
           python -m src.scripture_preserve verify output/step1-restore/scripture-reference.zip
+      - name: Fail CI if any approved download failed
+        if: steps.acquisition.outcome != 'success'
+        run: exit 1
       - name: Retain verification evidence (temporary, not durable storage)
         if: always()
         uses: actions/upload-artifact@v4

@@ -142,7 +142,14 @@
       "rights_evidence": "https://www.gutenberg.org/ebooks/24869",
       "coverage": "Historical verse edition; completeness against Sanskrit unverified",
       "policy": "held_reference_download",
-      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy."
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/The-R-m-yan-of-V-lm-ki-translated-into-English-verse_24869",
+        "commit": "b48a7a226e8a20bed61131382aa5b8bf2206e039",
+        "path": "24869-0.txt",
+        "size": 2396750,
+        "git_blob_sha1": "0287c4662e1af01d8369cbfdaab9651e5ca67d36"
+      }
     },
     {
       "id": "arnold_gita",
@@ -155,7 +162,14 @@
       "rights_evidence": "https://www.gutenberg.org/ebooks/2388",
       "coverage": "English verse translation",
       "policy": "held_reference_download",
-      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy."
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/The-Song-Celestial--Or-Bhagavad-G-t---from-the-Mah-bh-rata---13-Being-a-discourse-between-Arju__2388",
+        "commit": "0a55299d1adaa063477d24eeae56259691bac8f2",
+        "path": "2388.txt",
+        "size": 147202,
+        "git_blob_sha1": "41a716ee347442e263468a14f84586449db46093"
+      }
     },
     {
       "id": "ganguli_mahabharata_v1",
@@ -168,7 +182,14 @@
       "rights_evidence": "https://www.gutenberg.org/ebooks/15474",
       "coverage": "Volume 1",
       "policy": "held_reference_download",
-      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy."
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/The-Mahabharata-of-Krishna-Dwaipayana-Vyasa-Volume-1Books-1-2-and-3_15474",
+        "commit": "bb3a8e2d61cd9c70ea1db78dee5464993569de3b",
+        "path": "15474-0.txt",
+        "size": 3779964,
+        "git_blob_sha1": "1c7793662e1aa5fdd6f176f48ecfc9f039f6519a"
+      }
     },
     {
       "id": "ganguli_mahabharata_v2",
@@ -181,7 +202,14 @@
       "rights_evidence": "https://www.gutenberg.org/ebooks/15475",
       "coverage": "Volume 2",
       "policy": "held_reference_download",
-      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy."
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/The-Mahabharata-of-Krishna-Dwaipayana-Vyasa-Volume-2Books-4-5-6-and-7_15475",
+        "commit": "65988bfc75856a271c71ef22764807acd41764ad",
+        "path": "15475-0.txt",
+        "size": 4050776,
+        "git_blob_sha1": "38bffd2c0de100325fda690e8c5afb2db34c2709"
+      }
     },
     {
       "id": "ganguli_mahabharata_v3",
@@ -194,7 +222,14 @@
       "rights_evidence": "https://www.gutenberg.org/ebooks/15476",
       "coverage": "Volume 3",
       "policy": "held_reference_download",
-      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy."
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/The-Mahabharata-of-Krishna-Dwaipayana-Vyasa-Volume-3Books-8-9-10-11-and-12_15476",
+        "commit": "93398d8b93a44de49abc1032da48e38afc1897d2",
+        "path": "15476.txt",
+        "size": 4864503,
+        "git_blob_sha1": "4d47c25b1e33ca302bdcd450a34293019d723c5d"
+      }
     },
     {
       "id": "ganguli_mahabharata_v4",
@@ -207,7 +242,14 @@
       "rights_evidence": "https://www.gutenberg.org/ebooks/15477",
       "coverage": "Volume 4; coverage of all 18 books still requires checking",
       "policy": "held_reference_download",
-      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy."
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/The-Mahabharata-of-Krishna-Dwaipayana-Vyasa-Volume-4Books-13-14-15-16-17-and-18_15477",
+        "commit": "fc5cbe80c9ac729458ebedaacf702d30fb34e536",
+        "path": "15477.txt",
+        "size": 2621865,
+        "git_blob_sha1": "8e95c5f2ed125a26636eac13b775e93fa2317540"
+      }
     },
     {
       "id": "dutt_vishnu_purana",
@@ -220,7 +262,14 @@
       "rights_evidence": "https://www.gutenberg.org/ebooks/66208",
       "coverage": "Historical English translation",
       "policy": "held_reference_download",
-      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy."
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/A-Prose-English-Translation-of-Vishnupuranam-Based-on-Professor-H-H-Wilsons-translation_66208",
+        "commit": "0874117b8aeae65d1e4091baf7885a579fcc4f7c",
+        "path": "66208-0.txt",
+        "size": 917396,
+        "git_blob_sha1": "7d97489f805f65145110725284c67e449afb47ba"
+      }
     },
     {
       "id": "wortham_markandeya",
@@ -233,7 +282,14 @@
       "rights_evidence": "https://www.gutenberg.org/ebooks/7169",
       "coverage": "Books VII and VIII only; not complete Purana",
       "policy": "held_reference_download",
-      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy."
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/M-rkandeya-Pur-na-Books-VII-and-VIII_7169",
+        "commit": "712f8b624d9e325ab77d51191056f55e6d927010",
+        "path": "7169-0.txt",
+        "size": 62720,
+        "git_blob_sha1": "659909d199d3c234c860debb3ec89d42516d03dc"
+      }
     },
     {
       "id": "paramananda_upanishads",
@@ -246,7 +302,14 @@
       "rights_evidence": "https://www.gutenberg.org/ebooks/3283",
       "coverage": "Selected Upanishads; not entire corpus",
       "policy": "held_reference_download",
-      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy."
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/The-Upanishads_3283",
+        "commit": "da0a1315f74f977c39676f45f3e707d7cdb3e3b3",
+        "path": "3283.txt",
+        "size": 125460,
+        "git_blob_sha1": "331fbfb5f9344d7e06b86597033450779c00526e"
+      }
     }
   ]
 }
