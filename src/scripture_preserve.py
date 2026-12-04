@@ -235,10 +235,10 @@ def retrieve_git_books(source: dict[str, Any], out: Path) -> list[dict[str, Any]
         pins = {}
         for line in listing.splitlines():
             meta, path = line.split("\t", 1)
-            mode, kind, blob, size = meta.split()
+            mode, kind, blob, size_text = meta.split()
             if kind != "blob" or mode != "100644" or not re.fullmatch(r"[A-Za-z0-9_./-]+", path):
                 raise ValueError("Unexpected Git object")
-            pins[path] = (blob, int(size))
+            pins[path] = (blob, int(size_text))
         if sum(v[1] for v in pins.values()) > MAX_TOTAL:
             raise ValueError("Purana collection too large")
         archive = work / "selected.zip"
