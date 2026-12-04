@@ -1,0 +1,543 @@
+{
+  "version": 1,
+  "policy": "Free sources only; no paid or unknown-rights text import. Every new source is held until reviewed. Source discovery is not scripture verification.",
+  "sources": [
+    {
+      "id": "dharmicdata",
+      "kind": "github",
+      "location": "bhavykhatri/DharmicData",
+      "branch": "main",
+      "license": "ODbL-1.0",
+      "notes": "Structured scripture data; individual edition, translation and database terms must be cleared.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "hindu_mythology_books",
+      "kind": "github",
+      "location": "manjunath5496/Hindu-Mythology-Books",
+      "branch": "master",
+      "license": "unknown",
+      "notes": "PDF and README discovery only; no repository license identified.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "awesome_hinduism",
+      "kind": "github",
+      "location": "gopalindians/awesome-hinduism",
+      "branch": "master",
+      "license": "GPL-3.0",
+      "notes": "Directory of references; linked editions have separate rights.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "books_on_hinduism",
+      "kind": "github",
+      "location": "rascal46N/Books-on-Hinduism",
+      "branch": "main",
+      "license": "unknown",
+      "notes": "Modern books and fictional retellings mixed with references; no bulk copy.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "ved_nepali",
+      "kind": "archive",
+      "location": "all-ved-nepali",
+      "branch": null,
+      "license": "unknown",
+      "notes": "Metadata access failed during audit; hold.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "religious_stories_nepali",
+      "kind": "archive",
+      "location": "1_20220412_20220412_0945-religious-stories-nepali-language-book",
+      "branch": null,
+      "license": "unknown",
+      "notes": "Nepali books and links; edition rights not established.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "indic_primary",
+      "kind": "github",
+      "location": "AnotherAdhikari/indic-primary-sources",
+      "branch": "master",
+      "license": "mixed",
+      "notes": "Public-domain and NC materials mixed; connector returned 404, web README available.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "art_hinduism",
+      "kind": "github",
+      "location": "crine-in/art-hinduism",
+      "branch": "main",
+      "license": "mixed",
+      "notes": "Mixed rights. Actual Rigveda edition LICENSE explicitly CC BY-NC-SA 4.0, unsuitable for unrestricted commercial use; keep excluded. Other editions require individual review.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "ambuda_dcs",
+      "kind": "github",
+      "location": "ambuda-org/dcs",
+      "branch": "main",
+      "license": "CC-BY-4.0",
+      "notes": "Repository README explicitly licenses DCS parse data CC BY 4.0. Three pinned relevant files selected for held reference acquisition; other literary files outside initial scope. This tokenized corpus is not a verified chanting text.",
+      "policy": "held_dcs_download",
+      "commit": "7622c22f9c5fb1bf183af58951e96d7043edd699",
+      "rights_evidence": "https://github.com/ambuda-org/dcs/blob/7622c22f9c5fb1bf183af58951e96d7043edd699/README.md",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "edition": "Oliver Hellwig, Digital Corpus of Sanskrit (2010–2021), Ambuda corrected parse data",
+      "files": [
+        {
+          "path": "ramayanam.txt",
+          "size": 7414730,
+          "git_blob_sha1": "25f575a0abb8efae99633c7f5ccd520a06139830"
+        },
+        {
+          "path": "mahabharatam.txt",
+          "size": 30953439,
+          "git_blob_sha1": "c1f5f65a04a649aa09f81315ebc6398c2ed81d9e"
+        },
+        {
+          "path": "mukundamala.txt",
+          "size": 26043,
+          "git_blob_sha1": "cdef8b6d7aa4e212283a2c3916a5bb3ad018b7b4"
+        }
+      ]
+    },
+    {
+      "id": "open_scripture_catalog",
+      "kind": "github",
+      "location": "georgeanthonypaul-cloud/hindu-scriptures-open-catalog",
+      "branch": "main",
+      "license": "mixed",
+      "notes": "Discovery candidate; exact edition clearance required.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "nepali_ramayana",
+      "kind": "reference",
+      "location": "https://www.nepaliarchives.org/authors/bhanubhakta_acharya/ramayana/",
+      "branch": null,
+      "license": "edition review",
+      "notes": "Historical Bhanubhakta text; digital transcription and edition terms need verification.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "nepal_calendar",
+      "kind": "reference",
+      "location": "https://npns.gov.np/",
+      "branch": null,
+      "license": "reference only",
+      "notes": "Festival calendar authority; dynamic annual date verification still required.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "griffith_ramayana",
+      "kind": "gutenberg",
+      "location": "https://www.gutenberg.org/ebooks/24869",
+      "download": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt",
+      "edition": "R. T. H. Griffith, Ramayana, English verse",
+      "license": "public domain in USA",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "rights_evidence": "https://www.gutenberg.org/ebooks/24869",
+      "coverage": "Historical verse edition; completeness against Sanskrit unverified",
+      "policy": "held_reference_download",
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/The-R-m-yan-of-V-lm-ki-translated-into-English-verse_24869",
+        "commit": "b48a7a226e8a20bed61131382aa5b8bf2206e039",
+        "path": "24869-0.txt",
+        "size": 2396750,
+        "git_blob_sha1": "0287c4662e1af01d8369cbfdaab9651e5ca67d36"
+      }
+    },
+    {
+      "id": "arnold_gita",
+      "kind": "gutenberg",
+      "location": "https://www.gutenberg.org/ebooks/2388",
+      "download": "https://www.gutenberg.org/cache/epub/2388/pg2388.txt",
+      "edition": "Edwin Arnold, The Song Celestial",
+      "license": "public domain in USA",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "rights_evidence": "https://www.gutenberg.org/ebooks/2388",
+      "coverage": "English verse translation",
+      "policy": "held_reference_download",
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/The-Song-Celestial--Or-Bhagavad-G-t---from-the-Mah-bh-rata---13-Being-a-discourse-between-Arju__2388",
+        "commit": "0a55299d1adaa063477d24eeae56259691bac8f2",
+        "path": "2388.txt",
+        "size": 147202,
+        "git_blob_sha1": "41a716ee347442e263468a14f84586449db46093"
+      }
+    },
+    {
+      "id": "ganguli_mahabharata_v1",
+      "kind": "gutenberg",
+      "location": "https://www.gutenberg.org/ebooks/15474",
+      "download": "https://www.gutenberg.org/cache/epub/15474/pg15474.txt",
+      "edition": "K. M. Ganguli, Mahabharata vol. 1",
+      "license": "public domain in USA",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "rights_evidence": "https://www.gutenberg.org/ebooks/15474",
+      "coverage": "Volume 1",
+      "policy": "held_reference_download",
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/The-Mahabharata-of-Krishna-Dwaipayana-Vyasa-Volume-1Books-1-2-and-3_15474",
+        "commit": "bb3a8e2d61cd9c70ea1db78dee5464993569de3b",
+        "path": "15474-0.txt",
+        "size": 3779964,
+        "git_blob_sha1": "1c7793662e1aa5fdd6f176f48ecfc9f039f6519a"
+      }
+    },
+    {
+      "id": "ganguli_mahabharata_v2",
+      "kind": "gutenberg",
+      "location": "https://www.gutenberg.org/ebooks/15475",
+      "download": "https://www.gutenberg.org/cache/epub/15475/pg15475.txt",
+      "edition": "K. M. Ganguli, Mahabharata vol. 2",
+      "license": "public domain in USA",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "rights_evidence": "https://www.gutenberg.org/ebooks/15475",
+      "coverage": "Volume 2",
+      "policy": "held_reference_download",
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/The-Mahabharata-of-Krishna-Dwaipayana-Vyasa-Volume-2Books-4-5-6-and-7_15475",
+        "commit": "65988bfc75856a271c71ef22764807acd41764ad",
+        "path": "15475-0.txt",
+        "size": 4050776,
+        "git_blob_sha1": "38bffd2c0de100325fda690e8c5afb2db34c2709"
+      }
+    },
+    {
+      "id": "ganguli_mahabharata_v3",
+      "kind": "gutenberg",
+      "location": "https://www.gutenberg.org/ebooks/15476",
+      "download": "https://www.gutenberg.org/cache/epub/15476/pg15476.txt",
+      "edition": "K. M. Ganguli, Mahabharata vol. 3",
+      "license": "public domain in USA",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "rights_evidence": "https://www.gutenberg.org/ebooks/15476",
+      "coverage": "Volume 3",
+      "policy": "held_reference_download",
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/The-Mahabharata-of-Krishna-Dwaipayana-Vyasa-Volume-3Books-8-9-10-11-and-12_15476",
+        "commit": "93398d8b93a44de49abc1032da48e38afc1897d2",
+        "path": "15476.txt",
+        "size": 4864503,
+        "git_blob_sha1": "4d47c25b1e33ca302bdcd450a34293019d723c5d"
+      }
+    },
+    {
+      "id": "ganguli_mahabharata_v4",
+      "kind": "gutenberg",
+      "location": "https://www.gutenberg.org/ebooks/15477",
+      "download": "https://www.gutenberg.org/cache/epub/15477/pg15477.txt",
+      "edition": "K. M. Ganguli, Mahabharata vol. 4",
+      "license": "public domain in USA",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "rights_evidence": "https://www.gutenberg.org/ebooks/15477",
+      "coverage": "Volume 4; coverage of all 18 books still requires checking",
+      "policy": "held_reference_download",
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/The-Mahabharata-of-Krishna-Dwaipayana-Vyasa-Volume-4Books-13-14-15-16-17-and-18_15477",
+        "commit": "fc5cbe80c9ac729458ebedaacf702d30fb34e536",
+        "path": "15477.txt",
+        "size": 2621865,
+        "git_blob_sha1": "8e95c5f2ed125a26636eac13b775e93fa2317540"
+      }
+    },
+    {
+      "id": "dutt_vishnu_purana",
+      "kind": "gutenberg",
+      "location": "https://www.gutenberg.org/ebooks/66208",
+      "download": "https://www.gutenberg.org/cache/epub/66208/pg66208.txt",
+      "edition": "M. N. Dutt, Vishnupuranam, based on H. H. Wilson",
+      "license": "public domain in USA",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "rights_evidence": "https://www.gutenberg.org/ebooks/66208",
+      "coverage": "Historical English translation",
+      "policy": "held_reference_download",
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/A-Prose-English-Translation-of-Vishnupuranam-Based-on-Professor-H-H-Wilsons-translation_66208",
+        "commit": "0874117b8aeae65d1e4091baf7885a579fcc4f7c",
+        "path": "66208-0.txt",
+        "size": 917396,
+        "git_blob_sha1": "7d97489f805f65145110725284c67e449afb47ba"
+      }
+    },
+    {
+      "id": "wortham_markandeya",
+      "kind": "gutenberg",
+      "location": "https://www.gutenberg.org/ebooks/7169",
+      "download": "https://www.gutenberg.org/cache/epub/7169/pg7169.txt",
+      "edition": "B. Hale Wortham, Markandeya Purana",
+      "license": "public domain in USA",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "rights_evidence": "https://www.gutenberg.org/ebooks/7169",
+      "coverage": "Books VII and VIII only; not complete Purana",
+      "policy": "held_reference_download",
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/M-rkandeya-Pur-na-Books-VII-and-VIII_7169",
+        "commit": "712f8b624d9e325ab77d51191056f55e6d927010",
+        "path": "7169-0.txt",
+        "size": 62720,
+        "git_blob_sha1": "659909d199d3c234c860debb3ec89d42516d03dc"
+      }
+    },
+    {
+      "id": "paramananda_upanishads",
+      "kind": "gutenberg",
+      "location": "https://www.gutenberg.org/ebooks/3283",
+      "download": "https://www.gutenberg.org/cache/epub/3283/pg3283.txt",
+      "edition": "Swami Paramananda, The Upanishads",
+      "license": "public domain in USA",
+      "license_url": "https://www.gutenberg.org/policy/license.html",
+      "rights_evidence": "https://www.gutenberg.org/ebooks/3283",
+      "coverage": "Selected Upanishads; not entire corpus",
+      "policy": "held_reference_download",
+      "notes": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "mirror": {
+        "repo": "GITenberg/The-Upanishads_3283",
+        "commit": "da0a1315f74f977c39676f45f3e707d7cdb3e3b3",
+        "path": "3283.txt",
+        "size": 125460,
+        "git_blob_sha1": "331fbfb5f9344d7e06b86597033450779c00526e"
+      }
+    },
+    {
+      "id": "anvaya_gita",
+      "kind": "github",
+      "location": "cancelei-org/anvaya-gita",
+      "branch": "main",
+      "commit": "36d4186901a7eb95f1e377b15618defbc9546a90",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "rights_evidence": "https://github.com/cancelei-org/anvaya-gita/blob/36d4186901a7eb95f1e377b15618defbc9546a90/LICENSE",
+      "edition": "Anvaya Gita, public-domain Sanskrit and CC0 machine-drafted English",
+      "coverage": "All 18 chapter files, expected 701 verses; English draft is not authoritative",
+      "policy": "held_pinned_collection",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 7048,
+          "git_blob_sha1": "2973c0c5bcbe674d056bd82872f4ddd7245b741c"
+        },
+        {
+          "path": "README.md",
+          "size": 2181,
+          "git_blob_sha1": "cdf6c25717957e88ae4fc7f5d1a22c5938fb1aec"
+        },
+        {
+          "path": "bhagavad-gita/ch-01.json",
+          "size": 29502,
+          "git_blob_sha1": "917bac38047dab28ec34ae692dc27fb871007378"
+        },
+        {
+          "path": "bhagavad-gita/ch-02.json",
+          "size": 47797,
+          "git_blob_sha1": "71510359b80efcb0a901caffd3145ce679fd8d63"
+        },
+        {
+          "path": "bhagavad-gita/ch-03.json",
+          "size": 27489,
+          "git_blob_sha1": "cd0d0875a692cbf1120606b4ff2e9b64e315a597"
+        },
+        {
+          "path": "bhagavad-gita/ch-04.json",
+          "size": 27146,
+          "git_blob_sha1": "93dbc6485e418f9f71f5ed0b6af63932a0f4f1e0"
+        },
+        {
+          "path": "bhagavad-gita/ch-05.json",
+          "size": 19230,
+          "git_blob_sha1": "497831e93908a82352693fc9fadd0adea4de97a2"
+        },
+        {
+          "path": "bhagavad-gita/ch-06.json",
+          "size": 30326,
+          "git_blob_sha1": "94c3acef386ff8c35b8e476e1228baecc94ee4c1"
+        },
+        {
+          "path": "bhagavad-gita/ch-07.json",
+          "size": 18956,
+          "git_blob_sha1": "5bbea2834e8431a28a52d15b8b49c5b4c980b50e"
+        },
+        {
+          "path": "bhagavad-gita/ch-08.json",
+          "size": 19076,
+          "git_blob_sha1": "1fb755641dd05adf712893c91c137370225b0dba"
+        },
+        {
+          "path": "bhagavad-gita/ch-09.json",
+          "size": 21890,
+          "git_blob_sha1": "2c237c06be08a09bbc118dae91715835c59e25ad"
+        },
+        {
+          "path": "bhagavad-gita/ch-10.json",
+          "size": 26288,
+          "git_blob_sha1": "f84f5cbd6b68c54d5b005841df4834598e8cb282"
+        },
+        {
+          "path": "bhagavad-gita/ch-11.json",
+          "size": 41095,
+          "git_blob_sha1": "1aaa1101cd4da30058fd5582af10b95bf4ad941b"
+        },
+        {
+          "path": "bhagavad-gita/ch-12.json",
+          "size": 12582,
+          "git_blob_sha1": "c725e5d0ae4fd963b8ee27128ae376082ac636a8"
+        },
+        {
+          "path": "bhagavad-gita/ch-13.json",
+          "size": 22807,
+          "git_blob_sha1": "bd17125cc683396963227e1c41d0b4748708e8c1"
+        },
+        {
+          "path": "bhagavad-gita/ch-14.json",
+          "size": 16894,
+          "git_blob_sha1": "13b5f562b1efcc3f628ea03584ce035453b624ac"
+        },
+        {
+          "path": "bhagavad-gita/ch-15.json",
+          "size": 13315,
+          "git_blob_sha1": "c9e86c9f0b912d29ace9fbbef879f7fec37d7a8c"
+        },
+        {
+          "path": "bhagavad-gita/ch-16.json",
+          "size": 15574,
+          "git_blob_sha1": "7d721660230bce4ee3a62c4c100856621c30e2e7"
+        },
+        {
+          "path": "bhagavad-gita/ch-17.json",
+          "size": 17835,
+          "git_blob_sha1": "4c2b7548b8a5693e6e59594e798a5c195a35c83a"
+        },
+        {
+          "path": "bhagavad-gita/ch-18.json",
+          "size": 50577,
+          "git_blob_sha1": "20c4c478434578974365865233414c4743ebe5ea"
+        }
+      ],
+      "notes": "Full pinned edition, retain license and README."
+    },
+    {
+      "id": "dharmicdata_samaveda",
+      "kind": "github",
+      "location": "bhavykhatri/DharmicData",
+      "branch": "main",
+      "commit": "5622969565532699f06094aec6625a6d6c456412",
+      "license": "ODbL-1.0; underlying Griffith 1895 English public domain",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "rights_evidence": "https://github.com/bhavykhatri/DharmicData/blob/5622969565532699f06094aec6625a6d6c456412/Samaveda/README.md",
+      "edition": "R. T. H. Griffith, Hymns of the Sama-Veda (1895), DharmicData structured edition",
+      "coverage": "Complete 1,794 records of this English edition only; not all recensions or Sanskrit chant text",
+      "policy": "held_pinned_collection",
+      "files": [
+        {
+          "path": "LICENSE.txt",
+          "size": 25278,
+          "git_blob_sha1": "e6e27e4e6a4414bb94df240f952c71f7e3ed21f2"
+        },
+        {
+          "path": "Samaveda/README.md",
+          "size": 2415,
+          "git_blob_sha1": "45574cc14e95a2fd80b59efff4d0a2a93b546d88"
+        },
+        {
+          "path": "Samaveda/Samaveda.json",
+          "size": 642705,
+          "git_blob_sha1": "291237ab8c55d7866d908d13cd91af7d93b79bef"
+        },
+        {
+          "path": "Samaveda/samaveda_validation_report.md",
+          "size": 4594,
+          "git_blob_sha1": "afcdd320e44a805a8513b2b132ac1531f0baa5c4"
+        }
+      ],
+      "notes": "Separate unmodified ODbL database; preserve license and attribution, do not combine into proprietary database. Remainder of DharmicData still blocked."
+    },
+    {
+      "id": "griffith_rigveda",
+      "kind": "github",
+      "location": "SanonRa/rigveda-text",
+      "branch": "main",
+      "commit": "1f39c0e3c6930728e45dfa2271e74c8185696b9b",
+      "license": "CC-BY-SA-3.0; MIT curation; underlying Griffith 1896 public domain",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "rights_evidence": "https://github.com/SanonRa/rigveda-text/blob/1f39c0e3c6930728e45dfa2271e74c8185696b9b/LICENSE",
+      "edition": "Griffith Rigveda 1896, Rayudu digital edition",
+      "coverage": "Ten mandalas of English translation; source reports 1028 hymns and 10511 verses",
+      "policy": "held_pinned_collection",
+      "files": [
+        {
+          "path": "CITATION.cff",
+          "size": 438,
+          "git_blob_sha1": "eacfd33b851be36a046c6f7bde6ccae9c4508ca0"
+        },
+        {
+          "path": "LICENSE",
+          "size": 1906,
+          "git_blob_sha1": "4113f1fe5eef059b13b332043becf7da20854671"
+        },
+        {
+          "path": "README.md",
+          "size": 2268,
+          "git_blob_sha1": "12c78d6ba161972bbe92ec9ca9eacb2ad6e19c51"
+        },
+        {
+          "path": "SOURCES.md",
+          "size": 1137,
+          "git_blob_sha1": "38f8f7f35cf12b5e18b1be1459574c57b40556fb"
+        },
+        {
+          "path": "rigveda.txt",
+          "size": 1706147,
+          "git_blob_sha1": "fe2b111a20be79e39903b0265b2291f4c58e4208"
+        }
+      ],
+      "notes": "Preserve source notices and attribution; separate English reference, not chant text."
+    },
+    {
+      "id": "hindi_library_puranas",
+      "kind": "github",
+      "location": "tiwari91/hindi-library",
+      "branch": "main",
+      "commit": "ac6d803eb0b4cb0efdf0685dec8275bc74f21584",
+      "license": "CC-BY-SA-4.0 transcription and apparatus; underlying ancient Sanskrit public domain; Dutt 1896 English public domain",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_evidence": "https://github.com/tiwari91/hindi-library/blob/ac6d803eb0b4cb0efdf0685dec8275bc74f21584/data/library.json",
+      "edition": "Hindi Library, pinned Sanskrit Wikisource Purana corpus",
+      "coverage": "All listed chapter files of 17 Mahapuranas plus Kalki and Devi Mahatmya. Skanda unavailable; Markandeya 37 missing; Brahmavaivarta Krishna Janma 7 empty; transcription accuracy unverified.",
+      "policy": "held_git_books",
+      "books": {
+        "agni-purana": 383,
+        "brahma-purana": 246,
+        "brahmanda-purana": 156,
+        "brahmavaivarta-purana": 276,
+        "bhavishya-purana": 585,
+        "padma-purana": 693,
+        "varaha-purana": 218,
+        "narada-purana": 207,
+        "matsya-purana": 291,
+        "linga-purana": 163,
+        "kurma-purana": 99,
+        "kalki-purana": 35,
+        "vamana-purana": 96,
+        "shiva-purana": 457,
+        "garuda-purana": 318,
+        "markandeya-purana": 133,
+        "devi-mahatmya": 13,
+        "vishnu-purana": 126,
+        "bhagavata": 335
+      },
+      "notes": "Preserve exact original chapter files and source credits. Separate CC BY-SA corpus; no assumption of complete historical editions."
+    }
+  ]
+}

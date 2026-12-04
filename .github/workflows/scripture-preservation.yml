@@ -1,0 +1,131 @@
+name: Step 1 scripture preservation (held)
+on:
+  push:
+    branches: [production/free-scripture-discovery, main]
+    paths:
+      - 'src/scripture_preserve.py'
+      - 'src/source_discovery.py'
+      - 'data/source_discovery.json'
+      - 'data/step1_archive_index.json'
+      - 'tests/test_scripture_preserve.py'
+      - '.github/workflows/scripture-preservation.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scripture-preservation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  acquire:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check focused code and tests
+        run: |
+          python -m compileall -q src/scripture_preserve.py src/source_discovery.py
+          python -m unittest discover -s tests -p 'test_scripture_preserve.py' -v
+          python -m unittest discover -s tests -p 'test_source_discovery.py' -v
+      - name: Lint and type check preservation module
+        run: |
+          python -m pip install ruff==0.11.13 mypy==1.16.1
+          python -m ruff check src/scripture_preserve.py src/source_discovery.py tests/test_scripture_preserve.py
+          python -m mypy --follow-imports=silent src/scripture_preserve.py
+      - name: Download real ebook files and verify archive offline
+        id: acquisition
+        continue-on-error: true
+        run: python -m src.scripture_preserve acquire output/step1
+      - name: Reopen saved archive independently
+        run: |
+          cd output/step1
+          sha256sum -c bundle.sha256
+          cd ../..
+          python -m src.scripture_preserve verify output/step1/scripture-reference.zip
+      - name: Preserve verified reference bundle in an unpublished draft release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/production/free-scripture-discovery' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="scripture-held-${GITHUB_SHA}"
+          gh release create "$tag" output/step1/scripture-reference.zip output/step1/manifest.json output/step1/bundle.sha256 --draft --target "$GITHUB_SHA" --title "Held scripture references $GITHUB_SHA" --notes "Unpublished reference storage only. Not production-approved; no social publication."
+          mkdir -p output/step1-restore
+          gh release download "$tag" --dir output/step1-restore
+          (cd output/step1-restore && sha256sum -c bundle.sha256)
+          python -m src.scripture_preserve verify output/step1-restore/scripture-reference.zip
+      - name: Fail CI if any approved download failed
+        if: steps.acquisition.outcome != 'success'
+        run: exit 1
+      - name: Retain verification evidence (temporary, not durable storage)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scripture-held-${{ github.sha }}
+          path: |
+            output/step1/manifest.json
+            output/step1/scripture-reference.zip
+            output/step1/bundle.sha256
+          if-no-files-found: warn
+          retention-days: 30
+  verify-main:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fresh main checkout tests
+        run: |
+          python -m compileall -q src/scripture_preserve.py src/source_discovery.py
+          python -m unittest discover -s tests -p 'test_scripture_preserve.py' -v
+          python -m unittest discover -s tests -p 'test_source_discovery.py' -v
+          python -m pip install ruff==0.11.13 mypy==1.16.1
+          python -m ruff check src/scripture_preserve.py src/source_discovery.py tests/test_scripture_preserve.py
+          python -m mypy --follow-imports=silent src/scripture_preserve.py
+      - name: Restore pinned archive from existing draft release (no upstream fetch)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(python -c 'import json; print(json.load(open("data/step1_archive_index.json"))["release_tag"])')
+          mkdir -p output/step1-main-restore
+          gh release download "$tag" --dir output/step1-main-restore
+          python - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          idx = json.loads(Path("data/step1_archive_index.json").read_text())
+          for key in ("archive", "manifest"):
+              row = idx[key]
+              raw = (Path("output/step1-main-restore") / row["file"]).read_bytes()
+              assert len(raw) == row["bytes"] and hashlib.sha256(raw).hexdigest() == row["sha256"], key
+          PY
+          python -m src.scripture_preserve verify output/step1-main-restore/scripture-reference.zip
+      - name: Clean only the already merged archival branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch=production/free-scripture-discovery
+          merged=$(gh pr view 26 --json state --jq .state)
+          head=$(gh pr view 26 --json headRefOid --jq .headRefOid)
+          if [ "$merged" != MERGED ]; then
+            echo "PR 26 not merged; no branch deletion"
+            exit 1
+          fi
+          git merge-base --is-ancestor "$head" HEAD
+          actual=$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)
+          if [ -z "$actual" ]; then
+            echo "Merged branch already absent"
+          elif [ "$actual" = "$head" ]; then
+            git push --force-with-lease="refs/heads/$branch:$head" origin ":refs/heads/$branch"
+          else
+            echo "Branch changed after merge; refusing deletion"
+            exit 1
+          fi
+          test -z "$(git ls-remote --heads origin "refs/heads/$branch")"
+          test -z "$(git status --porcelain --untracked-files=no)"
