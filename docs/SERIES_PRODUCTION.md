@@ -1,0 +1,14 @@
+# Production-only series and contextual animation checkpoint
+
+Current owner requirements supersede older duration/recap instructions:
+- Morning 06:00 Asia/Kathmandu: one complete verified Sanskrit mantra plus Nepali context and meaning, maximum 120 seconds, no episodes.
+- Evening 19:00 Asia/Kathmandu: original source-backed natural Nepali storytelling only, maximum 300 seconds including introduction and ending. No Sanskrit chanting.
+- Plan the complete source-backed narrative before episode one. Announce its subject and actual number of episodes, later introduce only the part number, and announce tomorrow at seven only for an ongoing daily series. No repeated recap audio or footage. Final episode closes the story.
+- No fixed playlist or episode limit; dynamically discover and validate scripture, story and Nepali festival calendar sources. Preserve an active series and resume from the next unconsumed episode. Do not promise a next-day episode if inventory or schedule is unverified.
+- Both slots require exact narration-to-shot binding, correct character identity, setting, action, motion and source context; keep the approved cinematic 3D style. Krishna and Arjuna on the Kurukshetra chariot is a Bhagavad Gita/Mahabharata example, not a reusable template or Ramayana scene.
+- No repeated mantras, narrative events, scripts, finished shots, animation or videos. Shared character identity and style are allowed.
+- No external publishing, paid service, voice provider authorization, or modification of the approved graphics style in this checkpoint.
+
+Implemented foundation: the existing story compiler now counts intro/outro time within the 300-second cap and emits fresh intro/outro scene requests rather than copying the previous shot. The existing Nachiketa plan is a partial development fixture only; it is not an approved full series. `src.series_production` supplies slot caps, structured visual handoff, exact visual-direction fingerprints, contiguous timing checks and a generic next-episode selector. These are pure functions, not a running generator. Script-specific directions must be generated from source evidence. The language label and Devanagari checks are not a real Nepali fluency detector.
+
+Still required: source discovery and complete narrative coverage validation, festival dates, durable atomic production/episode history, semantic and media duplicate detection, narration synthesis and actual duration/alignment, automatic context-grounded shot generation and independent render semantic QA, final 3D rendering, 14-video inventory and safe schedule orchestration. The visual handoff cannot prove the action is correct or the final video matches it. Tomorrow's spoken promise must be conditioned on approved inventory at integration. No production or public posting is enabled.
