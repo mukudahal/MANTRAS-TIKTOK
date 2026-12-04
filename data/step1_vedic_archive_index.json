@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "status": "verified_held_archive",
+  "step_complete": false,
+  "source_commit": "04c0cbc4abfeeb8e9d8e75e28917d0bbcca49046",
+  "run_id": 47354365111,
+  "artifact_id": 15852255989,
+  "release_tag": "scripture-vedic-held-04c0cbc4abfeeb8e9d8e75e28917d0bbcca49046",
+  "files": 2890,
+  "raw_bytes": 82239828,
+  "source_gaps": 39,
+  "archive": {
+    "file": "vedic-supplement.zip",
+    "bytes": 15650373,
+    "sha256": "45f471e7d9d59695c856d4f2245b1f0862b2ffee17c3efb7847048e7d2fb0920"
+  },
+  "manifest": {
+    "file": "manifest.json",
+    "bytes": 2809128,
+    "sha256": "bd7043f1ec266104efc152643ebf20d7d0be2b2bf9fcc690e31b6a7d183ccc28"
+  },
+  "backup": {
+    "provider": "existing private Google Drive",
+    "outer_artifact_bytes": 15359295,
+    "outer_artifact_sha256": "3e048fc579fec3b7d22bb660d23a4904043e9d2429d94c948ccf868f0df8059e",
+    "provider_hash_matched": true
+  },
+  "verified": "2026-12-04",
+  "combined_with_previous": {
+    "files": 7782,
+    "raw_bytes": 262309478
+  },
+  "limitations": [
+    "39 source files contain only chapter headers; retain as documented gaps, never count as scripture content.",
+    "Skanda portions and Yajurveda recensions are incomplete; no full recitation coverage assertion.",
+    "Complete rights-cleared Nepali Swasthani, Markandeya chapter 37 and Brahmavaivarta Krishna Janma chapter 7 remain blocked. No unauthorized copying.",
+    "Original source registry includes reference-only, unreachable and mixed-rights sources. Full-collection acceptance remains open."
+  ]
+}
