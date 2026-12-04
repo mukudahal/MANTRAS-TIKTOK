@@ -24,3 +24,11 @@ class ScripturePreserveTests(unittest.TestCase):
                 else:
                     with self.assertRaisesRegex(ValueError, "Checksum"):
                         verify(path)
+
+    def test_missing_collection_rejected(self):
+        from src.scripture_preserve import validate_collection, validate_purana_files
+        for name in ("anvaya_gita", "dharmicdata_samaveda", "griffith_rigveda"):
+            with self.assertRaises(ValueError):
+                validate_collection(name, {})
+        with self.assertRaises((ValueError, KeyError)):
+            validate_purana_files({})

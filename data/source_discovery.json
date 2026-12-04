@@ -462,6 +462,82 @@
         }
       ],
       "notes": "Separate unmodified ODbL database; preserve license and attribution, do not combine into proprietary database. Remainder of DharmicData still blocked."
+    },
+    {
+      "id": "griffith_rigveda",
+      "kind": "github",
+      "location": "SanonRa/rigveda-text",
+      "branch": "main",
+      "commit": "1f39c0e3c6930728e45dfa2271e74c8185696b9b",
+      "license": "CC-BY-SA-3.0; MIT curation; underlying Griffith 1896 public domain",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "rights_evidence": "https://github.com/SanonRa/rigveda-text/blob/1f39c0e3c6930728e45dfa2271e74c8185696b9b/LICENSE",
+      "edition": "Griffith Rigveda 1896, Rayudu digital edition",
+      "coverage": "Ten mandalas of English translation; source reports 1028 hymns and 10511 verses",
+      "policy": "held_pinned_collection",
+      "files": [
+        {
+          "path": "CITATION.cff",
+          "size": 438,
+          "git_blob_sha1": "eacfd33b851be36a046c6f7bde6ccae9c4508ca0"
+        },
+        {
+          "path": "LICENSE",
+          "size": 1906,
+          "git_blob_sha1": "4113f1fe5eef059b13b332043becf7da20854671"
+        },
+        {
+          "path": "README.md",
+          "size": 2268,
+          "git_blob_sha1": "12c78d6ba161972bbe92ec9ca9eacb2ad6e19c51"
+        },
+        {
+          "path": "SOURCES.md",
+          "size": 1137,
+          "git_blob_sha1": "38f8f7f35cf12b5e18b1be1459574c57b40556fb"
+        },
+        {
+          "path": "rigveda.txt",
+          "size": 1706147,
+          "git_blob_sha1": "fe2b111a20be79e39903b0265b2291f4c58e4208"
+        }
+      ],
+      "notes": "Preserve source notices and attribution; separate English reference, not chant text."
+    },
+    {
+      "id": "hindi_library_puranas",
+      "kind": "github",
+      "location": "tiwari91/hindi-library",
+      "branch": "main",
+      "commit": "ac6d803eb0b4cb0efdf0685dec8275bc74f21584",
+      "license": "CC-BY-SA-4.0 transcription and apparatus; underlying ancient Sanskrit public domain; Dutt 1896 English public domain",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "rights_evidence": "https://github.com/tiwari91/hindi-library/blob/ac6d803eb0b4cb0efdf0685dec8275bc74f21584/data/library.json",
+      "edition": "Hindi Library, pinned Sanskrit Wikisource Purana corpus",
+      "coverage": "All listed chapter files of 17 Mahapuranas plus Kalki and Devi Mahatmya. Skanda unavailable; Markandeya 37 missing; Brahmavaivarta Krishna Janma 7 empty; transcription accuracy unverified.",
+      "policy": "held_git_books",
+      "books": {
+        "agni-purana": 383,
+        "brahma-purana": 246,
+        "brahmanda-purana": 156,
+        "brahmavaivarta-purana": 276,
+        "bhavishya-purana": 585,
+        "padma-purana": 693,
+        "varaha-purana": 218,
+        "narada-purana": 207,
+        "matsya-purana": 291,
+        "linga-purana": 163,
+        "kurma-purana": 99,
+        "kalki-purana": 35,
+        "vamana-purana": 96,
+        "shiva-purana": 457,
+        "garuda-purana": 318,
+        "markandeya-purana": 133,
+        "devi-mahatmya": 13,
+        "vishnu-purana": 126,
+        "bhagavata": 335
+      },
+      "notes": "Preserve exact original chapter files and source credits. Separate CC BY-SA corpus; no assumption of complete historical editions."
     }
   ]
 }

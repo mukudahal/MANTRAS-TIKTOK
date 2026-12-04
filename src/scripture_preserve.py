@@ -12,6 +12,8 @@ import json
 from pathlib import Path
 import re
 import time
+import subprocess
+import tempfile
 from typing import Any
 from urllib.error import URLError
 from urllib.request import Request, urlopen
@@ -20,7 +22,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from .source_discovery import fetch
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_TOTAL = 100 * 1024 * 1024
+MAX_TOTAL = 256 * 1024 * 1024
 MAX_FILE = 40 * 1024 * 1024
 ID = re.compile(r"[a-z0-9_]+")
 START = re.compile(r"\*\*\*\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK", re.I)
@@ -142,7 +144,8 @@ def retrieve_dcs(source: dict[str, Any], entry: dict[str, Any], out: Path) -> di
 
 
 COLLECTIONS = {"anvaya_gita": ("cancelei-org/anvaya-gita", "CC0-1.0"),
-               "dharmicdata_samaveda": ("bhavykhatri/DharmicData", "ODbL-1.0; underlying Griffith 1895 English public domain")}
+               "dharmicdata_samaveda": ("bhavykhatri/DharmicData", "ODbL-1.0; underlying Griffith 1895 English public domain"),
+               "griffith_rigveda": ("SanonRa/rigveda-text", "CC-BY-SA-3.0; MIT curation; underlying Griffith 1896 public domain") }
 
 
 def retrieve_collection(source: dict[str, Any], out: Path) -> list[dict[str, Any]]:
@@ -184,6 +187,89 @@ def retrieve_collection(source: dict[str, Any], out: Path) -> list[dict[str, Any
     return rows
 
 
+PURANA_COUNTS = {"agni-purana":383,"brahma-purana":246,"brahmanda-purana":156,"brahmavaivarta-purana":276,"bhavishya-purana":585,"padma-purana":693,"varaha-purana":218,"narada-purana":207,"matsya-purana":291,"linga-purana":163,"kurma-purana":99,"kalki-purana":35,"vamana-purana":96,"shiva-purana":457,"garuda-purana":318,"markandeya-purana":133,"devi-mahatmya":13,"vishnu-purana":126,"bhagavata":335}
+PURANA_REPO = "tiwari91/hindi-library"
+PURANA_LICENSE = "CC-BY-SA-4.0 transcription and apparatus; underlying ancient Sanskrit public domain; Dutt 1896 English public domain"
+
+
+def validate_purana_files(payloads: dict[str, bytes]) -> None:
+    expected = {"README.md", "data/library.json"}
+    library = json.loads(payloads["data/library.json"])
+    known_books = {b["id"]: b for b in library["books"]}
+    for book, count in PURANA_COUNTS.items():
+        base = f"data/{book}/"
+        index_path = base + "index.json"
+        expected.add(index_path)
+        chapters = json.loads(payloads[index_path])["chapters"]
+        if len(chapters) != count or len({c["file"] for c in chapters}) != count:
+            raise ValueError(f"Chapter inventory mismatch: {book}")
+        if book not in known_books or not known_books[book]["sources"]:
+            raise ValueError(f"Missing book provenance: {book}")
+        for c in chapters:
+            if not re.fullmatch(r"[0-9-]+\.json", c["file"]):
+                raise ValueError("Invalid chapter path")
+            path = base + c["file"]
+            expected.add(path)
+            chapter = json.loads(payloads[path])
+            if chapter["n"] != c["n"] or not isinstance(chapter["items"], list):
+                raise ValueError(f"Chapter data mismatch: {path}")
+    if set(payloads) != expected:
+        raise ValueError("Unexpected or missing Purana archive files")
+
+
+def retrieve_git_books(source: dict[str, Any], out: Path) -> list[dict[str, Any]]:
+    if (source["location"] != PURANA_REPO or source["license"] != PURANA_LICENSE
+            or source["books"] != PURANA_COUNTS or not re.fullmatch(r"[0-9a-f]{40}", source["commit"])):
+        raise ValueError("Unreviewed Purana collection")
+    commit = source["commit"]
+    selected = ["README.md", "data/library.json"] + [f"data/{b}" for b in PURANA_COUNTS]
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        subprocess.run(["git", "init", "-q", str(work)], check=True)
+        subprocess.run(["git", "-C", str(work), "fetch", "--depth=1", "--no-tags",
+                        "https://github.com/" + PURANA_REPO + ".git", commit], check=True, timeout=360)
+        fetched = subprocess.check_output(["git", "-C", str(work), "rev-parse", "FETCH_HEAD"], text=True).strip()
+        if fetched != commit:
+            raise ValueError("Source commit mismatch")
+        listing = subprocess.check_output(["git", "-C", str(work), "ls-tree", "-rl", commit, "--", *selected], text=True)
+        pins = {}
+        for line in listing.splitlines():
+            meta, path = line.split("\t", 1)
+            mode, kind, blob, size = meta.split()
+            if kind != "blob" or mode != "100644" or not re.fullmatch(r"[A-Za-z0-9_./-]+", path):
+                raise ValueError("Unexpected Git object")
+            pins[path] = (blob, int(size))
+        if sum(v[1] for v in pins.values()) > MAX_TOTAL:
+            raise ValueError("Purana collection too large")
+        archive = work / "selected.zip"
+        subprocess.run(["git", "-C", str(work), "archive", "--format=zip", "-o", str(archive),
+                        commit, "--", *selected], check=True, timeout=180)
+        with ZipFile(archive) as z:
+            paths = [x.filename for x in z.infolist() if not x.is_dir()]
+            if set(paths) != set(pins) or len(paths) != len(pins):
+                raise ValueError("Git archive inventory mismatch")
+            payloads = {p: z.read(p) for p in paths}
+        validate_purana_files(payloads)
+        rows = []
+        for original, raw in payloads.items():
+            blob, size = pins[original]
+            if len(raw) != size or sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest() != blob:
+                raise ValueError("Purana Git blob mismatch")
+            key = source["id"] + "_" + re.sub(r"[^a-z0-9]+", "_", original.lower()).strip("_")
+            name = key + (".json" if original.endswith(".json") else ".txt")
+            url = f"https://raw.githubusercontent.com/{PURANA_REPO}/{commit}/{original}"
+            rows.append({"source_id": key, "file": name, "collection": source["id"], "original_path": original,
+                         "url": url, "source_url": "https://github.com/" + PURANA_REPO,
+                         "license": source["license"], "license_url": source["license_url"],
+                         "rights_evidence": source["rights_evidence"], "edition": source["edition"],
+                         "coverage": source["coverage"], "retrieved_at": datetime.now(timezone.utc).isoformat(),
+                         "sha256": digest(raw), "bytes": len(raw), "git_blob_sha1": blob,
+                         "format": "collection_pin", "status": "held_reference", "production_ready": False})
+        for row in rows:
+            (out / row["file"]).write_bytes(payloads[row["original_path"]])
+        return rows
+
+
 def validate_collection(collection: str, payloads: dict[str, bytes]) -> None:
     if collection == "anvaya_gita":
         expected = {"LICENSE", "README.md"} | {f"bhagavad-gita/ch-{n:02d}.json" for n in range(1, 19)}
@@ -207,6 +293,14 @@ def validate_collection(collection: str, payloads: dict[str, bytes]) -> None:
         verses = json.loads(payloads["Samaveda/Samaveda.json"])["verses"]
         if [v["id"] for v in verses] != [f"SV-{n:06d}" for n in range(1, 1795)] or any(not v["text"].strip() for v in verses):
             raise ValueError("Samaveda verse count or ID mismatch")
+    elif collection == "griffith_rigveda":
+        if not {"rigveda.txt", "LICENSE", "README.md", "SOURCES.md"} <= set(payloads):
+            raise ValueError("Missing Rigveda provenance")
+        text = payloads["rigveda.txt"].decode("utf-8")
+        if re.findall(r"^MANDALA (\d+)\s*$", text, re.M) != [str(n) for n in range(1, 11)]:
+            raise ValueError("Rigveda mandala structure mismatch")
+    elif collection == "hindi_library_puranas":
+        validate_purana_files(payloads)
     else:
         raise ValueError("Unknown collection")
 
@@ -265,15 +359,16 @@ def acquire(out: Path) -> dict[str, Any]:
     files: list[dict[str, Any]] = []
     blocked: list[dict[str, Any]] = []
     for source in manifest["sources"]:
-        if source["policy"] == "held_pinned_collection":
+        if source["policy"] in {"held_pinned_collection", "held_git_books"}:
             try:
-                rows = retrieve_collection(source, out)
+                rows = (retrieve_git_books(source, out) if source["policy"] == "held_git_books"
+                        else retrieve_collection(source, out))
                 if sum(r["bytes"] for r in files + rows) > MAX_TOTAL:
                     for row in rows:
                         (out / row["file"]).unlink()
                     raise ValueError("Total storage bound")
                 files.extend(rows)
-            except (URLError, TimeoutError, ValueError, OSError) as exc:
+            except (URLError, TimeoutError, ValueError, OSError, subprocess.SubprocessError) as exc:
                 blocked.append({"source_id": source["id"], "reason": str(exc), "status": "download_failed"})
             continue
         if source["policy"] == "held_dcs_download":
@@ -315,7 +410,7 @@ def acquire(out: Path) -> dict[str, Any]:
     if verify(bundle) != report:
         raise ValueError("Manifest round-trip mismatch")
     (out / "bundle.sha256").write_text(f"{digest(bundle.read_bytes())}  {bundle.name}\n", encoding="ascii")
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    print(json.dumps({"files": len(files), "total_bytes": report["total_bytes"], "blocked": blocked}, ensure_ascii=False, indent=2))
     return report
 
 
@@ -330,7 +425,8 @@ def main() -> None:
         if any(row["status"] == "download_failed" for row in report["blocked"]):
             raise SystemExit("One or more approved downloads failed; partial bundle retained")
     else:
-        print(json.dumps(verify(args.bundle), ensure_ascii=False, indent=2))
+        result = verify(args.bundle)
+        print(json.dumps({"files": len(result["files"]), "total_bytes": result["total_bytes"], "blocked": len(result.get("blocked", []))}))
 
 
 if __name__ == "__main__":
