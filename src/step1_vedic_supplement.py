@@ -39,7 +39,8 @@ def check(row: dict[str, Any], raw: bytes) -> None:
     if len(raw) != row["bytes"] or blob(raw) != row["git_blob_sha1"]:
         raise ValueError("Source pin mismatch: " + row["path"])
     if row["path"].endswith(".conllu") and b"\t" not in raw:
-        raise ValueError("Invalid corpus file")
+        if not raw.startswith(b"## text:") or any(line and not line.startswith(b"#") for line in raw.splitlines()):
+            raise ValueError("Invalid corpus file: " + row["path"])
     if row["path"].endswith("readme.md") and b"CC BY 4.0" not in raw:
         raise ValueError("Missing license evidence")
 
@@ -57,6 +58,7 @@ def fetch_one(cfg: dict[str, Any], row: dict[str, Any], dest: Path) -> dict[str,
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(raw)
             return {**row, "url": url, "sha256": sha256(raw).hexdigest(),
+                    "content_status": "source_gap" if row["path"].endswith(".conllu") and b"\t" not in raw else "held_reference",
                     "retrieved_at": datetime.now(timezone.utc).isoformat(),
                     "license": cfg["license"], "license_url": cfg["license_url"],
                     "rights_evidence": cfg["rights_evidence"], "attribution": cfg["attribution"]}
@@ -86,7 +88,8 @@ def verify(archive: Path) -> dict[str, Any]:
             check(pin, raw)
             if (row["sha256"] != sha256(raw).hexdigest() or row["license"] != cfg["license"]
                     or row["rights_evidence"] != cfg["rights_evidence"] or row["git_blob_sha1"] != pin["git_blob_sha1"]
-                    or row["bytes"] != pin["bytes"] or not row["retrieved_at"]):
+                    or row["bytes"] != pin["bytes"] or not row["retrieved_at"]
+                    or row["content_status"] != ("source_gap" if p.endswith(".conllu") and b"\t" not in raw else "held_reference")):
                 raise ValueError("Manifest provenance mismatch")
         if report["total_bytes"] != sum(r["bytes"] for r in expected.values()):
             raise ValueError("Total size mismatch")
@@ -99,7 +102,7 @@ def acquire(dest: Path) -> None:
     with ThreadPoolExecutor(max_workers=8) as pool:
         rows = list(pool.map(lambda row: fetch_one(cfg, row, dest), cfg["files"]))
     report = {"files": rows, "groups": cfg["groups"], "source_commit": cfg["commit"],
-              "total_bytes": sum(r["bytes"] for r in rows), "production_ready": False}
+              "total_bytes": sum(r["bytes"] for r in rows), "source_gaps": [r["path"] for r in rows if r["content_status"] == "source_gap"], "production_ready": False}
     (dest / "manifest.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     archive = dest / "vedic-supplement.zip"
     with ZipFile(archive, "w", ZIP_DEFLATED) as z:
@@ -108,7 +111,7 @@ def acquire(dest: Path) -> None:
             z.write(dest / row["path"], row["path"])
     verify(archive)
     (dest / "bundle.sha256").write_text(sha256(archive.read_bytes()).hexdigest() + "  " + archive.name + "\n")
-    print(json.dumps({"files": len(rows), "total_bytes": report["total_bytes"], "groups": cfg["groups"]}, ensure_ascii=False))
+    print(json.dumps({"files": len(rows), "total_bytes": report["total_bytes"], "groups": cfg["groups"], "source_gaps": len(report["source_gaps"])}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
