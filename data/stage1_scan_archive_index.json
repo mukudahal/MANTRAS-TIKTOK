@@ -41,7 +41,35 @@
     }
   ],
   "backup": {
-    "status": "split_backup_required",
-    "reason": "Connector per-file transfer maximum 104857600 bytes; full artifact 115659236 bytes rejected."
+    "status": "verified_private_cloud_parts",
+    "provider": "existing private Google Drive",
+    "transfer_limit_bytes": 104857600,
+    "artifact_run": 47371606836,
+    "outer_parts": [
+      {
+        "artifact_id": 15860186445,
+        "bytes": 62935750,
+        "sha256": "bf6ff8a721269db72b7ffce85c8e2a1cdc9dceef783eedfbc17096cc2c5ab335"
+      },
+      {
+        "artifact_id": 15857479979,
+        "bytes": 52725764,
+        "sha256": "cc10e487540c702decb1e779f37152fa54e9209a9aea3abb1ff9e2148f61d517"
+      }
+    ],
+    "inner_parts": [
+      {
+        "file": "historical-scans.part01",
+        "bytes": 62914560,
+        "sha256": "bb95398f646a9d2dbaceb17f645608be7c7d79d709a4e1423ed30e8c2c7ef44b"
+      },
+      {
+        "file": "historical-scans.part02",
+        "bytes": 52832950,
+        "sha256": "b03e0f761d8aabf95ed4fff585753bc32237c244ccc98480f1ae924abebae1e7"
+      }
+    ],
+    "provider_hashes_match_downloaded_artifacts": true,
+    "local_reconstruction_matches_release_sha256": true
   }
 }

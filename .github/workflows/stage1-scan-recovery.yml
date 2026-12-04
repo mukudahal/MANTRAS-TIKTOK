@@ -60,7 +60,7 @@ jobs:
       - name: Split archive and test exact reconstruction
         run: python -m src.stage1_scan_verify split output/restore-scans/historical-scans.zip output/scan-parts
       - uses: actions/upload-artifact@v4
-        if: github.ref != 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
         with:
           name: scan-backup-part-01
           path: |
@@ -69,7 +69,7 @@ jobs:
             output/restore-scans/manifest.json
           retention-days: 30
       - uses: actions/upload-artifact@v4
-        if: github.ref != 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
         with:
           name: scan-backup-part-02
           path: |
