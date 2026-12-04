@@ -141,6 +141,76 @@ def retrieve_dcs(source: dict[str, Any], entry: dict[str, Any], out: Path) -> di
             "status": "held_reference", "production_ready": False}
 
 
+COLLECTIONS = {"anvaya_gita": ("cancelei-org/anvaya-gita", "CC0-1.0"),
+               "dharmicdata_samaveda": ("bhavykhatri/DharmicData", "ODbL-1.0; underlying Griffith 1895 English public domain")}
+
+
+def retrieve_collection(source: dict[str, Any], out: Path) -> list[dict[str, Any]]:
+    if COLLECTIONS.get(source["id"]) != (source["location"], source["license"]):
+        raise ValueError("Unreviewed collection")
+    if not re.fullmatch(r"[0-9a-f]{40}", source["commit"]):
+        raise ValueError("Invalid collection pin")
+    rows: list[dict[str, Any]] = []
+    payloads: dict[str, bytes] = {}
+    for entry in source["files"]:
+        original = entry["path"]
+        if (not re.fullmatch(r"[A-Za-z0-9_./-]+", original) or ".." in original.split("/")
+                or original.startswith("/") or not 0 < entry["size"] <= MAX_FILE):
+            raise ValueError("Unsafe collection file")
+        url = f"https://raw.githubusercontent.com/{source['location']}/{source['commit']}/{original}"
+        with urlopen(Request(url, headers={"User-Agent": "MANTRAS-TIKTOK-source-preserve"}), timeout=60) as response:
+            if response.geturl() != url:
+                raise ValueError("Unexpected collection redirect")
+            raw = response.read(entry["size"] + 1)
+        blob = sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
+        if len(raw) != entry["size"] or blob != entry["git_blob_sha1"]:
+            raise ValueError("Collection blob mismatch")
+        if original in payloads:
+            raise ValueError("Duplicate collection path")
+        payloads[original] = raw
+        key = source["id"] + "_" + re.sub(r"[^a-z0-9]+", "_", original.lower()).strip("_")
+        ext = ".json" if original.endswith(".json") else ".txt"
+        rows.append({"source_id": key, "file": key + ext, "collection": source["id"],
+                     "original_path": original, "url": url,
+                     "source_url": "https://github.com/" + source["location"],
+                     "license": source["license"], "license_url": source["license_url"],
+                     "rights_evidence": source["rights_evidence"], "edition": source["edition"],
+                     "coverage": source["coverage"], "retrieved_at": datetime.now(timezone.utc).isoformat(),
+                     "sha256": digest(raw), "bytes": len(raw), "git_blob_sha1": blob,
+                     "format": "collection_pin", "status": "held_reference", "production_ready": False})
+    validate_collection(source["id"], payloads)
+    for row in rows:
+        (out / row["file"]).write_bytes(payloads[row["original_path"]])
+    return rows
+
+
+def validate_collection(collection: str, payloads: dict[str, bytes]) -> None:
+    if collection == "anvaya_gita":
+        expected = {"LICENSE", "README.md"} | {f"bhagavad-gita/ch-{n:02d}.json" for n in range(1, 19)}
+        if set(payloads) != expected:
+            raise ValueError("Incomplete Gita edition")
+        refs = set()
+        for n in range(1, 19):
+            chapter = json.loads(payloads[f"bhagavad-gita/ch-{n:02d}.json"])
+            if chapter["chapter"] != n:
+                raise ValueError("Wrong Gita chapter")
+            for verse in chapter["verses"]:
+                ref = verse["ref"]
+                if ref in refs or not verse["devanagari"].strip():
+                    raise ValueError("Duplicate or empty Gita verse")
+                refs.add(ref)
+        if len(refs) != 701:
+            raise ValueError("Gita edition count mismatch")
+    elif collection == "dharmicdata_samaveda":
+        if set(payloads) != {"LICENSE.txt", "Samaveda/README.md", "Samaveda/Samaveda.json", "Samaveda/samaveda_validation_report.md"}:
+            raise ValueError("Incomplete Samaveda edition")
+        verses = json.loads(payloads["Samaveda/Samaveda.json"])["verses"]
+        if [v["id"] for v in verses] != [f"SV-{n:06d}" for n in range(1, 1795)] or any(not v["text"].strip() for v in verses):
+            raise ValueError("Samaveda verse count or ID mismatch")
+    else:
+        raise ValueError("Unknown collection")
+
+
 def verify(bundle: Path) -> dict[str, Any]:
     with ZipFile(bundle) as z:
         names = z.namelist()
@@ -150,10 +220,11 @@ def verify(bundle: Path) -> dict[str, Any]:
         files = report["files"]
         expected = {"manifest.json"}
         total = 0
+        collections: dict[str, dict[str, bytes]] = {}
         for row in files:
             key = row["source_id"]
             name = row["file"]
-            if not ID.fullmatch(key) or name != f"{key}.txt" or name in expected:
+            if not ID.fullmatch(key) or name not in (f"{key}.txt", f"{key}.json") or name in expected:
                 raise ValueError("Invalid or duplicate file name")
             expected.add(name)
             if z.getinfo(name).file_size != row["bytes"] or row["bytes"] > MAX_FILE:
@@ -165,6 +236,13 @@ def verify(bundle: Path) -> dict[str, Any]:
                 validate_dcs(raw)
                 if sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest() != row["git_blob_sha1"]:
                     raise ValueError("Git blob mismatch")
+            elif row.get("format") == "collection_pin":
+                if sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest() != row["git_blob_sha1"]:
+                    raise ValueError("Collection blob mismatch")
+                group = collections.setdefault(row["collection"], {})
+                if row["original_path"] in group:
+                    raise ValueError("Repeated original collection path")
+                group[row["original_path"]] = raw
             elif row.get("format") == "gutenberg_pinned":
                 validate_mirror(raw)
                 if sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest() != row["git_blob_sha1"]:
@@ -176,6 +254,8 @@ def verify(bundle: Path) -> dict[str, Any]:
                 raise ValueError("Total size limit exceeded")
         if set(names) != expected or not files or total != report["total_bytes"]:
             raise ValueError("Incomplete or unexpected bundle contents")
+        for collection, payloads in collections.items():
+            validate_collection(collection, payloads)
         return report
 
 
@@ -185,6 +265,17 @@ def acquire(out: Path) -> dict[str, Any]:
     files: list[dict[str, Any]] = []
     blocked: list[dict[str, Any]] = []
     for source in manifest["sources"]:
+        if source["policy"] == "held_pinned_collection":
+            try:
+                rows = retrieve_collection(source, out)
+                if sum(r["bytes"] for r in files + rows) > MAX_TOTAL:
+                    for row in rows:
+                        (out / row["file"]).unlink()
+                    raise ValueError("Total storage bound")
+                files.extend(rows)
+            except (URLError, TimeoutError, ValueError, OSError) as exc:
+                blocked.append({"source_id": source["id"], "reason": str(exc), "status": "download_failed"})
+            continue
         if source["policy"] == "held_dcs_download":
             for entry in source["files"]:
                 try:

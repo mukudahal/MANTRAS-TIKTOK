@@ -310,6 +310,158 @@
         "size": 125460,
         "git_blob_sha1": "331fbfb5f9344d7e06b86597033450779c00526e"
       }
+    },
+    {
+      "id": "anvaya_gita",
+      "kind": "github",
+      "location": "cancelei-org/anvaya-gita",
+      "branch": "main",
+      "commit": "36d4186901a7eb95f1e377b15618defbc9546a90",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "rights_evidence": "https://github.com/cancelei-org/anvaya-gita/blob/36d4186901a7eb95f1e377b15618defbc9546a90/LICENSE",
+      "edition": "Anvaya Gita, public-domain Sanskrit and CC0 machine-drafted English",
+      "coverage": "All 18 chapter files, expected 701 verses; English draft is not authoritative",
+      "policy": "held_pinned_collection",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 7048,
+          "git_blob_sha1": "2973c0c5bcbe674d056bd82872f4ddd7245b741c"
+        },
+        {
+          "path": "README.md",
+          "size": 2181,
+          "git_blob_sha1": "cdf6c25717957e88ae4fc7f5d1a22c5938fb1aec"
+        },
+        {
+          "path": "bhagavad-gita/ch-01.json",
+          "size": 29502,
+          "git_blob_sha1": "917bac38047dab28ec34ae692dc27fb871007378"
+        },
+        {
+          "path": "bhagavad-gita/ch-02.json",
+          "size": 47797,
+          "git_blob_sha1": "71510359b80efcb0a901caffd3145ce679fd8d63"
+        },
+        {
+          "path": "bhagavad-gita/ch-03.json",
+          "size": 27489,
+          "git_blob_sha1": "cd0d0875a692cbf1120606b4ff2e9b64e315a597"
+        },
+        {
+          "path": "bhagavad-gita/ch-04.json",
+          "size": 27146,
+          "git_blob_sha1": "93dbc6485e418f9f71f5ed0b6af63932a0f4f1e0"
+        },
+        {
+          "path": "bhagavad-gita/ch-05.json",
+          "size": 19230,
+          "git_blob_sha1": "497831e93908a82352693fc9fadd0adea4de97a2"
+        },
+        {
+          "path": "bhagavad-gita/ch-06.json",
+          "size": 30326,
+          "git_blob_sha1": "94c3acef386ff8c35b8e476e1228baecc94ee4c1"
+        },
+        {
+          "path": "bhagavad-gita/ch-07.json",
+          "size": 18956,
+          "git_blob_sha1": "5bbea2834e8431a28a52d15b8b49c5b4c980b50e"
+        },
+        {
+          "path": "bhagavad-gita/ch-08.json",
+          "size": 19076,
+          "git_blob_sha1": "1fb755641dd05adf712893c91c137370225b0dba"
+        },
+        {
+          "path": "bhagavad-gita/ch-09.json",
+          "size": 21890,
+          "git_blob_sha1": "2c237c06be08a09bbc118dae91715835c59e25ad"
+        },
+        {
+          "path": "bhagavad-gita/ch-10.json",
+          "size": 26288,
+          "git_blob_sha1": "f84f5cbd6b68c54d5b005841df4834598e8cb282"
+        },
+        {
+          "path": "bhagavad-gita/ch-11.json",
+          "size": 41095,
+          "git_blob_sha1": "1aaa1101cd4da30058fd5582af10b95bf4ad941b"
+        },
+        {
+          "path": "bhagavad-gita/ch-12.json",
+          "size": 12582,
+          "git_blob_sha1": "c725e5d0ae4fd963b8ee27128ae376082ac636a8"
+        },
+        {
+          "path": "bhagavad-gita/ch-13.json",
+          "size": 22807,
+          "git_blob_sha1": "bd17125cc683396963227e1c41d0b4748708e8c1"
+        },
+        {
+          "path": "bhagavad-gita/ch-14.json",
+          "size": 16894,
+          "git_blob_sha1": "13b5f562b1efcc3f628ea03584ce035453b624ac"
+        },
+        {
+          "path": "bhagavad-gita/ch-15.json",
+          "size": 13315,
+          "git_blob_sha1": "c9e86c9f0b912d29ace9fbbef879f7fec37d7a8c"
+        },
+        {
+          "path": "bhagavad-gita/ch-16.json",
+          "size": 15574,
+          "git_blob_sha1": "7d721660230bce4ee3a62c4c100856621c30e2e7"
+        },
+        {
+          "path": "bhagavad-gita/ch-17.json",
+          "size": 17835,
+          "git_blob_sha1": "4c2b7548b8a5693e6e59594e798a5c195a35c83a"
+        },
+        {
+          "path": "bhagavad-gita/ch-18.json",
+          "size": 50577,
+          "git_blob_sha1": "20c4c478434578974365865233414c4743ebe5ea"
+        }
+      ],
+      "notes": "Full pinned edition, retain license and README."
+    },
+    {
+      "id": "dharmicdata_samaveda",
+      "kind": "github",
+      "location": "bhavykhatri/DharmicData",
+      "branch": "main",
+      "commit": "5622969565532699f06094aec6625a6d6c456412",
+      "license": "ODbL-1.0; underlying Griffith 1895 English public domain",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "rights_evidence": "https://github.com/bhavykhatri/DharmicData/blob/5622969565532699f06094aec6625a6d6c456412/Samaveda/README.md",
+      "edition": "R. T. H. Griffith, Hymns of the Sama-Veda (1895), DharmicData structured edition",
+      "coverage": "Complete 1,794 records of this English edition only; not all recensions or Sanskrit chant text",
+      "policy": "held_pinned_collection",
+      "files": [
+        {
+          "path": "LICENSE.txt",
+          "size": 25278,
+          "git_blob_sha1": "e6e27e4e6a4414bb94df240f952c71f7e3ed21f2"
+        },
+        {
+          "path": "Samaveda/README.md",
+          "size": 2415,
+          "git_blob_sha1": "45574cc14e95a2fd80b59efff4d0a2a93b546d88"
+        },
+        {
+          "path": "Samaveda/Samaveda.json",
+          "size": 642705,
+          "git_blob_sha1": "291237ab8c55d7866d908d13cd91af7d93b79bef"
+        },
+        {
+          "path": "Samaveda/samaveda_validation_report.md",
+          "size": 4594,
+          "git_blob_sha1": "afcdd320e44a805a8513b2b132ac1531f0baa5c4"
+        }
+      ],
+      "notes": "Separate unmodified ODbL database; preserve license and attribution, do not combine into proprietary database. Remainder of DharmicData still blocked."
     }
   ]
 }
