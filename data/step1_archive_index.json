@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "status": "verified_held_archive_not_production_approved",
+  "step_complete": false,
+  "source_commit": "1cb18b5a2af0d946add9b05a8cae1b386f85dbe1",
+  "run_id": 47349202517,
+  "artifact_id": 15848327318,
+  "release_tag": "scripture-held-1cb18b5a2af0d946add9b05a8cae1b386f85dbe1",
+  "files": 4892,
+  "raw_bytes": 180069650,
+  "archive": {
+    "file": "scripture-reference.zip",
+    "bytes": 54187708,
+    "sha256": "5b48bed22b834d8c8d8f9d62d5c58c54e456490db7e1484eb28d12a1316410bd"
+  },
+  "manifest": {
+    "file": "manifest.json",
+    "bytes": 7012218,
+    "sha256": "de917607078940433141f1cf3c7cde5e9a8a7ee2ce165c126bb54773949b70a8"
+  },
+  "backup": {
+    "provider": "existing private Google Drive",
+    "outer_artifact_bytes": 53937665,
+    "outer_artifact_sha256": "07c933e80335406a5cc978657be9b0109bd191acdce13725a6f0582ec7c7e2f8",
+    "provider_hash_matched": true
+  },
+  "verified": "2026-12-04",
+  "coverage": {
+    "gita_chapters": 18,
+    "gita_verses": 701,
+    "samaveda_english_verses": 1794,
+    "puranic_collections": 19,
+    "puranic_chapter_files": 4830,
+    "blocked_source_records": 11
+  },
+  "limitations": [
+    "Held source archive, not verse accuracy or production release approval",
+    "Source editions explicitly incomplete: Skanda unavailable, Markandeya chapter 37 absent, Brahmavaivarta Krishna Janma chapter 7 empty",
+    "Yajurveda/Atharvaveda and complete rights-cleared Nepali Swasthani not preserved; no fabricated or unauthorized data",
+    "Original source registries may be mixed, catalogs, noncommercial or unreachable; retain exclusions"
+  ]
+}
