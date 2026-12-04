@@ -1,0 +1,42 @@
+name: Step 1 historical editions (held)
+on:
+  push:
+    branches: [production/step1-final-editions]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Lint, types and focused tests
+        run: |
+          python -m pip install ruff==0.11.13 mypy==1.16.1
+          python -m ruff check src/step1_reference_editions.py tests/test_step1_reference_editions.py
+          python -m mypy --follow-imports=silent src/step1_reference_editions.py
+          python -m unittest discover -s tests -p 'test_step1_reference_editions.py' -v
+      - name: Acquire actual pinned source files
+        run: python -m src.step1_reference_editions acquire output/editions
+      - name: Preserve and restore draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="scripture-editions-held-${GITHUB_SHA}"
+          gh release create "$tag" output/editions/historical-editions.zip output/editions/manifest.json output/editions/bundle.sha256 --draft --target "$GITHUB_SHA" --title "Held historical scripture editions" --notes "Source archives only, no publishing or production approval."
+          mkdir -p output/edition-restore
+          gh release download "$tag" --dir output/edition-restore
+          (cd output/edition-restore && sha256sum -c bundle.sha256)
+          python -m src.step1_reference_editions verify output/edition-restore/historical-editions.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-editions-${{ github.sha }}
+          path: |
+            output/editions/historical-editions.zip
+            output/editions/manifest.json
+            output/editions/bundle.sha256
+          retention-days: 30
