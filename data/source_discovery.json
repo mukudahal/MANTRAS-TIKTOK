@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "policy": "Free sources only; no paid or unknown-rights text import. Every new source is held until reviewed. Source discovery is not scripture verification.",
+  "sources": [
+    {
+      "id": "dharmicdata",
+      "kind": "github",
+      "location": "bhavykhatri/DharmicData",
+      "branch": "main",
+      "license": "ODbL-1.0",
+      "notes": "Structured scripture data; individual edition, translation and database terms must be cleared.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "hindu_mythology_books",
+      "kind": "github",
+      "location": "manjunath5496/Hindu-Mythology-Books",
+      "branch": "master",
+      "license": "unknown",
+      "notes": "PDF and README discovery only; no repository license identified.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "awesome_hinduism",
+      "kind": "github",
+      "location": "gopalindians/awesome-hinduism",
+      "branch": "master",
+      "license": "GPL-3.0",
+      "notes": "Directory of references; linked editions have separate rights.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "books_on_hinduism",
+      "kind": "github",
+      "location": "rascal46N/Books-on-Hinduism",
+      "branch": "main",
+      "license": "unknown",
+      "notes": "Modern books and fictional retellings mixed with references; no bulk copy.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "ved_nepali",
+      "kind": "archive",
+      "location": "all-ved-nepali",
+      "branch": null,
+      "license": "unknown",
+      "notes": "Metadata access failed during audit; hold.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "religious_stories_nepali",
+      "kind": "archive",
+      "location": "1_20220412_20220412_0945-religious-stories-nepali-language-book",
+      "branch": null,
+      "license": "unknown",
+      "notes": "Nepali books and links; edition rights not established.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "indic_primary",
+      "kind": "github",
+      "location": "AnotherAdhikari/indic-primary-sources",
+      "branch": "master",
+      "license": "mixed",
+      "notes": "Public-domain and NC materials mixed; connector returned 404, web README available.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "art_hinduism",
+      "kind": "github",
+      "location": "crine-in/art-hinduism",
+      "branch": "main",
+      "license": "mixed",
+      "notes": "MIT tools, CC BY metadata, per-edition text licenses.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "ambuda_dcs",
+      "kind": "github",
+      "location": "ambuda-org/dcs",
+      "branch": "main",
+      "license": "CC-BY-4.0",
+      "notes": "Linguistic corpus, attribute Oliver Hellwig; verify exact text editions.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "open_scripture_catalog",
+      "kind": "github",
+      "location": "georgeanthonypaul-cloud/hindu-scriptures-open-catalog",
+      "branch": "main",
+      "license": "mixed",
+      "notes": "Discovery candidate; exact edition clearance required.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "nepali_ramayana",
+      "kind": "reference",
+      "location": "https://www.nepaliarchives.org/authors/bhanubhakta_acharya/ramayana/",
+      "branch": null,
+      "license": "edition review",
+      "notes": "Historical Bhanubhakta text; digital transcription and edition terms need verification.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "nepal_calendar",
+      "kind": "reference",
+      "location": "https://npns.gov.np/",
+      "branch": null,
+      "license": "reference only",
+      "notes": "Festival calendar authority; dynamic annual date verification still required.",
+      "policy": "discovery_only"
+    },
+    {
+      "id": "griffith_ramayana",
+      "kind": "gutenberg",
+      "location": "https://www.gutenberg.org/ebooks/24869",
+      "download": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt",
+      "license": "public domain in USA",
+      "edition": "R. T. H. Griffith, 1870–1874, Project Gutenberg #24869",
+      "notes": "Reference translation; may be abridged, not proof of complete narrative coverage. Retain notices; check other jurisdictions before redistribution.",
+      "policy": "held_reference_download"
+    }
+  ]
+}

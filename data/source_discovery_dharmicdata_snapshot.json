@@ -1,0 +1,3895 @@
+{
+  "source_id": "dharmicdata",
+  "tree_sha": "5622969565532699f06094aec6625a6d6c456412",
+  "truncated": false,
+  "files": [
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_1.json",
+      "sha": "82b432fe27e8d5824a5b8cb3e9e42549762d5669",
+      "size": 57998,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_10.json",
+      "sha": "d524be13070fc5886473ee50c05bd3182f86c3c2",
+      "size": 125934,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_11.json",
+      "sha": "c0780a990d6c4620a557c4792768702c240b8338",
+      "size": 116936,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_12.json",
+      "sha": "200d8c02fff9452781abc8948dca1898d7222f76",
+      "size": 100739,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_13.json",
+      "sha": "950f3390f3d5c749ae696cd75271b87f70fb0d60",
+      "size": 70207,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_14.json",
+      "sha": "3962bc3bfedce42d5059431d13901632b13da2de",
+      "size": 47671,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_15.json",
+      "sha": "ad95cd11836fca6b923a96f78c9e7f74e8a1ce9c",
+      "size": 57844,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_16.json",
+      "sha": "d63004bc29512d844857e7b7b04de25c1de7cd9d",
+      "size": 44618,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_17.json",
+      "sha": "2a47a7924f4bcb1d121a2468b03fe7217bf8b942",
+      "size": 15394,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_18.json",
+      "sha": "3bd5232e37ebb8b8028c9b3c3bc6cd7b61687d1f",
+      "size": 97770,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_19.json",
+      "sha": "073f892498397a68b3190dabfad57e14fc0b12e1",
+      "size": 158929,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_2.json",
+      "sha": "761065c005f5ee56864707192338a9caa8be4f49",
+      "size": 76716,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_20.json",
+      "sha": "dd83b59982b7bad3b1b31f63dcec1802e19bc399",
+      "size": 289107,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_3.json",
+      "sha": "48ff28c22711f485eef700cc7c3f891a4f0d6625",
+      "size": 90798,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_4.json",
+      "sha": "178597b2f551cd2826f19aa23065afa65eb66213",
+      "size": 123854,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_5.json",
+      "sha": "44c10e838693345f2cddb0e9b633aa2fd12bf592",
+      "size": 131948,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_6.json",
+      "sha": "d0ba2d59e8ec4919e92bea0abf728c3687a076dd",
+      "size": 181948,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_7.json",
+      "sha": "8bac49cc449e9036e7c1554293a3f52173039ce4",
+      "size": 127192,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_8.json",
+      "sha": "9d10473d967ca15e834a781db3663907556df364",
+      "size": 98356,
+      "status": "held"
+    },
+    {
+      "path": "AtharvaVeda/atharvaveda_kaanda_9.json",
+      "sha": "9bf54e4e6b2577f910e40a162f728ed8044f8df7",
+      "size": 102168,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh01.json",
+      "sha": "f248688ade8061bb6d0aa0341c99684576cf6e1b",
+      "size": 4797975,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh02.json",
+      "sha": "5a0a6c81ab744571d27c3c8224ebb8cebb4125d5",
+      "size": 1574577,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh03.json",
+      "sha": "085dcda7ef18127971619a29b0de2a17eb26bec0",
+      "size": 6859112,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh04.json",
+      "sha": "786489fabc75f3f2b105a1994ef5f4d6815b4f99",
+      "size": 1222941,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh05.json",
+      "sha": "c8de001adc79f890f652e8807ef80685aad2347e",
+      "size": 4046630,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh06.json",
+      "sha": "6ee17091e9fc82781e3f62bbfdf33b7fed4a2f51",
+      "size": 3521724,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh07.json",
+      "sha": "1d02df8b047d01ce7eda7db05acd6a9c51993125",
+      "size": 5258923,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh08.json",
+      "sha": "2ecbf777a6faf5409b39e8d4a51a84bef8644d49",
+      "size": 2625607,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh09.json",
+      "sha": "aa7e320defc8dbc5e2f546c6ad674eeb7de9d43c",
+      "size": 2173185,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh10.json",
+      "sha": "a62649f6683101147fe82aaa7e3dc9095c827735",
+      "size": 500896,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh11.json",
+      "sha": "80e6a86a0e03b31c1eaab3040d6ff934560d3381",
+      "size": 468695,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh12.json",
+      "sha": "392a3ac4c65e775ae6e825586499b98b43099a5f",
+      "size": 8491947,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh13.json",
+      "sha": "02dedce66477aaeb2a25045bf664d8a933470c1d",
+      "size": 4307909,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh14.json",
+      "sha": "3fdab6e370cb0384383da429571dcf2a2550080a",
+      "size": 1807847,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh15.json",
+      "sha": "5a70696adaa9943f528b25b4e330bdb5d92514fd",
+      "size": 684664,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh16.json",
+      "sha": "e8c449fde63ba0c44f57415f9c1b8a9b0e0812a4",
+      "size": 178368,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh17.json",
+      "sha": "eab5cea7008536534d2fd84810d8d59898c5d0f4",
+      "size": 71181,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh18.json",
+      "sha": "c33ddd917d03168ba14a492ba1569f546b60dc16",
+      "size": 127992,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/MBh18UR.json",
+      "sha": "8d139c67ade289274278bb4ecce71b1f2e136cf2",
+      "size": 32133,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_001.json",
+      "sha": "282ae91651004608a3b9a0351cd4a1892026733b",
+      "size": 167262,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_002.json",
+      "sha": "914697ee1befc5303f55c396ad16b5a314043376",
+      "size": 186737,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_003.json",
+      "sha": "35ccf7dca0c0583f876eb2845f92910c6c8505f9",
+      "size": 168573,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_004.json",
+      "sha": "1510c336f4a833126deb9b057fcaea4b22859317",
+      "size": 8675,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_005.json",
+      "sha": "3475238685602660cb99711f13d49635983decc8",
+      "size": 20246,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_006.json",
+      "sha": "b8ce9714f55d2ae6f95a71638b72e8e45a875435",
+      "size": 11041,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_007.json",
+      "sha": "beafcaa5edad538540366e2c0e97571cdc4b9a26",
+      "size": 20696,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_008.json",
+      "sha": "893ecb852e5369e5f210b2b5531426810384dd2c",
+      "size": 16175,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_009.json",
+      "sha": "ba40e35bbf86dafd850de5ace7455c68e6592915",
+      "size": 17277,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_010.json",
+      "sha": "18d5b4cb8c17c57619dd93590cb70c466925ff3a",
+      "size": 6709,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_011.json",
+      "sha": "f5491b7a9372cd6e130f887782dc754deb68cad0",
+      "size": 12857,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_012.json",
+      "sha": "533ee1fc1f908f9c396ba6d99b01a684b3248d6f",
+      "size": 4257,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_013.json",
+      "sha": "2718107fb1bdcc50a1639de78b1f62f8165b59de",
+      "size": 34741,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_014.json",
+      "sha": "f2cbeca2aba857aecab731abd35bd9672c279d45",
+      "size": 17502,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_015.json",
+      "sha": "127e61c20a40526ef8a2594a6ea04c5d4acb8f12",
+      "size": 9713,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_016.json",
+      "sha": "693ab032f646f7fbce2dff40c2cc9cf05cf0d3e8",
+      "size": 29700,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_017.json",
+      "sha": "0e2cb2c28ecfb0f24ccc532d7656aa5fff3c0120",
+      "size": 23381,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_018.json",
+      "sha": "96e3b578395199e712475b971e2fae178b14173d",
+      "size": 9057,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_019.json",
+      "sha": "5ba83f6dadeebfe212e62b6f16634da51ae8d343",
+      "size": 12435,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_020.json",
+      "sha": "b48b7e3392a88fe304af6ce385043aa5e29ec46b",
+      "size": 12009,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_021.json",
+      "sha": "a862cefaf38029561d1722c9c2b297fff7f321c7",
+      "size": 13370,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_022.json",
+      "sha": "bdbea008d5514e3ed7be5a0e6fb65ec67a8c3f4c",
+      "size": 3631,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_023.json",
+      "sha": "6f2fb28c55d25eeb7f73420e825a923e862781f3",
+      "size": 9556,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_024.json",
+      "sha": "371e1aba3a71027ee051e6a458b70eefb41a6e7a",
+      "size": 11918,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_025.json",
+      "sha": "90dc0552c64ae90e78d2845a5fe907f93275148d",
+      "size": 25390,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_026.json",
+      "sha": "f9861b28abbf0d279729fd4413cca0e4b6840e82",
+      "size": 35217,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_027.json",
+      "sha": "f904fc67feaa7696dc32cb0e7e55f50be4aa6371",
+      "size": 25234,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_028.json",
+      "sha": "bd6ec35b5e613a22e83f753c637a4984a7870e98",
+      "size": 18671,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_029.json",
+      "sha": "314864dc3f8a50fa9eac10ffafb91bd32fe1db77",
+      "size": 16455,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_030.json",
+      "sha": "bc76b71c5436976de864d02be9f13d00aae172d4",
+      "size": 17616,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_031.json",
+      "sha": "9e2a3b14e98e8b54c13739dfdee86961718e65e9",
+      "size": 13292,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_032.json",
+      "sha": "d0041c84a9226ba2f0944582250b9013a7b112a2",
+      "size": 20841,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_033.json",
+      "sha": "b4f8b1e4902c8e43c30b35d495a55dc559092899",
+      "size": 23728,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_034.json",
+      "sha": "f8a715cce02036703ab77517bfc016c5d951847a",
+      "size": 14360,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_035.json",
+      "sha": "65d57d113d866c3eea567ff05ea239c67ff81afc",
+      "size": 9754,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_036.json",
+      "sha": "ed2d8e3aefb2a6d12d24c639e88c64ec8aa099a8",
+      "size": 20430,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_037.json",
+      "sha": "fc94964e6726532f9413f113e041018548b876ce",
+      "size": 20673,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_038.json",
+      "sha": "3a52237f910ddb8a2baed73ba3349c522e3ec74d",
+      "size": 30388,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_039.json",
+      "sha": "4ca49f41f4b12454acf83412802aa874812d9938",
+      "size": 26271,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_040.json",
+      "sha": "38d35d9b3153ab07cd6bae2cdb02a6458ee12d9b",
+      "size": 9555,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_041.json",
+      "sha": "648de4a8d7ccf1cef32dd400a580cc475382ad88",
+      "size": 23534,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_042.json",
+      "sha": "f621f0deb5593222fef5542f231e029e697550f1",
+      "size": 15254,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_043.json",
+      "sha": "0fe2161f941a700ba96cf6303682ee516de6035e",
+      "size": 30007,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_044.json",
+      "sha": "a39edbd8c19691b1ee3a5f28018af6f389db8d7f",
+      "size": 16013,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_045.json",
+      "sha": "70a9a8897d651aa2bbb322cb364ecd17d729c747",
+      "size": 22872,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_046.json",
+      "sha": "569f5a4c592798ef78b3c5e999fd2c6a3c0f8246",
+      "size": 33207,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_047.json",
+      "sha": "1aabdb1003c24ed747be31bfe5a1eb324c5bc13a",
+      "size": 20013,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_048.json",
+      "sha": "1c778e97d463761387417b0c4178b0c2bcb05a1e",
+      "size": 18957,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_049.json",
+      "sha": "b77bd0edc17ae012544618d72b2ccff7300b6765",
+      "size": 22894,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_050.json",
+      "sha": "165ba5f5eeda1051c4fb1a4df6a80d65282aa867",
+      "size": 15891,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_051.json",
+      "sha": "3027105bcebe9557d7a84634a75c1da5fe9edb04",
+      "size": 20723,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_052.json",
+      "sha": "a33df5b019ef473b7dec61e751c4437804615225",
+      "size": 15947,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_053.json",
+      "sha": "e2d071c63d0649daa3aa0186b84ca0cca2cffba3",
+      "size": 28684,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_054.json",
+      "sha": "1fb70dc2216ecff82550f3608bb59b5b34e58072",
+      "size": 17411,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_055.json",
+      "sha": "9f23f6183f94bd1853ae47a1d3b2567509940df9",
+      "size": 31493,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_056.json",
+      "sha": "6485cf3d459f0f2111c2ca1006f50e54b5c8e911",
+      "size": 24407,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_057.json",
+      "sha": "85a871a2db583cfc79b5d84d86e5cd196d7c9ee8",
+      "size": 84208,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_058.json",
+      "sha": "a483ade60a4467098d989effe2db1ece25293e84",
+      "size": 38811,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_059.json",
+      "sha": "c17884a1ab833146394c5f3f6b98961412801b41",
+      "size": 41008,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_060.json",
+      "sha": "46ce65f4d1adf0b32ecc753b75d8919e4f4897d8",
+      "size": 53136,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_061.json",
+      "sha": "fc086087003e4a6e47ae7831d2d101f4ea2b49a2",
+      "size": 73829,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_062.json",
+      "sha": "9ba814c5326ddc212baa00fdfac3fa22c6f38cb0",
+      "size": 10342,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_063.json",
+      "sha": "9f93c7cb4fc14f1a749c2165043eacf42cd43b8e",
+      "size": 19106,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_064.json",
+      "sha": "9a7e95ad646253a62e04c3421f8939a75f7d9d27",
+      "size": 32470,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_065.json",
+      "sha": "538b57913ee588d9e2c1944d17b1ebac8a89fbf6",
+      "size": 31961,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_066.json",
+      "sha": "54016dba90a9f1f63a1d3f0824ba181f45cec36c",
+      "size": 12902,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_067.json",
+      "sha": "cd7cef516b2c4d0e0efd30191144e9d896574b65",
+      "size": 26049,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_068.json",
+      "sha": "04ecaf3efaab83f21c5a808069ca2c34834b609a",
+      "size": 59021,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_069.json",
+      "sha": "47e755ed0535e7a3bea3e84a877d99a0af2a1971",
+      "size": 38896,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_070.json",
+      "sha": "d3b18cf14ae57bc8df9c8671b79037fe13538fa6",
+      "size": 34405,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_071.json",
+      "sha": "008a8a0b6b8b4f001ef254a43e50a9b55db9a666",
+      "size": 51374,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_072.json",
+      "sha": "7a5fc02f36e84c861746e0ff1f6732167dd6800e",
+      "size": 18223,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_073.json",
+      "sha": "43a5c39c46f77ed8191357a4c3cfaf6466685a36",
+      "size": 28606,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_074.json",
+      "sha": "dead0961a15ad9d91fa515751942aaba27c4d543",
+      "size": 9304,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_075.json",
+      "sha": "e6622c8865468042de5fd3649146d1346cb3ca55",
+      "size": 21995,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_076.json",
+      "sha": "c6a2743321ed90218df7f0fc8eb1a1f367b9a32c",
+      "size": 30920,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_077.json",
+      "sha": "6531cdb09a5378c12fdcd8192179d9684847253f",
+      "size": 21406,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_078.json",
+      "sha": "7cdb827250f9bba65a720611e4c22b609698fbcf",
+      "size": 34017,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_079.json",
+      "sha": "b689052ccb64b033288f9559488051fcf894bfa0",
+      "size": 24301,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_080.json",
+      "sha": "1ebd92105b478a2b1c08b7668b944ad253721dfb",
+      "size": 20954,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_081.json",
+      "sha": "f94d4f2bddca10febd6ffcc383143c3a7511e182",
+      "size": 12652,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_082.json",
+      "sha": "b6db8c2f4eafc04b0fbc59f8144184d2c134c2a8",
+      "size": 11100,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_083.json",
+      "sha": "52a60b06c3ed14c1137521ad2d3d87fb16d33a8d",
+      "size": 12632,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_084.json",
+      "sha": "27ebb084b56d80669cfc92b0de1a6e16e6d6635f",
+      "size": 19937,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_085.json",
+      "sha": "7544e716550fd66e6fd76d0e6f5b75a5fbb1c876",
+      "size": 26631,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_086.json",
+      "sha": "f0d9f4d0bc9f75db348bbd01b182135daeccc9ee",
+      "size": 14868,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_087.json",
+      "sha": "46cc9be9802623902c88dc2c05ada9160ae485d0",
+      "size": 18316,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_088.json",
+      "sha": "269e9c1346952171958d8638536974e18d7ed268",
+      "size": 27833,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_089.json",
+      "sha": "5c2ac15f32e52f22b98ababecccb6a2e7f344578",
+      "size": 44092,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_090.json",
+      "sha": "ffa9ff492ad63d76c004603dc69f23639d9da0b6",
+      "size": 65009,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_091.json",
+      "sha": "53a43500d6db4d52d5183f753fa0c3adb4ec095e",
+      "size": 17245,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_092.json",
+      "sha": "c28bdec9de899aeb29e169b813e1e8dea3c9f1fb",
+      "size": 41879,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_093.json",
+      "sha": "3a508a5a753f8b53f0519937314f0f46c906972d",
+      "size": 35001,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_094.json",
+      "sha": "f56aeb4df960ce541a72239c9f2c813787c5df12",
+      "size": 71238,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_095.json",
+      "sha": "b96a46c1932803bc2ec6ac9723c6cca41e28bb1c",
+      "size": 10610,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_096.json",
+      "sha": "919a9b00558a9008cd829984089d53afc0c5be75",
+      "size": 45259,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_097.json",
+      "sha": "ef94251db61aba5e2f59ccc37199243538105b48",
+      "size": 19188,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_098.json",
+      "sha": "9da110f76db425a17148fc493e47d670d475ac7b",
+      "size": 24568,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_099.json",
+      "sha": "8fbb970e8f3b2f2bde61ab562af9f635eba0930d",
+      "size": 38197,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_100.json",
+      "sha": "d155ded5505a0880e1e8fdb6e48576b9cf398047",
+      "size": 23219,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh01/Chapter_101.json",
+      "sha": "bd39c32de2a99aae96e8b3cb2c0954e775332449",
+      "size": 23442,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_001.json",
+      "sha": "f3971e5312f6ace2654a9e52c40c9fd37155bef3",
+      "size": 14798,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_002.json",
+      "sha": "a06359c9893ccd8058e8a8b51bcd30fb1492a615",
+      "size": 17884,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_003.json",
+      "sha": "834629b84d2476814a9936f72db910f0a2a5770e",
+      "size": 26187,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_004.json",
+      "sha": "68eb1f166dc053aaffedcb21d83918d4590d2afa",
+      "size": 25556,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_005.json",
+      "sha": "92b851362f3b6f50e0da60b782b750475207105a",
+      "size": 87078,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_006.json",
+      "sha": "ef03abbe501c764664e9cace721d97e55e6c5b16",
+      "size": 13181,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_007.json",
+      "sha": "cbd9d57e2a5c16237cfe0b8875d730753fe22036",
+      "size": 20488,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_008.json",
+      "sha": "06de24667366e274773ffa324e90a902af686861",
+      "size": 27775,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_009.json",
+      "sha": "3617b49c81c4be6d75f30a91d3fe356a2dcd0b48",
+      "size": 17527,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_010.json",
+      "sha": "a6da7f1c4f7990374e9d3d2e90d32c9263446062",
+      "size": 16518,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_011.json",
+      "sha": "f51bf7ee30daf92194f68dc863b9eb978e21faf7",
+      "size": 53775,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_012.json",
+      "sha": "b9d340e5300b1bab63a806ef446f42a74ff31954",
+      "size": 30481,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_013.json",
+      "sha": "98176b19d36388e7ffadabbec2d0ae7ee9e73f1d",
+      "size": 49023,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_014.json",
+      "sha": "8ac972e98030051e0e377bb3d37496d93deedf43",
+      "size": 15270,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_015.json",
+      "sha": "3a0a929e1a9bf732a1b5e69bd74bf2df993fd792",
+      "size": 12099,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_016.json",
+      "sha": "e5e2447ac5febbb0478ce54ecb103fb8deb40455",
+      "size": 37167,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_017.json",
+      "sha": "72fe05b2fcb2d7d441a31b8b4647f880a19d2570",
+      "size": 20018,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_018.json",
+      "sha": "de0b52c040acaaa3b3acf067b1c220d5c2379371",
+      "size": 22233,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_019.json",
+      "sha": "dd115dcba7a656a244d77c339fc3720e8a365d85",
+      "size": 36572,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_020.json",
+      "sha": "9c915acc13012be1cddd06769f846275181bf06a",
+      "size": 25236,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_021.json",
+      "sha": "16aee837465dbf26083acbfdaa6111aede15cf92",
+      "size": 16420,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_022.json",
+      "sha": "2b582bac6df5dac418639bb07fecb24571c054ea",
+      "size": 41713,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_023.json",
+      "sha": "aeb7fa10b1e8ca6f7192c3b63d9e88826fa25bba",
+      "size": 19900,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_024.json",
+      "sha": "f2aab43bb56cf39dee1486befbac8a992fee9adb",
+      "size": 19523,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_025.json",
+      "sha": "f289f87e63e47f01e2fc76cf3650d8a21918796a",
+      "size": 14395,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_026.json",
+      "sha": "4cc4c81abe1975e21b1b57f571a9d2926006e807",
+      "size": 11422,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_027.json",
+      "sha": "b6eb68adc4edffd81866a4017a41fb70f146d135",
+      "size": 20803,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_028.json",
+      "sha": "c1f825e91f4f84a8a94846f4079c06d31f025099",
+      "size": 40608,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_029.json",
+      "sha": "82de5b5f46c97e7030b123dc575b3cadcbeef3ba",
+      "size": 14090,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_030.json",
+      "sha": "5a8cb30d1d6686797a0c0557e06bc269e63ca0d5",
+      "size": 40555,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_031.json",
+      "sha": "0e9b94dc2d35a513d1fe8051fe0e3709397da2a8",
+      "size": 18509,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_032.json",
+      "sha": "37e12cf2570d8e62e8ce0bde0d8b5d6ce8185b5d",
+      "size": 14573,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_033.json",
+      "sha": "07fd9c095c9c456ebef4e51a9324636d7b747219",
+      "size": 23561,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_034.json",
+      "sha": "53e06e0aa1c3d4fda7b3133f5b47d585e3287713",
+      "size": 17174,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_035.json",
+      "sha": "1678ec582934e5e3c7a953ca1f0b915337565ab3",
+      "size": 22006,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_036.json",
+      "sha": "cfe7e3ba036461ff15a8a65d55f9ace70390fbb3",
+      "size": 10984,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_037.json",
+      "sha": "1ee5c3d1d2e12c57f0161aea41063a6be4da8cdf",
+      "size": 11068,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_038.json",
+      "sha": "c03fe1851234a1ba8658a5a540d094bfe1ef4c27",
+      "size": 29942,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_039.json",
+      "sha": "eb9053808aba66b0e31992ff5bd6288a0c4d94d5",
+      "size": 14751,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_040.json",
+      "sha": "bd5563cba8b71f60f4c0b3f2c35282bea95f0e86",
+      "size": 17166,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_041.json",
+      "sha": "825d166c2217ba1b371a7b60f9f0254454db8402",
+      "size": 24632,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_042.json",
+      "sha": "1f4662e4e6f9b61a870a5729dde3f3ca5961bc5e",
+      "size": 47020,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_043.json",
+      "sha": "57653bf3c60f6af986884250b08c1c9a994fef13",
+      "size": 26391,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_044.json",
+      "sha": "28364084a77e45dfa99601a892eab0de76f17fa1",
+      "size": 16898,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_045.json",
+      "sha": "187082f1e4abb4acb6577c3e759704b35d1ed0fb",
+      "size": 44129,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_046.json",
+      "sha": "5ecf209c633c4d52f5817abf09d85f40061e0718",
+      "size": 26194,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_047.json",
+      "sha": "35b61ef9a9fc96477624aff86f76625e411d3b25",
+      "size": 23386,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_048.json",
+      "sha": "800f480b2d677940dd31f4fe45b96e4525a5f97d",
+      "size": 31997,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_049.json",
+      "sha": "afc50da49ebe4ed57468fd51373a5a0eb2fe731f",
+      "size": 18515,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_050.json",
+      "sha": "5b2693ddb49be4707e219576d122735fdf7c45f8",
+      "size": 20913,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_051.json",
+      "sha": "a01f92001b5e1fcffb7a65d2294d0855e53c296b",
+      "size": 23455,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_052.json",
+      "sha": "e881179e18e893601c059c0de4b84a40ae9d743e",
+      "size": 31556,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_053.json",
+      "sha": "96b00ae6ea57e1f96a0b8bf5709caf26b80a3065",
+      "size": 20755,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_054.json",
+      "sha": "539639965c144c43bfa34409e5c470878855236c",
+      "size": 26831,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_055.json",
+      "sha": "6a932b5ec0a9d5fe717d0ebcaf7fd37033d299f7",
+      "size": 12616,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_056.json",
+      "sha": "58b156f3fd9b44d3d9aeec6b2e1693379c1f4b31",
+      "size": 8804,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_057.json",
+      "sha": "971af514925ef98e07df7b12473402cd32f44ca5",
+      "size": 18538,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_058.json",
+      "sha": "6e43f8f9bebdac3ae8a1c94d32fb787a87987d27",
+      "size": 39596,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_059.json",
+      "sha": "b515c3a13ea02aadacbf870a21bcf971506bf350",
+      "size": 10695,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_060.json",
+      "sha": "d7a5d09e52a56a2b9cd5d27416e719bd1cd41b73",
+      "size": 44596,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_061.json",
+      "sha": "c7760a2316320692579e5cfbfc3460d7927969b7",
+      "size": 61945,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_062.json",
+      "sha": "058b37159f2b1b30db8be6a91ed6e05aa35f830b",
+      "size": 30437,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_063.json",
+      "sha": "9c9658c6adeecdd72e94ab914b67a7a71593769a",
+      "size": 32249,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_064.json",
+      "sha": "6dd62eb6be1a8cf45fb5aadc1fe40de57a43d4f2",
+      "size": 13441,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_065.json",
+      "sha": "7453524626c7fb4298b8ced1db703dd4d152e50d",
+      "size": 13121,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_066.json",
+      "sha": "b5c6848fa278518badcf9f3fb40a426d9f64c18b",
+      "size": 28272,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_067.json",
+      "sha": "66ddcb7cc6ab0c52090a0df45f307711cfc91425",
+      "size": 16724,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_068.json",
+      "sha": "6addbdf94fdc19df3a4e5c84574481e802672bbe",
+      "size": 37305,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_069.json",
+      "sha": "300d61a0e78cd3d394f346bc0cd98b499450a559",
+      "size": 16115,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_070.json",
+      "sha": "29576648b136ea23784975768bc8e00b18862347",
+      "size": 17878,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_071.json",
+      "sha": "000f77efa42669b74b21cdc3941d994606cfa003",
+      "size": 35028,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh02/Chapter_072.json",
+      "sha": "dfb06843fddb3b02514d8d7ccdd0d193d1336f59",
+      "size": 27136,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_000.json",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_001.json",
+      "sha": "19bf4295ec7d545502ebbb9500df993a2708c0d7",
+      "size": 34168,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_002.json",
+      "sha": "77e056fb82fda2cc9780ffd9ddb195a5fc63a12c",
+      "size": 60425,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_003.json",
+      "sha": "640101451388def36ee443aaf579f586bb5a3519",
+      "size": 25344,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_004.json",
+      "sha": "b9c4d07b883a835ea0e29c7ba26d57f538b0d932",
+      "size": 8139,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_005.json",
+      "sha": "5ca25c04b62d3aca53b63ff20c4450b1bdd798f6",
+      "size": 20054,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_006.json",
+      "sha": "9bebf5d54e28ff5db2855c0f54c6f669550fcf04",
+      "size": 19703,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_007.json",
+      "sha": "11e2534458071b2f7936a88d1d85caa6da0e9215",
+      "size": 17862,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_008.json",
+      "sha": "3834ff145255365bd40476e54ac40debcb968035",
+      "size": 17611,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_009.json",
+      "sha": "abf0357179c194d6a770b2aa80360de5360046e4",
+      "size": 8860,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_010.json",
+      "sha": "f13d41e963ed1111209d34c3db61757e5f281791",
+      "size": 18169,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_011.json",
+      "sha": "6a34b867f149ef74ed71e4b464656add67f43ac3",
+      "size": 30106,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_012.json",
+      "sha": "b0a154da766a35235d7a6db57609cf3da3a69a9b",
+      "size": 55202,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_013.json",
+      "sha": "ac9ff1e67ac177bd4aa46833b22950c9ad635a6e",
+      "size": 88862,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_014.json",
+      "sha": "2423affe7311d0baff89ba644a4f53dc0f998fc6",
+      "size": 12525,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_015.json",
+      "sha": "aac0f70af5ed153915554d0a15f93ce5a3ed1c0c",
+      "size": 15932,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_016.json",
+      "sha": "4d646496dacd7ddf1aff20cfaaf7814f27948123",
+      "size": 16589,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_017.json",
+      "sha": "5fdbf0302a28bdeea3003656b1dd1c824deb7c3c",
+      "size": 23432,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_018.json",
+      "sha": "dae7af1f8ebb79c60a62637ca054a5e2b7cd874c",
+      "size": 17411,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_019.json",
+      "sha": "4a831a33730712049cc0d6294ce386c1f0295bf8",
+      "size": 24196,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_020.json",
+      "sha": "f40ece111ae6182f78816babb3b97118e91761ff",
+      "size": 19638,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_021.json",
+      "sha": "e5eb89cd3767d4e065dd2f47495ca872ad0e82c1",
+      "size": 28419,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_022.json",
+      "sha": "9e62d8a317aebf90e8d30b78b6927639eb3b1edd",
+      "size": 22132,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_023.json",
+      "sha": "075a8199336e467414b66233e77fcec9aed9204f",
+      "size": 36568,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_024.json",
+      "sha": "d47a22175cdd82074340c28ffa4ac3538f910b1b",
+      "size": 14477,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_025.json",
+      "sha": "79cc1b44fc1aed118627993319549396aca0dbd3",
+      "size": 20908,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_026.json",
+      "sha": "ef4818bbc3e50e8f719fa2116e34fb68f264b96d",
+      "size": 16435,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_027.json",
+      "sha": "56772af3a0b641f4048bbe28f5ef375cd0be7915",
+      "size": 19050,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_028.json",
+      "sha": "1a93fffbc9b869fe35f3786bae5cc5f20795a384",
+      "size": 27996,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_029.json",
+      "sha": "630f52ffe16f47cdf5f14b3d342d939e64ad6506",
+      "size": 26462,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_030.json",
+      "sha": "071795f0918c90a17e57d0583a341df3c62db987",
+      "size": 38262,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_031.json",
+      "sha": "ed4724eb24bbf4c56ea97a0645adf70b320dfbfb",
+      "size": 30023,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_032.json",
+      "sha": "283112d13b60e50349f9df4a6df9412aff6b55b4",
+      "size": 29479,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_033.json",
+      "sha": "1a5b221f580f9cdaa16519779995f92ecf77de1c",
+      "size": 43653,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_034.json",
+      "sha": "d482370fe5cf4b1bb88bde89c9ad6a6bcffcdc87",
+      "size": 62399,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_035.json",
+      "sha": "4d7d8c3f95a95e96af4244baf82e22ea601cdbab",
+      "size": 18918,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_036.json",
+      "sha": "e4c06bf096c4cc27e05e7717fc31952dc8a6f189",
+      "size": 24528,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_037.json",
+      "sha": "18f9608943dd44d48a16fadba3094c43dba70fa1",
+      "size": 30080,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_038.json",
+      "sha": "6659938916bdcfe4d297c0fd0fa1fc262aeaae82",
+      "size": 37142,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_039.json",
+      "sha": "591b40e99207cd757e88953dcc7933806c87b93d",
+      "size": 24605,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_040.json",
+      "sha": "ec57248788cfe0b3cb3a959148eda08d2eb10463",
+      "size": 45822,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_041.json",
+      "sha": "85fdfbb3d01b356db35be1784d206411ccc207b5",
+      "size": 20241,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_042.json",
+      "sha": "7ab74d8c7e6f06a23aa261a66824e47e1c08dedd",
+      "size": 31655,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_043.json",
+      "sha": "34a56143f2f7e82b8ca2ebcd6c30cb6120365d0e",
+      "size": 27875,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_044.json",
+      "sha": "89d3fa7e2946e7da3c76cb89ec8382fb3616fa60",
+      "size": 23022,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_045.json",
+      "sha": "57b917df4c15c595b458410d53d9ea4ac9a6d283",
+      "size": 27245,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_046.json",
+      "sha": "a1448544bb48bf4d1fd4a51b0a2953f186083b87",
+      "size": 30826,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_047.json",
+      "sha": "3ff2f9c21feee24a5f5a82055b9162e8f2222165",
+      "size": 9627,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_048.json",
+      "sha": "9c356f8c646737530db07efaa2e7445a55cbb070",
+      "size": 32868,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_049.json",
+      "sha": "8906cf6e1ffe9c6464466d4e13fc9fad8c581fdb",
+      "size": 33823,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_050.json",
+      "sha": "0be69eb80b9ae89b6ce9da0bf3ba2226d1756caf",
+      "size": 22713,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_051.json",
+      "sha": "1f460b0e1b7d43909cce6c14b6daf8ba254ac540",
+      "size": 21074,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_052.json",
+      "sha": "ccebbb972b083223f10cbdbc24de7a8e903c986a",
+      "size": 17778,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_053.json",
+      "sha": "57114751f9e1296759c9bb0be9f47bd246bc65ca",
+      "size": 15564,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_054.json",
+      "sha": "0fa628e54e35f636efe9a6387dae6df059634645",
+      "size": 28358,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_055.json",
+      "sha": "8707cd426fd399963a754b8c97deadc9b191c418",
+      "size": 9460,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_056.json",
+      "sha": "a9dc5cd0ef32f42d8a2e9f247e3171f09a8de2bd",
+      "size": 13223,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_057.json",
+      "sha": "e64b22a2ace1021ff0ffb23406d3707d0acaa745",
+      "size": 16888,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_058.json",
+      "sha": "1d7bf6172b8f717e3063c767163e10d68b2bbdc6",
+      "size": 24889,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_059.json",
+      "sha": "b2152ad4b76805e007ab6d477389c2b1f4b8c3a3",
+      "size": 18175,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_060.json",
+      "sha": "c1e01f1dfb64b6e297540d41f7ae6f3b8a9cc923",
+      "size": 26921,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_061.json",
+      "sha": "af4caa7a5e4c8426d726c71f6244a0dd2fa3100e",
+      "size": 93890,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_062.json",
+      "sha": "cb67a6634365b0cc04334ecca91fdc7464d01d78",
+      "size": 33621,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_063.json",
+      "sha": "b790bfa59cf01cf11ca8dc0f4c5ef5a6a9330ee5",
+      "size": 18147,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_064.json",
+      "sha": "850f7ee272b4c24236b30d0839d46ba9783f36e1",
+      "size": 14135,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_065.json",
+      "sha": "89c7302249b8009c5d6391ebd9e496e55f450d4e",
+      "size": 28241,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_066.json",
+      "sha": "07c47945f6b71da780797d78d04c0f9c1ab9f806",
+      "size": 20097,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_067.json",
+      "sha": "ccd1f19472010dd49cd72f069f75629cfdc6ab82",
+      "size": 16331,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_068.json",
+      "sha": "06d93533fb57a1d9255a55eb1b95edeb7b9bd920",
+      "size": 18992,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_069.json",
+      "sha": "0a82260d086558c86d468e9691393b0fa1bd428c",
+      "size": 25986,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_070.json",
+      "sha": "a8785e0c1e35600f697be92877d072e6be61de87",
+      "size": 29851,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_071.json",
+      "sha": "5dc240310db3b7125dddaf1e5d0c85fd22807f62",
+      "size": 24965,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_072.json",
+      "sha": "a585f3ef94f29cf261446999b4f96b1f1faf92a0",
+      "size": 23604,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_073.json",
+      "sha": "f295564a71eda989e693dcd7b52a3f9229ec8782",
+      "size": 21265,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_074.json",
+      "sha": "a3be123f5e2ec6265bb732722464c9edb28049c5",
+      "size": 17392,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_075.json",
+      "sha": "28d3cbfdf4371e0328ca791d32c94edc7dea0c6d",
+      "size": 19466,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_076.json",
+      "sha": "222e13cd487db3707d10b7a32c3c0379cf89a164",
+      "size": 14329,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_077.json",
+      "sha": "38e4be03d94c08798c7e8f8d57bd487b676ef9f3",
+      "size": 22258,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_078.json",
+      "sha": "b3145e31871c55d9d562d4599c417a583a92a4d5",
+      "size": 17627,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_079.json",
+      "sha": "402bf80094f5a72a0dbbc5aaf8b0cf0a83a27d85",
+      "size": 21640,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_080.json",
+      "sha": "38ba430f3556c80b8353f812a26afb510e9519b5",
+      "size": 100749,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_081.json",
+      "sha": "3a34f0212a78a031d7ef8f94571471c20ac41a9d",
+      "size": 144038,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_082.json",
+      "sha": "62439390a0b5ad4637b726983c3d971830f65aae",
+      "size": 108594,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_083.json",
+      "sha": "80cca1cd8015e90fcfe40f803dc0cd710c735fb5",
+      "size": 82446,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_084.json",
+      "sha": "9c3c2546f92812d492165930d5a7a9a521475f3b",
+      "size": 15721,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_085.json",
+      "sha": "2b76692c581f9af7a71fd0e6875ec958b75dc8ee",
+      "size": 18104,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_086.json",
+      "sha": "ace95edcde2fb5e26bdff57dcf9c75f3b3f990ea",
+      "size": 17240,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_087.json",
+      "sha": "4c4f219d8e8fcee9167edfa44d48232fc16912b2",
+      "size": 11454,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_088.json",
+      "sha": "af031c2db542e2186f1b1f15c50e1dd9805a8ce9",
+      "size": 21400,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_089.json",
+      "sha": "09e22dda1908ac0f25a415912048e0a5310d3f8f",
+      "size": 16655,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_090.json",
+      "sha": "3bc45e25fd7f74b52351f8f213b17f9dd078702c",
+      "size": 18431,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_091.json",
+      "sha": "66075fab4552187428bf8a86b303715dff7712f3",
+      "size": 21470,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_092.json",
+      "sha": "f576f15948019c656e19065213dbeea07b3f6a54",
+      "size": 16514,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_093.json",
+      "sha": "8f4beaaf7aa96968c149a6b13fb1bc262f17f1da",
+      "size": 19429,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_094.json",
+      "sha": "4ec35d4000b084cec30243a3444c55025e6f4d31",
+      "size": 19667,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_095.json",
+      "sha": "2bcc28605ed8de67facfc8988d081e4a027de9a3",
+      "size": 18086,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_096.json",
+      "sha": "8ffb899f3d2e850af4b4b59b12fab3377ad8e81c",
+      "size": 15779,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_097.json",
+      "sha": "7d62f1b79a49aa514f6575cbff91247d7e8e9daa",
+      "size": 22096,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_098.json",
+      "sha": "38d6316b1d57d4de6ee3aff620e47f48cdcdce26",
+      "size": 19178,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_099.json",
+      "sha": "81b866d43c3355def2b095a82f8f7ae3bae5dd8d",
+      "size": 17458,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_100.json",
+      "sha": "4513be204ae07f4c4745426b503fca6dcc29221f",
+      "size": 18625,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_101.json",
+      "sha": "9bc22ca526ac45873ad0f145e229af99e5f5aef3",
+      "size": 13441,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_102.json",
+      "sha": "7ffa33dd5eaa1ac96f329d1b046f526443145e3d",
+      "size": 19023,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_103.json",
+      "sha": "358b6d7a36537993a66115175a26d2c4f35b3cd5",
+      "size": 15202,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_104.json",
+      "sha": "ba798f839b099f9270f34bc80c9ef47c2a1b1bf1",
+      "size": 16966,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_105.json",
+      "sha": "8950e485f7e09c6325e09b3f5b2cd9e46d1f80f1",
+      "size": 19484,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_106.json",
+      "sha": "db809a01c42dc791c535f90523b0304cecc360fd",
+      "size": 31062,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_107.json",
+      "sha": "a285b73295c8e6c8f0744993721736098daaca4d",
+      "size": 19257,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_108.json",
+      "sha": "287b8f5bfd8bbe68ce45fce23f2f077fc00a03d4",
+      "size": 15055,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_109.json",
+      "sha": "9f8ad1ac47fc08a972b7558fa7df953626bfb112",
+      "size": 14760,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_110.json",
+      "sha": "8613d35f56744b528ffc6a0eac9ef2279ddf68ea",
+      "size": 26640,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_111.json",
+      "sha": "1fb0cefb30c255751c7d752557de0252b70f94af",
+      "size": 19788,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_112.json",
+      "sha": "fdcac72940426f3f1fb254ec1c945073d68cbabe",
+      "size": 15807,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_113.json",
+      "sha": "71dcfb699f659cc9b8ba3ede62cfa0563c6885cd",
+      "size": 22559,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_114.json",
+      "sha": "ab71cceb13f47b4b192c661ac4612e03d71be6c7",
+      "size": 20279,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_115.json",
+      "sha": "148e6c5ed774e5cb555f555a45d51c1ee7b49d0d",
+      "size": 24191,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_116.json",
+      "sha": "87955897421ab1bbaac3f6547a467f1b5bbf64c4",
+      "size": 20957,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_117.json",
+      "sha": "584f1fb79e3eb3c7dcde21b05d17f8e5d9d45226",
+      "size": 13669,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_118.json",
+      "sha": "665df180634e4454b977d0fa2670ed8abfc8b52b",
+      "size": 20616,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_119.json",
+      "sha": "f0dc8800f4d16bd8d11a69564308c954a78044e8",
+      "size": 19368,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_120.json",
+      "sha": "11e7064bf821fe8f7dcfd772a1e557f22061a446",
+      "size": 28063,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_121.json",
+      "sha": "c9385b62dfa4ff0e38ef868775c72d97f4e89052",
+      "size": 18079,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_122.json",
+      "sha": "a1b531a9aac0deb54c53840ac6413457bac11469",
+      "size": 20408,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_123.json",
+      "sha": "d25c8be34d53df191dd77b0eff23c45880af0525",
+      "size": 17844,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_124.json",
+      "sha": "e6e91ce20d5fcd4f5f43587069c70aa55923f13b",
+      "size": 18758,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_125.json",
+      "sha": "fa9e2f68ee377fa34219b7f613e7fb16104db43c",
+      "size": 17630,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_126.json",
+      "sha": "efcb8f1e5e0ee6a6393559a388a3fd0bbb832dd5",
+      "size": 32373,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_127.json",
+      "sha": "e40dfc8c85fe98fa2c5eff1b0972ca1946827e87",
+      "size": 16236,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_128.json",
+      "sha": "9f2e53a27637b45ef62dcd8a818116f1b9b87270",
+      "size": 16174,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_129.json",
+      "sha": "69cef52b307cd5c64dbc81dabbdd05031b889942",
+      "size": 16617,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_130.json",
+      "sha": "9290e4fc89656a6e4a9e13c890ca296d2de2b77c",
+      "size": 14403,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_131.json",
+      "sha": "b99e8decfcee469cae718f2d9cb25a38975ac3f3",
+      "size": 25863,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_132.json",
+      "sha": "71bca071d950d30755bf48ed55029e2156b62c92",
+      "size": 18964,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_133.json",
+      "sha": "26e4e3263d9d5ee67df329de0e65adbf64ba6829",
+      "size": 27387,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_134.json",
+      "sha": "5fdd1834cbd69d56430e7a457294d074f760e63a",
+      "size": 38874,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_135.json",
+      "sha": "0d8aa8472ca2108b04cdfae3b9ede4fb09cdbc90",
+      "size": 32651,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_136.json",
+      "sha": "8a4d8bcc7f832ca127db258af136e9c4d0c363c7",
+      "size": 14230,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_137.json",
+      "sha": "cf9990756260da40b7ab612b4b8194e82f6cc640",
+      "size": 14438,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_138.json",
+      "sha": "b4f14339ed6e150a9482cf4de6fb373071e47c37",
+      "size": 14322,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_139.json",
+      "sha": "a041a30a08b720326e06184e88bf4492696b7490",
+      "size": 18861,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_140.json",
+      "sha": "e1a8899313b08729aa8ceeaec808427452069535",
+      "size": 13884,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_141.json",
+      "sha": "d3a9e778ac0fc058ce9426bd66d9ed1cc06b01a5",
+      "size": 22663,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_142.json",
+      "sha": "9b4b976cb1a5bdd64ac6b9ccde8b4eb945dbff91",
+      "size": 20068,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_143.json",
+      "sha": "3a8f2aacc09ab230d3734a9f5b359eaed3fbbcb7",
+      "size": 15960,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_144.json",
+      "sha": "1f0e33e2f195f72afcd4963020ceaf9fd366a885",
+      "size": 20899,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_145.json",
+      "sha": "971770cf4df111260c559a2fa4215e6a69efd077",
+      "size": 32870,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_146.json",
+      "sha": "c931a9c35f7554e83a4d14fe0b4491627074b264",
+      "size": 60256,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_147.json",
+      "sha": "57441b0c70baa978ef128e41857be2230a030031",
+      "size": 32211,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_148.json",
+      "sha": "4c338b92b7a604ed89d4d48280e5c5e2ef3516f9",
+      "size": 29566,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_149.json",
+      "sha": "5188ab8389166c5212f70ab51f0c287119f8f23b",
+      "size": 38862,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_150.json",
+      "sha": "2e47dbce002170ae3ea1f87016ff946c639600b3",
+      "size": 20723,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_151.json",
+      "sha": "86e84e9abeb6438693459cc15e8268eca0f98ea4",
+      "size": 10937,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_152.json",
+      "sha": "a754328e4281602be9684ed4a6a05dc72fd10f24",
+      "size": 21491,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_153.json",
+      "sha": "3e2f2dd2f3e08df0b4c6c8789ae9b5dd091292e3",
+      "size": 23023,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_154.json",
+      "sha": "df3c772afe958811514cedfa5cf42154e06f580d",
+      "size": 46620,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_155.json",
+      "sha": "912d940f0039a50af392909877e4ae46e91c1093",
+      "size": 69470,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_156.json",
+      "sha": "051697fbc7b66a15fec84b5e5f3ea49b5826dd4f",
+      "size": 22768,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_157.json",
+      "sha": "ef986226ffcc11f5d3a9f5c3660f381cc9c0c48b",
+      "size": 51696,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_158.json",
+      "sha": "ef4e2edcdd6a7e6ab19992a00d89fc59cbd7b839",
+      "size": 45553,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_159.json",
+      "sha": "354af995a65fcd99e1b0d7448a0758f51bc0d14b",
+      "size": 26645,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_160.json",
+      "sha": "3c21918d02e137dee1aefdacfc135d1490db2981",
+      "size": 26685,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_161.json",
+      "sha": "27c72c916af98b04b7b74c05ee67bd88999133cf",
+      "size": 26096,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_162.json",
+      "sha": "f3ce3e9ea78a31f4ab1781b04a054b19daa3a2a7",
+      "size": 11679,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_163.json",
+      "sha": "bb5c4b45e4efb0241a55717935a43751b971d31f",
+      "size": 40133,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_164.json",
+      "sha": "ec4a63b490bf6589bdfb1390a59290c272547893",
+      "size": 43320,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_165.json",
+      "sha": "a29188c5445b5884993207fde4cea1df0c6b6d2e",
+      "size": 17833,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_166.json",
+      "sha": "3f0e3d8533a8dbae2adf9eda56c90741f7fe6b25",
+      "size": 16882,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_167.json",
+      "sha": "ff166f33214548e50045e06e969790ff580bf605",
+      "size": 20799,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_168.json",
+      "sha": "6f540b6c399ed19be521ac6c53d50b3a8c970ee5",
+      "size": 21497,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_169.json",
+      "sha": "d718e8aaa2dbb02730cd065fd18c91472766393b",
+      "size": 25408,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_170.json",
+      "sha": "93c00472f041c42df0aa2bdf6a16d5fdcc56b578",
+      "size": 54343,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_171.json",
+      "sha": "0bf27248e809f9173a2e2c69a55c2767960c96b5",
+      "size": 13179,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_172.json",
+      "sha": "a163bae05b3112dedcf6312c2afcc7199fe69dd5",
+      "size": 17666,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_173.json",
+      "sha": "a05b1d79136cd835fa0134d36b22472383fef6ea",
+      "size": 20160,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_174.json",
+      "sha": "1f754dc9096fc323628c3facac92439af120918e",
+      "size": 21211,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_175.json",
+      "sha": "d0463f1bad8249917f0f51b569f6e8b1321ac0ac",
+      "size": 15266,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_176.json",
+      "sha": "c2622e26f8b6bc8d3fb69603a1121cf674953066",
+      "size": 36510,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_177.json",
+      "sha": "6ed9b5277c74ef2ace3615f379ed789d2004fa44",
+      "size": 26673,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_178.json",
+      "sha": "1db035bd70999b417fe9d4553e6348fe19268ab2",
+      "size": 38835,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_179.json",
+      "sha": "c40e14fab3c3ad507315b67c2abb77d1a73b342d",
+      "size": 12963,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_180.json",
+      "sha": "2147eda751ecc1d12937ffce6ca3667d5df44e4b",
+      "size": 40882,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_181.json",
+      "sha": "bdd8daf43b57632678df1d7987bcdf0a8671fad1",
+      "size": 32220,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_182.json",
+      "sha": "faede6c7edd4b107b7af34dd0d65028f15f0eb1f",
+      "size": 16736,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_183.json",
+      "sha": "c60001ec80375acdce9c86319772e0040f22edea",
+      "size": 28308,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_184.json",
+      "sha": "d69e5a910c4d7ee671e5241b782844f13c4fa486",
+      "size": 24659,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_185.json",
+      "sha": "c43d63610cd6db4769454c0e653a94d7a5af245f",
+      "size": 41144,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_186.json",
+      "sha": "bb40aca7169b6d2ca0945a5c02b1cb3df56c9ee5",
+      "size": 97270,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_187.json",
+      "sha": "33f461a53b695e4a2a0bc2b1765ac4d0c6d779d6",
+      "size": 40431,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_188.json",
+      "sha": "3b3016072281592560a8e0c97f2b068ef3a8191d",
+      "size": 70968,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_189.json",
+      "sha": "3f3eeb2cb03ebeb167928039eef1f03a627d905d",
+      "size": 25230,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_190.json",
+      "sha": "fda163a2de447716b07a4015f149597ac8a7dd17",
+      "size": 67550,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_191.json",
+      "sha": "3b6d44032adb47b331c3cc31a5b4c66b67145b5c",
+      "size": 23754,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_192.json",
+      "sha": "4b1676e0da1c669402df30c31624adf0a0cb85c5",
+      "size": 24021,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_193.json",
+      "sha": "33ee1ba8eb84d412cc450764ff93cb3e2d75cc61",
+      "size": 22632,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_194.json",
+      "sha": "0266dc409d8c99a7d9450499d942dd585f9c089f",
+      "size": 25311,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_195.json",
+      "sha": "146009f6e059e4892bbbc2ce984334a22bf88fe5",
+      "size": 31811,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_196.json",
+      "sha": "b2050fcd78eae24ddb785e60068d76c74d96ca98",
+      "size": 17512,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_197.json",
+      "sha": "3f90fc0ef7326afaa81ed3055a9cc72e66d829a9",
+      "size": 35882,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_198.json",
+      "sha": "1b37a0d27112f493d64f09f6c982c1149dc05097",
+      "size": 74350,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_199.json",
+      "sha": "e60c9d30044bc5acc3378fc9fa4002212e3c4b83",
+      "size": 28568,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_200.json",
+      "sha": "72d7c127f697c81abf8896bc4a30ac72b1df77eb",
+      "size": 41624,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_201.json",
+      "sha": "059bc658979887633f5c405f65687a999d232634",
+      "size": 16280,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_202.json",
+      "sha": "20e00b55517fc043ea50323d6fa58e94a6dc810e",
+      "size": 19843,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_203.json",
+      "sha": "483869a25e5086c2c07a3bf2810f03dc3ac64007",
+      "size": 39463,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_204.json",
+      "sha": "6b1c43be1738b136ab231c512cffa046e69daa2d",
+      "size": 22416,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_205.json",
+      "sha": "2dd9ffebb8abec8bcb9121a0880a5bc740904b8c",
+      "size": 24546,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_206.json",
+      "sha": "f936119d10e6110fd57f778a0ad7e1a1b62729eb",
+      "size": 28101,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_207.json",
+      "sha": "1c428a5eda326b4582ee26e3e31dcd0c90bb11ae",
+      "size": 16580,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_208.json",
+      "sha": "b3eea07f92ff230452bd84261c27afe6ada4dd32",
+      "size": 5997,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_209.json",
+      "sha": "abd757dc60d797ea714c4255cf981e6794e2cfaa",
+      "size": 18788,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_210.json",
+      "sha": "747c1135eb57b77d176f0471e1ff4aab50b599db",
+      "size": 14561,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_211.json",
+      "sha": "033db70b7f558fbbfbf9770ca5189ec8bee3bfba",
+      "size": 23655,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_212.json",
+      "sha": "e67c435b8906729f846c42120bb30833676dc9e5",
+      "size": 23350,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_213.json",
+      "sha": "70814a3bc1b28978c79617a1e7d571fede8b7af1",
+      "size": 42689,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_214.json",
+      "sha": "77b0f2786bca19b10f5ab28b665ac03f1510c5e4",
+      "size": 29673,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_215.json",
+      "sha": "bb9f727936ce4fefff3947acb92b12333640343a",
+      "size": 18810,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_216.json",
+      "sha": "d48b1c55e694bbac86953479316e444ab4636ca6",
+      "size": 13238,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_217.json",
+      "sha": "0550ee3d8d333743fbe07ea836cf6ddaffea06ea",
+      "size": 11692,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_218.json",
+      "sha": "8312c26b9f7f64fc23b6f9c1d06b264a212c4399",
+      "size": 38717,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_219.json",
+      "sha": "f364bd1dcb563119db1da9ac9fa199bd6aa631c9",
+      "size": 46600,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_220.json",
+      "sha": "7a2b29ac37a983dbf49454b9089fa44ec77d4985",
+      "size": 20589,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_221.json",
+      "sha": "f8c0debce3777b03ad9317f6bb3c44bc6bb3d4e1",
+      "size": 62162,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_222.json",
+      "sha": "f73e6b26514d9532bf94127cecfd93776e5d590c",
+      "size": 43837,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_223.json",
+      "sha": "de19d8c1ddfef1ec3417800a5dc239a54e7e74f3",
+      "size": 11017,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_224.json",
+      "sha": "3f1510bac038f08908c7db52470540cdd91d0284",
+      "size": 13482,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_225.json",
+      "sha": "47e88fbabf196c7c7daa043c3d2af1a6ffda7e5f",
+      "size": 27740,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_226.json",
+      "sha": "b79e50fb3076a15410d1c18d9bfad268c5ec23ba",
+      "size": 16854,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_227.json",
+      "sha": "5bdc00ebd65a75412eaf37e75ad01bc5c9cb32e6",
+      "size": 17274,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_228.json",
+      "sha": "7fd1e2139ba3c091bcf2f45ecdb41800c2313cf0",
+      "size": 21486,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_229.json",
+      "sha": "3d719b44a65aacf539902af895a04c1092fd8658",
+      "size": 21484,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_230.json",
+      "sha": "ab4ad13ed31a6d061d2406685171704521e9a663",
+      "size": 23797,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_231.json",
+      "sha": "43b66746e626f87877a30f8a155699f9c944d8f2",
+      "size": 15967,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_232.json",
+      "sha": "cde9ec396df12c0c79679e219c832e9605e065c9",
+      "size": 16082,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_233.json",
+      "sha": "424bbe717c556cb1d7a000154cfb55ffef273532",
+      "size": 15285,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_234.json",
+      "sha": "c5cd8f119537ba5c048a0dff8ff6d6264760844e",
+      "size": 21306,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_235.json",
+      "sha": "475ed76f89715bdcda2c84c5e04b6cf2fad119ef",
+      "size": 19203,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_236.json",
+      "sha": "0d15833e5443fbe3690f77c1df37ad82eeec780d",
+      "size": 11926,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_237.json",
+      "sha": "4f9595a0406d0518e8f2983b3186bd99a3e3e563",
+      "size": 12006,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_238.json",
+      "sha": "459aa822934b5bf2281cd6bb2cf59f283ce4ca6d",
+      "size": 40301,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_239.json",
+      "sha": "2507b10660452412057fc73fbb0c46295186a4f5",
+      "size": 22341,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_240.json",
+      "sha": "b16e3dcd2b4e1caf72a4f5367c9a03508dd58e87",
+      "size": 38694,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_241.json",
+      "sha": "b28bb1d22c15ba0836406729d8d603503caf1ff8",
+      "size": 28954,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_242.json",
+      "sha": "424026f2286a766dbffd347725a5fdf9c6238c71",
+      "size": 19667,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_243.json",
+      "sha": "0851460e0cd2a232a43d21dc21b3b8e91c5c4573",
+      "size": 19832,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_244.json",
+      "sha": "6e593889fa0ba73b1351938efe32c19b7a7588ef",
+      "size": 12863,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_245.json",
+      "sha": "ad08d0bd82a3ee392c92c3c51c2dc637d814aff2",
+      "size": 25553,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_246.json",
+      "sha": "1ad533f172ba5cf1fcd55b660489baa20fd15022",
+      "size": 26424,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_247.json",
+      "sha": "b5bd1c16fdd35d8535558fe5e3e72cd14938efe1",
+      "size": 34618,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_248.json",
+      "sha": "a508ab6d78beecf0f40ba6cfe42bc0a29de2f238",
+      "size": 12545,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_249.json",
+      "sha": "a835c504caf20bff980a39357280267e4135ee6c",
+      "size": 11929,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_250.json",
+      "sha": "7fd4901c39300b590d7e1e346952c3aa7e7e6112",
+      "size": 8323,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_251.json",
+      "sha": "09db1e6156985e6a46526f2d70cdbfb3617fb6e6",
+      "size": 16654,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_252.json",
+      "sha": "7191d652d3bb486c1f0bddb73c733a9772cb34c5",
+      "size": 25170,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_253.json",
+      "sha": "2428dc467a75a4157d86e6c30eaec443e9a61ebf",
+      "size": 26411,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_254.json",
+      "sha": "1bb0f95df7f9e85593abf0479b627b6adec1b3b2",
+      "size": 20088,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_255.json",
+      "sha": "3f90d85a069256a53aca04dc7a0e5e4815aae0d5",
+      "size": 44304,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_256.json",
+      "sha": "a31a078e4545a80611de32c6ecc64f152b0106e7",
+      "size": 22465,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_257.json",
+      "sha": "e11d1e9458a4a09d4d69de666a7d0ec5fff4b7f8",
+      "size": 8502,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_258.json",
+      "sha": "b2bbc246f72962d464798e6b3bec0b2980ad1525",
+      "size": 12122,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_259.json",
+      "sha": "a321c549e91ea5143129dad379538ebf37943b66",
+      "size": 30131,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_260.json",
+      "sha": "30d62257a16ef16dfcd6283c40dfd1635fa084f6",
+      "size": 12085,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_261.json",
+      "sha": "712bd2bae908c98636d2a7b43e2dbbf2d496b96d",
+      "size": 40060,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_262.json",
+      "sha": "cb384fe558c9a741541f4565c2141606f314e50c",
+      "size": 30482,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_263.json",
+      "sha": "59aa715b29f5ab6caf129e4ac69d092ba30345a6",
+      "size": 32374,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_264.json",
+      "sha": "39f508febf22cf2906f0eb3abd54f0a40729759a",
+      "size": 53228,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_265.json",
+      "sha": "539277eb97211c24e30885729b1c9655fcb3439a",
+      "size": 21723,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_266.json",
+      "sha": "b04a2603e1f21312ce4aca9363cda74f2aa5ddc4",
+      "size": 50827,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_267.json",
+      "sha": "40e0ff9932279baff3526ae2c23f2c8c34e08738",
+      "size": 38504,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_268.json",
+      "sha": "53ab13e4a51e4fb26dfd1be4c5b167de7c1c27d8",
+      "size": 28608,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_269.json",
+      "sha": "8b36d6875ea91f090a0030647383659fdd8c4b16",
+      "size": 10158,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_270.json",
+      "sha": "96ac05d70d2ae9a3d437d42fb9502f0b86d6707f",
+      "size": 21220,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_271.json",
+      "sha": "a44927988444a23b1a67ca10d6a34b34f4620167",
+      "size": 20327,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_272.json",
+      "sha": "033be9524ebcada9deb1605b38bcd2fe76056475",
+      "size": 19360,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_273.json",
+      "sha": "e0d659973d15ec08e5655e5a0b15178107f66ccb",
+      "size": 23919,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_274.json",
+      "sha": "e2228243999212be0907f5af7599b41655f87eaf",
+      "size": 23243,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_275.json",
+      "sha": "ade3573a7fcb512350ea0dac2401828c56bf0471",
+      "size": 50787,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_276.json",
+      "sha": "6556a29f29f5137bd42fdf2f28882ec1d9cec5f6",
+      "size": 10394,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_277.json",
+      "sha": "98fe9953d5d028a95fa0b3dcd2cf7f445c9a298e",
+      "size": 31397,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_278.json",
+      "sha": "877b62d7a40616e3d70f6539c5131c0245e4a0fa",
+      "size": 26432,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_279.json",
+      "sha": "0cdb6fa19f7e04d971680acf490ffa0c7f12a420",
+      "size": 18287,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_280.json",
+      "sha": "5e7426ab0506064f14911394b229ca9ad3bcfca2",
+      "size": 26711,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_281.json",
+      "sha": "8c40e8899b6aec5b6050bf3470b7f716ccdb1a0a",
+      "size": 91787,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_282.json",
+      "sha": "5d79a4f0c3d51d85a76d54690e307218d447a516",
+      "size": 35986,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_283.json",
+      "sha": "90157183a0c49b2927c8912f8426c228a74eaefe",
+      "size": 12059,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_284.json",
+      "sha": "680e7d0b5ca285d1da31cb857f5b3bcc87362fdf",
+      "size": 29673,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_285.json",
+      "sha": "2cb4a6ca4ebaddec984f65c4de2a4efc141eac22",
+      "size": 13759,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_286.json",
+      "sha": "3c5731a601a009ea6b85dda2de6968fdf374f9cd",
+      "size": 15704,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_287.json",
+      "sha": "b7c5f1373c5ccb999b8908680c78e6424c486765",
+      "size": 21230,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_288.json",
+      "sha": "0029e9d6e780936e9e00a627b068f085c6970d18",
+      "size": 14279,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_289.json",
+      "sha": "7b24a59da57cbb7ae93370740265b770095f9543",
+      "size": 17192,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_290.json",
+      "sha": "f16b9f71f975ffa0ef88ecae2277b9683b88737d",
+      "size": 20753,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_291.json",
+      "sha": "78a995202cb815f56f65e868059f9515669240bd",
+      "size": 22522,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_292.json",
+      "sha": "c43a92b968899795bb1d77d812282e99cb6c2a97",
+      "size": 19604,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_293.json",
+      "sha": "ec871d38c1d673b1a9342cee9337c27d92789a61",
+      "size": 17532,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_294.json",
+      "sha": "bea11581be9109cfb930e1d30b0cac5a02d533ac",
+      "size": 35823,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_295.json",
+      "sha": "85a4b30f61533785cf40f92ff854deb43165630f",
+      "size": 12897,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_296.json",
+      "sha": "4ced2cb75ea6dbaa760f1311cd2232cb145b739f",
+      "size": 33755,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_297.json",
+      "sha": "e0bfe974f6a627bde0f72c6eaa322b49995307a9",
+      "size": 65793,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_298.json",
+      "sha": "2054a2242a950cb2f0992dbf3e729803bdcee729",
+      "size": 22739,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh03/Chapter_299.json",
+      "sha": "3b45af347dfc157d6f9832dfae62c628f2af0391",
+      "size": 22990,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_000.json",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "size": 1,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_001.json",
+      "sha": "0741b227be83abfc1cea781b594e120955ad77fe",
+      "size": 18086,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_002.json",
+      "sha": "c59b380be21fd7e5d27331e313e99dfb720fae2e",
+      "size": 21021,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_003.json",
+      "sha": "307649c2c48412920874924eabc11ba6497a72b0",
+      "size": 15059,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_004.json",
+      "sha": "e23f12311054fab7c30a8074d36f284e057454ad",
+      "size": 36265,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_005.json",
+      "sha": "6e2a593af5a9082f24ef46c53a49b7e262bb37f6",
+      "size": 23757,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_006.json",
+      "sha": "c545d625ea7684b4452bb212a23d5d21279a7d99",
+      "size": 16260,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_007.json",
+      "sha": "7e71abe7ec875d7160b79b2a32cde0d52dd8abee",
+      "size": 10808,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_008.json",
+      "sha": "943947b67689b3ea753b3e9c8a587a1032d37046",
+      "size": 25626,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_009.json",
+      "sha": "ed124ff11f7433362309267672847c304b710f1d",
+      "size": 13181,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_010.json",
+      "sha": "d665a1ee472a9201f19a2d308b2c7d5eea6d69be",
+      "size": 12619,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_011.json",
+      "sha": "3a3ad7e088188f0b5cca3c9820a7522d45a6e537",
+      "size": 12503,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_012.json",
+      "sha": "603be1231b19a4b92748ed3d464622c90f7088cd",
+      "size": 23811,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_013.json",
+      "sha": "664e95956effabbd3c54363241e3d9ea8c565cf8",
+      "size": 17435,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_014.json",
+      "sha": "d6a3b5020d86f809096912456f4f515964ac8a00",
+      "size": 16585,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_015.json",
+      "sha": "51387189e8b8090ecaf0b252b971e8a23d01be00",
+      "size": 33479,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_016.json",
+      "sha": "1ab85499d17d2e48f696c8f901227c4f2a660b4d",
+      "size": 13019,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_017.json",
+      "sha": "e80a007c17ac6440bb48646a43e5200f3a6457c4",
+      "size": 20972,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_018.json",
+      "sha": "b96995731e7c5bdcd45ba0307707f2a2b34e8766",
+      "size": 26446,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_019.json",
+      "sha": "6ca26f0da5586be332f981796878ceb6b8cc84e9",
+      "size": 22591,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_020.json",
+      "sha": "1c29c301aa2863daec71e79c728e759a90abbefc",
+      "size": 26592,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_021.json",
+      "sha": "2bd7bf387193a9a548dc77dee800a3d25c9d0394",
+      "size": 50499,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_022.json",
+      "sha": "35c228cb158ec39d5935d3b8c5c220480a5ba490",
+      "size": 24089,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_023.json",
+      "sha": "48617f62ae923cba3eb4b223f82b26f79052a85b",
+      "size": 22154,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_024.json",
+      "sha": "f42d85d11161c76e0d7962353bbdf5b7cbd39d61",
+      "size": 15679,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_025.json",
+      "sha": "f3c88f37f9bad0a8027cc5c32d7eace7f855eaec",
+      "size": 12998,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_026.json",
+      "sha": "190b252b065eb61aa8a637283286d86833a6b0fe",
+      "size": 7715,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_027.json",
+      "sha": "4b7e84662953fa00f12eb3c90a09683cdf913d65",
+      "size": 21661,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_028.json",
+      "sha": "9a1ebc7f77128b174f83dbe617e6731b3fac73a9",
+      "size": 10379,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_029.json",
+      "sha": "adf4b3c0cc2b7bae2fbabf158d9519df8aac4235",
+      "size": 20298,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_030.json",
+      "sha": "98b018ef52a8e81eb3b8c781b09f420fc14cd020",
+      "size": 24004,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_031.json",
+      "sha": "d79119338b90563817095bad991629a64dcd946e",
+      "size": 17826,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_032.json",
+      "sha": "b49030626884d3ca5052ad57af16f4cb54711059",
+      "size": 39541,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_033.json",
+      "sha": "70e1983f7b6eddd91d7515363605e9455795b21a",
+      "size": 15352,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_034.json",
+      "sha": "f8836cd018688579e0bd76151d7bee3109c88fc1",
+      "size": 13983,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_035.json",
+      "sha": "d430474d566e76f9fa30175af75185c6be1e53a0",
+      "size": 19356,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_036.json",
+      "sha": "54e13bc87bd9439f425d99a40da0c12d08e3be62",
+      "size": 38075,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_037.json",
+      "sha": "01ae286e6442714b08117e6c2bdb66ada9c799b3",
+      "size": 12507,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_038.json",
+      "sha": "549ff0d9b026efc92a7f9164962975fc7bd68393",
+      "size": 43142,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_039.json",
+      "sha": "6dae8c3855ca7d93ead0d2a99cf63d6fdb803d7d",
+      "size": 18942,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_040.json",
+      "sha": "b1e1f9e5b32f59db2b9d45e7179d34280eb4493a",
+      "size": 20989,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_041.json",
+      "sha": "a6b7c1d5c8a2901c2d9d02faafef3ac9bafb1850",
+      "size": 19341,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_042.json",
+      "sha": "a2d3a654d8a4fa58fc7eea979b4b8568ea326425",
+      "size": 23050,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_043.json",
+      "sha": "69e530728e6cf9dc6a42798015efb41d0524cf55",
+      "size": 15294,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_044.json",
+      "sha": "7c2b05123f6460d25a4b93bf6582550163e6905c",
+      "size": 16762,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_045.json",
+      "sha": "347da99797e26b2a7029f6a7309ae7ca1b1e27a8",
+      "size": 19639,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_046.json",
+      "sha": "c58c5d5faebd8db7de5204b2d68dfe7b2ee6343c",
+      "size": 14171,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_047.json",
+      "sha": "736f6c087e65dc5e4bca3fd1bf0d8a8d27744f52",
+      "size": 15172,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_048.json",
+      "sha": "3631ff8efe88752efa4e09079d4e1f7f73ae54dc",
+      "size": 17944,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_049.json",
+      "sha": "b876ede51bb0deb5489a1070779780a51e29506d",
+      "size": 20600,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_050.json",
+      "sha": "939e5c1f6581398a2528fae0a191f2b4bca31b84",
+      "size": 16703,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_051.json",
+      "sha": "c0cf4fdff1c374840fcf7619caa25726dc8b72df",
+      "size": 12692,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_052.json",
+      "sha": "39cb7c2dd2af2666b84185f30d07f3d57cd4f086",
+      "size": 21919,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_053.json",
+      "sha": "fd7c5927dbedd98ff8459d19c1d5b220851c0454",
+      "size": 52559,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_054.json",
+      "sha": "a587d6e66f4726472f7d10f65870852a2662f91c",
+      "size": 14701,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_055.json",
+      "sha": "5ba22c32a623a0f02359b32abc95d01ad128cfcc",
+      "size": 18679,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_056.json",
+      "sha": "6f28c3b78c891d5325de3a6d4528d3b3b2cb8a8d",
+      "size": 21796,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_057.json",
+      "sha": "63df02f887d38948c6ea63e112283b879e7e4e8d",
+      "size": 14497,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_058.json",
+      "sha": "d454872f4d6fdd7959431287e706fbc55132dbe8",
+      "size": 9758,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_059.json",
+      "sha": "cb0b807f1c6495721f5fd4c7bf5758a4edcd2744",
+      "size": 33444,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_060.json",
+      "sha": "b67027d2df22b77ebc41a5aa0b8961fc0aa23799",
+      "size": 16767,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_061.json",
+      "sha": "c88bb61506e50e4c926e9278e21fc210293c0475",
+      "size": 26313,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_062.json",
+      "sha": "7ec0300c8c3ba3cd1443475317620ac080d53771",
+      "size": 8675,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_063.json",
+      "sha": "bf674f1449a014a3cc87cfdb919c8aa51e461d43",
+      "size": 43327,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_064.json",
+      "sha": "f5e07444c7f74c0daa0a5b01dd6a2e9392d22b04",
+      "size": 28560,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_065.json",
+      "sha": "ce76a1c19d60068b0685e7eba272dae9304afcb9",
+      "size": 15492,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_066.json",
+      "sha": "0225b733e6e0c720d34e49e8d2ffa77d42c52467",
+      "size": 22658,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/chapters/MBh04/Chapter_067.json",
+      "sha": "3cd5f54b499383468f8e859b99887b747473c320",
+      "size": 29252,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/speakers/part_001.json",
+      "sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+      "size": 3,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/Critical Edition/speakers/part_009.json",
+      "sha": "c7a385a5bdb4f78107597f13c2d2721cf35b16b3",
+      "size": 10216296,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_1.json",
+      "sha": "e2c89af7443259ea81a0cd7b47d45ad7af57e4c1",
+      "size": 2350369,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_10.json",
+      "sha": "7a9313ca8601cd57eb89c084655c90336e83ce1e",
+      "size": 249218,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_11.json",
+      "sha": "8816846593a51d3f8aaddd695db8cf2255fe8d6f",
+      "size": 232654,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_12.json",
+      "sha": "03b6accf1e01c4c636de05546832a8ed435f2afc",
+      "size": 4226502,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_13.json",
+      "sha": "e588bce7ec4dc0b9875c89336c8098008c61d53e",
+      "size": 2127133,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_14.json",
+      "sha": "0192d8ac994e2fbc252fcc34c28ebccf197ded01",
+      "size": 890856,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_15.json",
+      "sha": "d7738aa3552580bbdcb5ac107ee229afc5912d97",
+      "size": 340139,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_16.json",
+      "sha": "58c3ee915893c778e3a610d89465fa2276de0499",
+      "size": 88759,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_17.json",
+      "sha": "72084cae54e439cfbb8fad38561ea8fbf3c3ece1",
+      "size": 34426,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_18.json",
+      "sha": "a968b851c0125f5cfd3232ca3b4988f349e703f7",
+      "size": 62164,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_2.json",
+      "sha": "df6cff5a54f07e3853a691e203dd9827b902080a",
+      "size": 772173,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_3.json",
+      "sha": "b25923fd3636ea9f66f8f3f26923a349dcf6d6eb",
+      "size": 3374197,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_4.json",
+      "sha": "ec0008f6ca9c53e6ad54fcf9d0e04342a4ca01ed",
+      "size": 597011,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_5.json",
+      "sha": "09c40b46814ee1f1ec55a34e0b6a55e15d71ded5",
+      "size": 2001705,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_6.json",
+      "sha": "3223259ac49bb86a46017b748ce62837cae0c0ce",
+      "size": 1745521,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_7.json",
+      "sha": "d9db6768641f86bbbbe70ed08cd86c006eb69933",
+      "size": 2618680,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_8.json",
+      "sha": "ec836c122b90c92acbd5471ea2f13765587d760c",
+      "size": 1300040,
+      "status": "held"
+    },
+    {
+      "path": "Mahabharata/mahabharata_book_9.json",
+      "sha": "fcf2ed68b71ed1eb22b9a80181101167d64abacf",
+      "size": 1072577,
+      "status": "held"
+    },
+    {
+      "path": "Ramcharitmanas/1_बाल_काण्ड_data.json",
+      "sha": "10e6d15c2dd732a85a3c69a4f2b914cf2912f080",
+      "size": 624480,
+      "status": "held"
+    },
+    {
+      "path": "Ramcharitmanas/2_अयोध्या_काण्ड_data.json",
+      "sha": "37bc317fa702be9fc471b51453650322768978f9",
+      "size": 530895,
+      "status": "held"
+    },
+    {
+      "path": "Ramcharitmanas/3_अरण्य_काण्ड_data.json",
+      "sha": "4eebf1969b9c5f4a8b5a7b0fd06ae85c2021ae15",
+      "size": 106693,
+      "status": "held"
+    },
+    {
+      "path": "Ramcharitmanas/4_किष्किन्धा_काण्ड_data.json",
+      "sha": "05ef9c3990b848357dffb73a93069b53751f0a8b",
+      "size": 57940,
+      "status": "held"
+    },
+    {
+      "path": "Ramcharitmanas/5_सुंदर_काण्ड_data.json",
+      "sha": "43f225a0553d6437bb6d76fad587d28676cdf853",
+      "size": 104908,
+      "status": "held"
+    },
+    {
+      "path": "Ramcharitmanas/6_लंका_काण्ड_data.json",
+      "sha": "ea1ee7110cbaab15093fb62f91628065d02d4cdb",
+      "size": 249800,
+      "status": "held"
+    },
+    {
+      "path": "Ramcharitmanas/7_उत्तर_काण्ड_data.json",
+      "sha": "774e19f2590ff1d1e1a6d40ae99ba8fa894f5aca",
+      "size": 265977,
+      "status": "held"
+    },
+    {
+      "path": "Rigveda/rigveda_mandala_1.json",
+      "sha": "eb5124b35dbdadb2dcf6522dd79a778f273bc73e",
+      "size": 726792,
+      "status": "held"
+    },
+    {
+      "path": "Rigveda/rigveda_mandala_10.json",
+      "sha": "51b894ed0754854582121e38eef63a2181c3b479",
+      "size": 656858,
+      "status": "held"
+    },
+    {
+      "path": "Rigveda/rigveda_mandala_2.json",
+      "sha": "a191401ec6c4485e1ddf29ffa3efc6ad225336e7",
+      "size": 171521,
+      "status": "held"
+    },
+    {
+      "path": "Rigveda/rigveda_mandala_3.json",
+      "sha": "6058a2480547f4579431b96b81f792eebc54e27e",
+      "size": 224836,
+      "status": "held"
+    },
+    {
+      "path": "Rigveda/rigveda_mandala_4.json",
+      "sha": "418713ce86b8f9320a429602d6f52dd06f685eee",
+      "size": 209765,
+      "status": "held"
+    },
+    {
+      "path": "Rigveda/rigveda_mandala_5.json",
+      "sha": "407ffdb71b7340ba355e6dafca08b75532460953",
+      "size": 257093,
+      "status": "held"
+    },
+    {
+      "path": "Rigveda/rigveda_mandala_6.json",
+      "sha": "ca1e7baa54b460da24b3abaec8c5fd0331095be4",
+      "size": 273333,
+      "status": "held"
+    },
+    {
+      "path": "Rigveda/rigveda_mandala_7.json",
+      "sha": "3e4b430c4787ed3ae0f6b5d8de155633b25698a7",
+      "size": 313494,
+      "status": "held"
+    },
+    {
+      "path": "Rigveda/rigveda_mandala_8.json",
+      "sha": "7fe06ef302ec12caa73893e284f8b423c143ba8c",
+      "size": 469948,
+      "status": "held"
+    },
+    {
+      "path": "Rigveda/rigveda_mandala_9.json",
+      "sha": "9f993f737536012bcea7327dec051be9f4cb524c",
+      "size": 321960,
+      "status": "held"
+    },
+    {
+      "path": "Samaveda/Samaveda.json",
+      "sha": "291237ab8c55d7866d908d13cd91af7d93b79bef",
+      "size": 642705,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_1.json",
+      "sha": "8c569d6dffc21c23bb4cb8ff34ea43e93f7c458a",
+      "size": 1251633,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_10.json",
+      "sha": "109ffb90c7c3fe5cc87d763a5002674e1839383a",
+      "size": 1352667,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_11.json",
+      "sha": "769db17b9a34490412a75229c495355b6e1bc30f",
+      "size": 1546892,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_12.json",
+      "sha": "667f54667ed2ac2dfa8a147021c1164a0918e65c",
+      "size": 1098726,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_13.json",
+      "sha": "512f334389e21352cd249d938928bea123056210",
+      "size": 2581660,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_14.json",
+      "sha": "407d292ecd916a5d07d320fe686d660fcb47a3fd",
+      "size": 1153495,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_15.json",
+      "sha": "a0388a31cbe6a45e5fd5e52bb065c2c05c940a9c",
+      "size": 1300774,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_16.json",
+      "sha": "353f696112546a20098e41ef47872857b4a7bb97",
+      "size": 1114267,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_17.json",
+      "sha": "758270ca70f28035655edf6f2f09c913180bb053",
+      "size": 1074337,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_18.json",
+      "sha": "d2c01fe469164cd45654d5a05ebd6b0cbb79bda4",
+      "size": 4712998,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_2.json",
+      "sha": "ef75d068d7df839ae7f1df2d29e8e3b563a08332",
+      "size": 3925427,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_3.json",
+      "sha": "61ac21e2d2defc550888368d7e8ebcbb527b451e",
+      "size": 2041270,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_4.json",
+      "sha": "3d74dc15587aaae76dd61c0391e4fa4718e4cf42",
+      "size": 2157510,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_5.json",
+      "sha": "cf579c1eb2de5fa0ae168e4eebb095428ba90bb6",
+      "size": 1378772,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_6.json",
+      "sha": "640ae2441ce1571470e0ded54c900d4b323f9008",
+      "size": 1975375,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_7.json",
+      "sha": "09df93ef6c6af56793bfcaa4ab0a9359340e5545",
+      "size": 1558801,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_8.json",
+      "sha": "430ac3e57172a77227f1834dd3387555f360c3a9",
+      "size": 1422567,
+      "status": "held"
+    },
+    {
+      "path": "SrimadBhagvadGita/bhagavad_gita_chapter_9.json",
+      "sha": "971223fd6bd3eb620c5b3b22d57df29ffc20cd81",
+      "size": 1618724,
+      "status": "held"
+    },
+    {
+      "path": "ValmikiRamayana/1_balakanda.json",
+      "sha": "54f32fcbc656c73b1cb81cdf7b4a3e755a0f87cf",
+      "size": 1877795,
+      "status": "held"
+    },
+    {
+      "path": "ValmikiRamayana/2_ayodhyakanda.json",
+      "sha": "a3a3a079fc9f18ac33e14a6306dfcdb803a66564",
+      "size": 4039166,
+      "status": "held"
+    },
+    {
+      "path": "ValmikiRamayana/3_aranyakanda.json",
+      "sha": "3b0059f9b2ce0ed63a7700355bfbb31d6e321f11",
+      "size": 2012537,
+      "status": "held"
+    },
+    {
+      "path": "ValmikiRamayana/4_kishkindhakanda.json",
+      "sha": "42e5fa4e3529f32734950553dd579ab438bc32cb",
+      "size": 2305439,
+      "status": "held"
+    },
+    {
+      "path": "ValmikiRamayana/5_sundarakanda.json",
+      "sha": "42c46e9d616c9e5f6e6abd0c5cab6423de75de9d",
+      "size": 2663401,
+      "status": "held"
+    },
+    {
+      "path": "ValmikiRamayana/6_yudhhakanda.json",
+      "sha": "6feeea5ef2b3639f337381087ba5d69c08f46e56",
+      "size": 5312764,
+      "status": "held"
+    },
+    {
+      "path": "ValmikiRamayana/7_uttarakanda.json",
+      "sha": "035068552c9de1790375f2e3ed0633c4c0829831",
+      "size": 3102775,
+      "status": "held"
+    },
+    {
+      "path": "Yajurveda/vajasneyi_kanva_samhita_chapters.json",
+      "sha": "dd05d6381acb680838ed8f7be7bb14dac95e7462",
+      "size": 784696,
+      "status": "held"
+    },
+    {
+      "path": "Yajurveda/vajasneyi_madhyadina_samhita.json",
+      "sha": "4d01289a3a9d0f4d8078e977d35572f6885972aa",
+      "size": 814450,
+      "status": "held"
+    },
+    {
+      "path": "web/package-lock.json",
+      "sha": "0a6486ea041efc749caf44d71b2a3efa0522c597",
+      "size": 237269,
+      "status": "held"
+    },
+    {
+      "path": "web/package.json",
+      "sha": "842d5f7162467e9cf0af1f8245d9b0fa0129cbfa",
+      "size": 852,
+      "status": "held"
+    },
+    {
+      "path": "web/tsconfig.json",
+      "sha": "3a13f90a773b0facb675bf5b1a8239c8f33d36f5",
+      "size": 666,
+      "status": "held"
+    }
+  ]
+}
