@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "status": "verified_held_archive",
+  "stage_complete": false,
+  "source_commit": "1a87ff88883bcf56287003ad2dc0038ad9dd5e4f",
+  "run_id": 47369945801,
+  "artifact_id": 15858087572,
+  "release_tag": "scripture-scans-held-1a87ff88883bcf56287003ad2dc0038ad9dd5e4f",
+  "files": 6,
+  "raw_bytes": 126391686,
+  "archive": {
+    "file": "historical-scans.zip",
+    "bytes": 115747510,
+    "sha256": "c1b10aad66c17e82edc30548546aed265c619d39ea43a2ee565b6f86dbe9f322"
+  },
+  "manifest": {
+    "file": "manifest.json",
+    "bytes": 4374,
+    "sha256": "54b9cfebbb0d90ab688263cca0bbb3293e70e23a07be1386f7d32725d5c53b77"
+  },
+  "combined": {
+    "files": 7791,
+    "raw_bytes": 430046010
+  },
+  "scans": [
+    {
+      "id": "markandeya_1862",
+      "file": "markandeya_1862.pdf",
+      "size": 31120041,
+      "source_sha1": "036729075f4d23a2c729cec2c799b393fc419632",
+      "sha256": "00badb07800fa684514fb440a6f3408fce594d10b3d71f94d85bcf8fa12f8f17",
+      "oldid": 1178925054
+    },
+    {
+      "id": "brahmavaivarta_1905",
+      "file": "brahmavaivarta_1905.djvu",
+      "size": 95208020,
+      "source_sha1": "84c361e4bdb6d22a212da4c3823f004fab87644a",
+      "sha256": "31025b7649701703a6016e9873b66cd6b663f3e5d5c55b2a4c7128780194468a",
+      "oldid": 783686191
+    }
+  ],
+  "backup": {
+    "status": "verified_private_cloud_parts",
+    "provider": "existing private Google Drive",
+    "transfer_limit_bytes": 104857600,
+    "artifact_run": 47371606836,
+    "outer_parts": [
+      {
+        "artifact_id": 15860186445,
+        "bytes": 62935750,
+        "sha256": "bf6ff8a721269db72b7ffce85c8e2a1cdc9dceef783eedfbc17096cc2c5ab335"
+      },
+      {
+        "artifact_id": 15857479979,
+        "bytes": 52725764,
+        "sha256": "cc10e487540c702decb1e779f37152fa54e9209a9aea3abb1ff9e2148f61d517"
+      }
+    ],
+    "inner_parts": [
+      {
+        "file": "historical-scans.part01",
+        "bytes": 62914560,
+        "sha256": "bb95398f646a9d2dbaceb17f645608be7c7d79d709a4e1423ed30e8c2c7ef44b"
+      },
+      {
+        "file": "historical-scans.part02",
+        "bytes": 52832950,
+        "sha256": "b03e0f761d8aabf95ed4fff585753bc32237c244ccc98480f1ae924abebae1e7"
+      }
+    ],
+    "provider_hashes_match_downloaded_artifacts": true,
+    "local_reconstruction_matches_release_sha256": true
+  }
+}

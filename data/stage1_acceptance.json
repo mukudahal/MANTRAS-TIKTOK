@@ -1,0 +1,402 @@
+{
+  "stage": 1,
+  "complete": false,
+  "archive_indexes": [
+    "data/step1_archive_index.json",
+    "data/step1_vedic_archive_index.json",
+    "data/step1_edition_archive_index.json",
+    "data/stage1_scan_archive_index.json"
+  ],
+  "registry_dispositions": [
+    {
+      "id": "dharmicdata",
+      "policy": "discovery_only",
+      "reason": "Structured scripture data; individual edition, translation and database terms must be cleared.",
+      "status": "blocked_or_reference_only"
+    },
+    {
+      "id": "hindu_mythology_books",
+      "policy": "discovery_only",
+      "reason": "PDF and README discovery only; no repository license identified.",
+      "status": "blocked_or_reference_only"
+    },
+    {
+      "id": "awesome_hinduism",
+      "policy": "discovery_only",
+      "reason": "Directory of references; linked editions have separate rights.",
+      "status": "blocked_or_reference_only"
+    },
+    {
+      "id": "books_on_hinduism",
+      "policy": "discovery_only",
+      "reason": "Modern books and fictional retellings mixed with references; no bulk copy.",
+      "status": "blocked_or_reference_only"
+    },
+    {
+      "id": "ved_nepali",
+      "policy": "discovery_only",
+      "reason": "Metadata access failed during audit; hold.",
+      "status": "blocked_or_reference_only"
+    },
+    {
+      "id": "religious_stories_nepali",
+      "policy": "discovery_only",
+      "reason": "Nepali books and links; edition rights not established.",
+      "status": "blocked_or_reference_only"
+    },
+    {
+      "id": "indic_primary",
+      "policy": "discovery_only",
+      "reason": "Public-domain and NC materials mixed; connector returned 404, web README available.",
+      "status": "blocked_or_reference_only"
+    },
+    {
+      "id": "art_hinduism",
+      "policy": "discovery_only",
+      "reason": "Mixed rights. Actual Rigveda edition LICENSE explicitly CC BY-NC-SA 4.0, unsuitable for unrestricted commercial use; keep excluded. Other editions require individual review.",
+      "status": "blocked_or_reference_only"
+    },
+    {
+      "id": "ambuda_dcs",
+      "policy": "held_dcs_download",
+      "reason": "Repository README explicitly licenses DCS parse data CC BY 4.0. Three pinned relevant files selected for held reference acquisition; other literary files outside initial scope. This tokenized corpus is not a verified chanting text.",
+      "status": "held_source_preserved"
+    },
+    {
+      "id": "open_scripture_catalog",
+      "policy": "discovery_only",
+      "reason": "Discovery candidate; exact edition clearance required.",
+      "status": "blocked_or_reference_only"
+    },
+    {
+      "id": "nepali_ramayana",
+      "policy": "discovery_only",
+      "reason": "Historical Bhanubhakta text; digital transcription and edition terms need verification.",
+      "status": "blocked_or_reference_only"
+    },
+    {
+      "id": "nepal_calendar",
+      "policy": "discovery_only",
+      "reason": "Festival calendar authority; dynamic annual date verification still required.",
+      "status": "blocked_or_reference_only"
+    },
+    {
+      "id": "griffith_ramayana",
+      "policy": "held_reference_download",
+      "reason": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "status": "held_source_preserved"
+    },
+    {
+      "id": "arnold_gita",
+      "policy": "held_reference_download",
+      "reason": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "status": "held_source_preserved"
+    },
+    {
+      "id": "ganguli_mahabharata_v1",
+      "policy": "held_reference_download",
+      "reason": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "status": "held_source_preserved"
+    },
+    {
+      "id": "ganguli_mahabharata_v2",
+      "policy": "held_reference_download",
+      "reason": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "status": "held_source_preserved"
+    },
+    {
+      "id": "ganguli_mahabharata_v3",
+      "policy": "held_reference_download",
+      "reason": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "status": "held_source_preserved"
+    },
+    {
+      "id": "ganguli_mahabharata_v4",
+      "policy": "held_reference_download",
+      "reason": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "status": "held_source_preserved"
+    },
+    {
+      "id": "dutt_vishnu_purana",
+      "policy": "held_reference_download",
+      "reason": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "status": "held_source_preserved"
+    },
+    {
+      "id": "wortham_markandeya",
+      "policy": "held_reference_download",
+      "reason": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "status": "held_source_preserved"
+    },
+    {
+      "id": "paramananda_upanishads",
+      "policy": "held_reference_download",
+      "reason": "Keep complete original ebook and notices in held storage; not approved for global distribution or scripture accuracy.",
+      "status": "held_source_preserved"
+    },
+    {
+      "id": "anvaya_gita",
+      "policy": "held_pinned_collection",
+      "reason": "Full pinned edition, retain license and README.",
+      "status": "held_source_preserved"
+    },
+    {
+      "id": "dharmicdata_samaveda",
+      "policy": "held_pinned_collection",
+      "reason": "Separate unmodified ODbL database; preserve license and attribution, do not combine into proprietary database. Remainder of DharmicData still blocked.",
+      "status": "held_source_preserved"
+    },
+    {
+      "id": "griffith_rigveda",
+      "policy": "held_pinned_collection",
+      "reason": "Preserve source notices and attribution; separate English reference, not chant text.",
+      "status": "held_source_preserved"
+    },
+    {
+      "id": "hindi_library_puranas",
+      "policy": "held_git_books",
+      "reason": "Preserve exact original chapter files and source credits. Separate CC BY-SA corpus; no assumption of complete historical editions.",
+      "status": "held_source_preserved"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "swasthani",
+      "status": "BLOCKED",
+      "reason": "No complete freely reusable Nepali edition verified. Modern open-access translation is CC BY-NC-ND 4.0, unsuitable for commercial adaptation.",
+      "next_fix": "Obtain a complete public-domain historical Nepali edition with lawful digital access, or permission allowing commercial adaptations.",
+      "evidence": [
+        "https://academic.oup.com/book/61743",
+        "https://books.google.com/books?id=0Q6iEQAAQBAJ",
+        "https://academic.oup.com/book/61743/chapter/542537867"
+      ]
+    },
+    {
+      "id": "skanda",
+      "status": "BLOCKED",
+      "reason": "Existing SARIT critical edition covers chapters 1–69; DCS is partial. Vulgate transcription package is not independently complete and mixed rights.",
+      "next_fix": "Identify a specific complete rights-cleared recension; preserve pinned revision inventory and reconcile source omissions."
+    },
+    {
+      "id": "vedic_gaps",
+      "status": "BLOCKED",
+      "reason": "39 DCS source files have headers without text; other recension coverage unverified.",
+      "next_fix": "Locate independent rights-cleared same-recension witnesses and reconcile each listed locator.",
+      "pinned_header_only_candidates": [
+        {
+          "path": "dcs/data/conllu/files/Atharvaveda (Śaunaka)/Atharvaveda (Śaunaka)-0516-AVŚ, 19, 34-12164.conllu",
+          "bytes": 94,
+          "git_blob_sha1": "26383a815928bcfa37a7d3ca1cddac54e07399b8"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0000-KS, 1, 1-13893.conllu",
+          "bytes": 88,
+          "git_blob_sha1": "4a5669995e9511b19c429aab29055ce5d7c39ea7"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0001-KS, 1, 2-13894.conllu",
+          "bytes": 88,
+          "git_blob_sha1": "1a66db5756e3d0e89bd685c860daa95dad2bea28"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0002-KS, 1, 3-13895.conllu",
+          "bytes": 88,
+          "git_blob_sha1": "504fd8f5f6d48f39bed8bb894c3cf5cd19935c70"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0003-KS, 1, 4-13896.conllu",
+          "bytes": 88,
+          "git_blob_sha1": "94b82112505ab2fb3553bc2877c837bc08a6c85d"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0004-KS, 1, 5-13897.conllu",
+          "bytes": 88,
+          "git_blob_sha1": "c191587a8c2e2639bc48d3b14c5335fe47bd51f0"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0005-KS, 1, 6-13898.conllu",
+          "bytes": 88,
+          "git_blob_sha1": "c280d882e8f60a2f16bc7a40cdc313d3770c0d5b"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0006-KS, 1, 7-13899.conllu",
+          "bytes": 88,
+          "git_blob_sha1": "e50fce8f6d2d52ee7ff1dc31925aa0ce075f641d"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0007-KS, 1, 8-13900.conllu",
+          "bytes": 88,
+          "git_blob_sha1": "1dd1e6fa27fc4d9c48cc1fc3ed9f04f3546bac06"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0008-KS, 1, 9-13901.conllu",
+          "bytes": 88,
+          "git_blob_sha1": "ace7195683c22ac2d160f3d7bd9e470ab4647d3d"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0009-KS, 1, 10-13902.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "ffc8e45d9295dd9eddc09cc75d2ec71a46b15fa6"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0010-KS, 1, 11-13903.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "5b44f66ebf7cc8c625e6183568718323b654a0e0"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0011-KS, 1, 12-13904.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "a983750befd071d6d1ea8ea1c0ad10a3e55ad209"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0182-KS, 31, 15-16342.conllu",
+          "bytes": 90,
+          "git_blob_sha1": "5b9e75b82cdfdfcb7617c5d5ffeee8c673d16ca8"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0183-KS, 32, 1-16344.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "d04b83a7278c65ac6b75bdf7134aab7e6633e98f"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0184-KS, 32, 2-16415.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "378627543033953ec3c1090c0f1f48b6acf7ff87"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0185-KS, 32, 3-16416.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "4f6bc5e3dcf7ab937dcfbcf90f50a9467aca24c5"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0186-KS, 32, 4-16423.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "0d7af84c9f392a0c9f9bf109ab59ade00d8fc005"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0187-KS, 32, 5-16586.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "580c35b13c124fd9d100b6058dfb3dc20528c579"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0188-KS, 32, 6-16587.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "cb055907597fb5d84e94d463322d7ea7937c8c9f"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0189-KS, 32, 7-16588.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "99ad40fdb04381d1fbf6b8fd7635bd95b615c4aa"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0190-KS, 33, 1-16590.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "22c376da132827687fe766b753a879dd54fe4796"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0191-KS, 33, 2-16591.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "6acf9675a2c81cf2c9a867ddcc0f8da73080a7e4"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0192-KS, 33, 3-16614.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "1f93fd6eb145a85a23c39a558063dc660424f34a"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0193-KS, 33, 4-16615.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "00a6a3a11229ba584b452db48d7b5563d9b3624f"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0194-KS, 33, 5-16616.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "91b43ca5213406f6ca3b092d5cc6910b3f65ab66"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0195-KS, 33, 6-16642.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "cbb029c3fbb92ac8e86aebb1cb344ff0ad5df984"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0196-KS, 33, 7-16643.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "8872c0a5186696ffa942b28de215ee3115d874cd"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0197-KS, 33, 8-16644.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "b40c65285225e7abef4670cd2cb9e24e59d137c5"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0198-KS, 34, 1-16655.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "12aa57e6c748098f15b7fd0d10db96b01f662a30"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0199-KS, 34, 2-16656.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "a4e3dcc5c19ffa2f3e64057b50de8c046e43d30e"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0200-KS, 34, 3-16657.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "bd771c6ac51414730156f051a3966f5874010467"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0201-KS, 34, 4-16669.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "471a1f3fe0b72435e85bb6a0555ca0671bd05114"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0202-KS, 34, 5-16670.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "008ea2e5689b118f0d3c84457253d8a0b45cff72"
+        },
+        {
+          "path": "dcs/data/conllu/files/Kāṭhakasaṃhitā/Kāṭhakasaṃhitā-0203-KS, 34, 6-16671.conllu",
+          "bytes": 89,
+          "git_blob_sha1": "f07fdd7ef7efaaad0785a20065744fe791fff80b"
+        },
+        {
+          "path": "dcs/data/conllu/files/Maitrāyaṇīsaṃhitā/Maitrāyaṇīsaṃhitā-0348-MS, 3, 9, 1-17728.conllu",
+          "bytes": 95,
+          "git_blob_sha1": "cc5252207f077c0bf05746fa8bf6948161875fa3"
+        },
+        {
+          "path": "dcs/data/conllu/files/Maitrāyaṇīsaṃhitā/Maitrāyaṇīsaṃhitā-0373-MS, 4, 8, 6-12263.conllu",
+          "bytes": 95,
+          "git_blob_sha1": "63b327c569bfb33d945b12255f4a4112df494047"
+        },
+        {
+          "path": "dcs/data/conllu/files/Taittirīyasaṃhitā/Taittirīyasaṃhitā-0088-TS, 3, 1, 1-14101.conllu",
+          "bytes": 92,
+          "git_blob_sha1": "929a5363646913ae8e085e5e67b206d2645e70b7"
+        },
+        {
+          "path": "dcs/data/conllu/files/Taittirīyasaṃhitā/Taittirīyasaṃhitā-0112-TS, 5, 2, 5-15404.conllu",
+          "bytes": 92,
+          "git_blob_sha1": "7112f08fa59b084893f04dec9e519fbc52d07afc"
+        }
+      ]
+    },
+    {
+      "id": "markandeya_37",
+      "status": "BLOCKED",
+      "reason": "1862 Sanskrit scan preserved and historical English canto marker verified; Sanskrit chapter mapping not verified.",
+      "next_fix": "Identify corresponding chapter in scan, verify edition boundary and recover exact text with source attribution."
+    },
+    {
+      "id": "brahmavaivarta_4_7",
+      "status": "BLOCKED",
+      "reason": "1905 Sanskrit-in-Bengali-script scan preserved; chapter location and accurate witness text not established.",
+      "next_fix": "Identify corresponding chapter and reconcile Sanskrit text against original scan."
+    },
+    {
+      "id": "original_registered_sources",
+      "status": "BLOCKED",
+      "reason": "11 discovery-only sources include reference-only directories, unavailable editions and noncommercial/unclear rights. They cannot be counted as imported collections.",
+      "next_fix": "Obtain edition-level reusable rights and accessible complete texts for scripture-bearing entries; retain directories as reference-only."
+    }
+  ]
+}
