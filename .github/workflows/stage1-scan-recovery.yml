@@ -1,0 +1,126 @@
+name: Stage 1 historical scan recovery
+on:
+  push:
+    branches: [production/stage1-scan-recovery]
+    paths:
+      - '.github/workflows/stage1-scan-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Acquire and verify pinned historical files
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, urllib.request, urllib.parse, zipfile
+          from datetime import datetime, timezone
+
+          out = pathlib.Path("output/scan-recovery")
+          out.mkdir(parents=True, exist_ok=False)
+          pins = [
+              dict(id="markandeya_1862", title="File:The Marcandeya Purana in the Original Sanscrit- Bibliotheca Indica- A Collection of Oriental Works (IA dli.granth.70947).pdf",
+                   oldid=1178925054, timestamp="2021-04-27T16:36:00Z",
+                   size=31120041, sha1="036729075f4d23a2c729cec2c799b393fc419632",
+                   edition="K. M. Banerjea, 1862, Asiatic Society of Bengal", pages=700, suffix=".pdf"),
+              dict(id="brahmavaivarta_1905", title="File:ব্রহ্মবৈবর্ত্তপুরাণম্.djvu",
+                   oldid=783686191, timestamp="2014-05-02T19:39:00Z",
+                   edition="Panchanan Tarkaratna, 1905; Sanskrit in Bengali script", pages=627, suffix=".djvu"),
+          ]
+          def fetch(url, max_size, host):
+              assert urllib.parse.urlsplit(url).scheme == "https"
+              assert urllib.parse.urlsplit(url).hostname == host
+              req = urllib.request.Request(url, headers={"User-Agent":"MantrasTikTokScriptureArchive/1.0 (https://github.com/mukudahal/MANTRAS-TIKTOK)"})
+              with urllib.request.urlopen(req, timeout=120) as response:
+                  assert urllib.parse.urlsplit(response.geturl()).hostname == host
+                  data = response.read(max_size+1)
+                  assert len(data) <= max_size and data
+                  return data
+          def api(**params):
+              return "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"format":"json","formatversion":2,**params})
+          rows = []
+          for pin in pins:
+              meta_url = api(action="query", titles=pin["title"], prop="imageinfo", iiprop="timestamp|url|size|sha1|mime", iilimit=1)
+              meta = fetch(meta_url, 2_000_000, "commons.wikimedia.org")
+              page = json.loads(meta)["query"]["pages"][0]
+              info = page["imageinfo"][0]
+              # Commons history displays minutes, not seconds. Require same historical minute.
+              assert info["timestamp"][:16] == pin["timestamp"][:16], "source file revision changed"
+              assert page["title"].replace("_"," ") == pin["title"].replace("_"," ")
+              assert 0 < info["size"] <= 120_000_000
+              expected = info["sha1"].lower()
+              if len(expected) != 40:
+                  expected = format(int(expected, 36), "040x")
+              assert expected == pin.get("sha1", expected)
+              assert info["size"] == pin.get("size", info["size"])
+              evidence_url = api(action="parse", oldid=pin["oldid"], prop="text")
+              evidence = fetch(evidence_url, 4_000_000, "commons.wikimedia.org")
+              parsed = json.loads(evidence)["parse"]
+              assert parsed["revid"] == pin["oldid"]
+              assert parsed["title"].replace("_"," ") == pin["title"].replace("_"," ")
+              assert "creativecommons.org/publicdomain/mark/1.0" in parsed["text"]
+              raw = fetch(info["url"], info["size"], "upload.wikimedia.org")
+              assert len(raw) == info["size"] and hashlib.sha1(raw).hexdigest() == expected
+              assert raw.startswith(b"%PDF-" if pin["suffix"] == ".pdf" else b"AT&TFORM")
+              files = {pin["id"] + pin["suffix"]: raw,
+                       pin["id"] + ".metadata.json": meta,
+                       pin["id"] + ".rights.json": evidence}
+              for name, data in files.items():
+                  (out / name).write_bytes(data)
+              rows.append({**pin, "file_timestamp":info["timestamp"], "source_url":info["url"],
+                           "metadata_url":meta_url,"rights_evidence_url":evidence_url,
+                           "license":"Public Domain Mark 1.0; historical edition public domain in US",
+                           "retrieved_at":datetime.now(timezone.utc).isoformat(),
+                           "source_sha1":expected,
+                           "files":[{"file":name,"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()} for name,data in files.items()],
+                           "coverage":"scan reference only; chapter mapping and accuracy unverified",
+                           "production_ready":False})
+          manifest = {"version":1,"step_complete":False,"production_ready":False,"sources":rows}
+          (out/"manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+          bundle = out/"historical-scans.zip"
+          with zipfile.ZipFile(bundle,"w",zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(out.iterdir()):
+                  if p != bundle:
+                      z.write(p,p.name)
+          with zipfile.ZipFile(bundle) as z:
+              restored = json.loads(z.read("manifest.json"))
+              assert restored == manifest
+              expected_names = {"manifest.json"}
+              for row in restored["sources"]:
+                  for file in row["files"]:
+                      expected_names.add(file["file"])
+                      raw = z.read(file["file"])
+                      assert len(raw) == file["bytes"] and hashlib.sha256(raw).hexdigest() == file["sha256"]
+              assert set(z.namelist()) == expected_names and len(z.namelist()) == len(expected_names)
+          (out/"bundle.sha256").write_text(hashlib.sha256(bundle.read_bytes()).hexdigest()+"  historical-scans.zip\n")
+          print("Verified two held historical scans; stage remains open.")
+          PY
+      - name: Archive verified files in an unpublished release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd output/scan-recovery
+          sha256sum -c bundle.sha256
+          tag="scripture-scans-held-${GITHUB_SHA}"
+          gh release create "$tag" historical-scans.zip manifest.json bundle.sha256 --draft --target "$GITHUB_SHA" --title "Held historical scripture scan references" --notes "Held references only; no publishing or completeness approval."
+          mkdir restore
+          gh release download "$tag" --dir restore
+          cmp manifest.json restore/manifest.json
+          cmp historical-scans.zip restore/historical-scans.zip
+          (cd restore && sha256sum -c bundle.sha256)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: held-historical-scans
+          path: |
+            output/scan-recovery/historical-scans.zip
+            output/scan-recovery/manifest.json
+            output/scan-recovery/bundle.sha256
+          if-no-files-found: error
+          retention-days: 30
