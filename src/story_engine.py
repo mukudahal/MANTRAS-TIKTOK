@@ -11,7 +11,7 @@ from .chant_gate import audio_duration
 from .config import ROOT
 
 MIN_SECONDS = 60
-MAX_SECONDS = 180
+MAX_SECONDS = 300
 WORDS_PER_MINUTE = 120
 
 
@@ -23,7 +23,9 @@ def _fields(obj, required, label):
 def _prose(value, label, *, nepali=False):
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{label}: text required")
-    if nepali and not re.search(r"[\u0904-\u0939]", value):
+    if nepali and (not re.search(r"[\u0904-\u0939]", value) or any(
+        c.isalpha() and not ("\u0900" <= c <= "\u097f") for c in value
+    )):
         raise ValueError(f"{label}: Nepali narration required")
     return value.strip()
 
@@ -81,30 +83,27 @@ def compile_story(story, plan):
     expected = iter(beats)
     previous = None
     episodes = []
-    for number, spec in enumerate(_records(plan["episodes"], "episodes"), 1):
+    specs = _records(plan["episodes"], "episodes")
+    total = len(specs)
+    for number, spec in enumerate(specs, 1):
         _fields(spec, ("title", "recap_seconds", "scenes"), "episode")
         episode_title = _prose(spec["title"], "episode title", nepali=True)
-        recap_seconds = spec["recap_seconds"]
-        if type(recap_seconds) is not int or (previous is None and recap_seconds != 0) or (
-            previous is not None and not 5 <= recap_seconds <= 15
-        ):
-            raise ValueError("Use no recap for episode one and a 5–15 second recap thereafter")
-
-        recap = f"अघिल्लो भागमा {previous['outline']}" if previous else ""
-        recap_scene = None
-        if previous:
-            recap_scene = {
-                "beat_id": previous["beat_id"],
-                "start_seconds": 0,
-                "end_seconds": recap_seconds,
-                "citation": previous["citation"],
-                "narration_nepali": recap,
-                "shots": [{**previous["shots"][-1], "start_seconds": 0, "end_seconds": recap_seconds}],
-            }
-        if recap and _speech_seconds(recap) > recap_seconds:
-            raise ValueError("Previous episode recap does not fit its slot")
-        narration = [recap] if recap else []
-        elapsed = recap_seconds
+        # Legacy recap_seconds is accepted for existing plans, but no prior narration
+        # or footage is reused. The new opening/closing are timed in the budget.
+        if type(spec["recap_seconds"]) is not int or spec["recap_seconds"] < 0:
+            raise ValueError("Invalid legacy recap timing")
+        n = _nepali_number(number)
+        count = _nepali_number(total)
+        if number == 1:
+            intro = f"आजदेखि हामी {title} कथा सुन्नेछौँ। यो कथा {count} भागमा प्रस्तुत हुनेछ। {_prose(next(iter(beats.values()))['summary'], 'opening context', nepali=True)}"
+        else:
+            intro = f"आज {title} कथाको {n} औँ भाग हो।"
+        outro = (f"यो कथाको अर्को भाग भोलि बेलुका सात बजे सुन्नुहोस्।"
+                 if number < total else f"यससँगै {title} कथा पूरा भयो।")
+        intro_seconds = _speech_seconds(intro) + 2
+        outro_seconds = _speech_seconds(outro) + 2
+        narration = [intro]
+        elapsed = intro_seconds
         scenes = []
         for scene in _records(spec["scenes"], "scenes"):
             _fields(scene, ("beat_id", "shots"), "scene")
@@ -137,6 +136,11 @@ def compile_story(story, plan):
                 "narration_nepali": beat["narration"],
                 "shots": shots,
             })
+        closing_start = elapsed
+        elapsed += outro_seconds
+        if elapsed > MAX_SECONDS:
+            raise ValueError(f"Episode {number} exceeds the {MAX_SECONDS}s hard cap including intro and ending")
+        narration.append(outro)
         if elapsed < MIN_SECONDS:
             raise ValueError(f"Episode {number} must be at least {MIN_SECONDS}s")
         previous = scenes[-1]
@@ -145,9 +149,14 @@ def compile_story(story, plan):
             "part": number,
             "title": episode_title,
             "planned_seconds": elapsed,
-            "recap_seconds": recap_seconds,
-            "recap_nepali": recap,
-            "recap_scene": recap_scene,
+            "total_parts": total,
+            "intro_nepali": intro,
+            "outro_nepali": outro,
+            "intro_scene": {"start_seconds": 0, "end_seconds": intro_seconds, "narration_nepali": intro, "visual_context": scenes[0]["outline"], "requires_new_visual": True},
+            "outro_scene": {"start_seconds": closing_start, "end_seconds": elapsed, "narration_nepali": outro, "visual_context": scenes[-1]["outline"], "requires_new_visual": True},
+            "recap_seconds": 0,
+            "recap_nepali": "",
+            "recap_scene": None,
             "payoff_nepali": previous["outline"],
             "narration_nepali": "\n\n".join(narration),
             "scenes": scenes,
@@ -155,11 +164,15 @@ def compile_story(story, plan):
     if next(expected, None) is not None:
         raise ValueError("The episode plan omits source beats")
     return {
-        "version": 1, "story_id": story_id, "title": title,
+        "version": 2, "story_id": story_id, "title": title,
         "kind": "original_retelling", "disclosure_nepali": "मूल स्रोतमा आधारित मौलिक पुनर्कथन",
         "words_per_minute_estimate": WORDS_PER_MINUTE,
         "episodes": episodes,
     }
+
+
+def _nepali_number(number):
+    return str(number).translate(str.maketrans("0123456789", "०१२३४५६७८९"))
 
 
 def _speech_seconds(text):
