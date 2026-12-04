@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "id": "sarit_mahabharata",
+      "repo": "sarit/SARIT-corpus",
+      "commit": "1eac9ee0b055c8d11147edac4a75c76008ccc363",
+      "path": "mahabharata-devanagari.xml",
+      "bytes": 38593329,
+      "git_blob_sha1": "62566f01b7f014f733b85ff87760d1e6a57ee83c",
+      "license": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "SARIT / Sansknet team led by Shrinivasa Varakhedi; Krishnacharya and Vyasacharya Southern recension 1906–1914",
+      "coverage": "Exact complete XML file of Southern recension. Source header documents Dronaparva 15 empty; not a certified complete recension.",
+      "url": "https://raw.githubusercontent.com/sarit/SARIT-corpus/1eac9ee0b055c8d11147edac4a75c76008ccc363/mahabharata-devanagari.xml",
+      "rights_evidence": "https://github.com/sarit/SARIT-corpus/blob/1eac9ee0b055c8d11147edac4a75c76008ccc363/mahabharata-devanagari.xml"
+    },
+    {
+      "id": "sarit_skanda",
+      "repo": "sarit/SARIT-corpus",
+      "commit": "1eac9ee0b055c8d11147edac4a75c76008ccc363",
+      "path": "skandapurana.xml",
+      "bytes": 1287827,
+      "git_blob_sha1": "5acfdae92c52d3efbb49059606b4d3109456b55f",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "SARIT; Peter Pasedach, P. C. Bisschop and Skandapurana Project, 2017",
+      "coverage": "Critical edition chapters 1–69, accepted readings only; not entire Skanda Purana.",
+      "url": "https://raw.githubusercontent.com/sarit/SARIT-corpus/1eac9ee0b055c8d11147edac4a75c76008ccc363/skandapurana.xml",
+      "rights_evidence": "https://github.com/sarit/SARIT-corpus/blob/1eac9ee0b055c8d11147edac4a75c76008ccc363/skandapurana.xml"
+    },
+    {
+      "id": "pargiter_markandeya",
+      "repo": "ilaydabdogan/ancient-wisdom-atlas",
+      "commit": "07b52ea814bd96b0d6322ec684eeb555fe9dd10f",
+      "path": "texts/public-domain/hindu/internet-archive/markandeya-purana-pargiter.md",
+      "bytes": 1463690,
+      "git_blob_sha1": "d2e92780c452c1b4cd794d24ed4bcd6af05c3c7a",
+      "license": "Public domain in US",
+      "license_url": "https://archive.org/about/terms.php",
+      "attribution": "F. Eden Pargiter, 1904, Asiatic Society of Bengal; Internet Archive DLI OCR; Ancient Wisdom Atlas normalized transcription",
+      "coverage": "Full historical English edition as supplied; OCR noise and edition numbering differences retained. Chapter XXXVII presence must be checked; not replacement Sanskrit text.",
+      "url": "https://raw.githubusercontent.com/ilaydabdogan/ancient-wisdom-atlas/07b52ea814bd96b0d6322ec684eeb555fe9dd10f/texts/public-domain/hindu/internet-archive/markandeya-purana-pargiter.md",
+      "rights_evidence": "https://github.com/ilaydabdogan/ancient-wisdom-atlas/blob/07b52ea814bd96b0d6322ec684eeb555fe9dd10f/texts/public-domain/hindu/internet-archive/markandeya-purana-pargiter.md"
+    }
+  ],
+  "production_ready": false,
+  "scope": "Additional source editions; preserve exact bytes, never automatically approve their contents."
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "status": "verified_held_archive",
+  "stage_complete": false,
+  "source_commit": "634c9994cf367fb05dde3251bf737b6b0363a7de",
+  "run_id": 47357573467,
+  "artifact_id": 15853143835,
+  "release_tag": "scripture-editions-held-634c9994cf367fb05dde3251bf737b6b0363a7de",
+  "files": 3,
+  "raw_bytes": 41344846,
+  "archive": {
+    "file": "historical-editions.zip",
+    "bytes": 7335647,
+    "sha256": "2d30d7fd31e4e02382b156a1574c5da2202bf1817b1fbbba62c39a2d37999c71"
+  },
+  "manifest": {
+    "file": "manifest.json",
+    "bytes": 3994,
+    "sha256": "7eb564628f2286fab0e3a51f09fd2b9561814147e29fd567488d987df5e977eb"
+  },
+  "backup": {
+    "provider": "existing private Google Drive",
+    "outer_artifact_bytes": 7339181,
+    "outer_artifact_sha256": "2b3bf0d653e2d7e9dd12ecaf0d0515bf983ac3600814442ec1c62877c89276e0",
+    "provider_metadata_verified": true
+  },
+  "structure": {
+    "sarit_mahabharata_verse_groups": 98575,
+    "sarit_skanda_chapters": 69,
+    "sarit_skanda_verse_groups": 3853,
+    "pargiter_chapter_37_marker_count": 1
+  },
+  "combined": {
+    "files": 7785,
+    "raw_bytes": 303654324
+  },
+  "verified": "2026-12-04"
+}
