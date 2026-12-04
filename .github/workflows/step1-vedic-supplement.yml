@@ -1,0 +1,40 @@
+name: Step 1 Vedic supplement (held)
+on:
+  push:
+    branches: [production/step1-vedic-supplement]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install ruff==0.11.13 mypy==1.16.1
+          python -m ruff check src/step1_vedic_supplement.py tests/test_step1_vedic_supplement.py
+          python -m mypy src/step1_vedic_supplement.py
+          python -m unittest discover -s tests -p 'test_step1_vedic_supplement.py' -v
+      - run: python -m src.step1_vedic_supplement acquire output/vedic
+      - name: Store and restore held cloud archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="scripture-vedic-held-${GITHUB_SHA}"
+          gh release create "$tag" output/vedic/vedic-supplement.zip output/vedic/manifest.json output/vedic/bundle.sha256 --draft --target "$GITHUB_SHA" --title "Held Vedic and Skanda source files" --notes "CC BY 4.0 DCS; no production approval or publishing."
+          mkdir -p output/vedic-restore
+          gh release download "$tag" --dir output/vedic-restore
+          (cd output/vedic-restore && sha256sum -c bundle.sha256)
+          python -m src.step1_vedic_supplement verify output/vedic-restore/vedic-supplement.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vedic-supplement-${{ github.sha }}
+          path: |
+            output/vedic/vedic-supplement.zip
+            output/vedic/manifest.json
+            output/vedic/bundle.sha256
+          retention-days: 30
