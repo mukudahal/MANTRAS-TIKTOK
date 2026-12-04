@@ -71,7 +71,7 @@
       "location": "crine-in/art-hinduism",
       "branch": "main",
       "license": "mixed",
-      "notes": "MIT tools, CC BY metadata, per-edition text licenses.",
+      "notes": "Mixed rights. Actual Rigveda edition LICENSE explicitly CC BY-NC-SA 4.0, unsuitable for unrestricted commercial use; keep excluded. Other editions require individual review.",
       "policy": "discovery_only"
     },
     {
@@ -80,8 +80,29 @@
       "location": "ambuda-org/dcs",
       "branch": "main",
       "license": "CC-BY-4.0",
-      "notes": "Linguistic corpus, attribute Oliver Hellwig; verify exact text editions.",
-      "policy": "discovery_only"
+      "notes": "Repository README explicitly licenses DCS parse data CC BY 4.0. Three pinned relevant files selected for held reference acquisition; other literary files outside initial scope. This tokenized corpus is not a verified chanting text.",
+      "policy": "held_dcs_download",
+      "commit": "7622c22f9c5fb1bf183af58951e96d7043edd699",
+      "rights_evidence": "https://github.com/ambuda-org/dcs/blob/7622c22f9c5fb1bf183af58951e96d7043edd699/README.md",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "edition": "Oliver Hellwig, Digital Corpus of Sanskrit (2010–2021), Ambuda corrected parse data",
+      "files": [
+        {
+          "path": "ramayanam.txt",
+          "size": 7414730,
+          "git_blob_sha1": "25f575a0abb8efae99633c7f5ccd520a06139830"
+        },
+        {
+          "path": "mahabharatam.txt",
+          "size": 30953439,
+          "git_blob_sha1": "c1f5f65a04a649aa09f81315ebc6398c2ed81d9e"
+        },
+        {
+          "path": "mukundamala.txt",
+          "size": 26043,
+          "git_blob_sha1": "cdef8b6d7aa4e212283a2c3916a5bb3ad018b7b4"
+        }
+      ]
     },
     {
       "id": "open_scripture_catalog",

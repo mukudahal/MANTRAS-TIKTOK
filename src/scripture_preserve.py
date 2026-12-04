@@ -7,19 +7,21 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
-from hashlib import sha256
+from hashlib import sha1, sha256
 import json
 from pathlib import Path
 import re
 import time
 from typing import Any
 from urllib.error import URLError
+from urllib.request import Request, urlopen
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from .source_discovery import fetch
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_TOTAL = 100 * 1024 * 1024
+MAX_FILE = 40 * 1024 * 1024
 ID = re.compile(r"[a-z0-9_]+")
 START = re.compile(r"\*\*\*\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK", re.I)
 END = re.compile(r"\*\*\*\s*END OF (?:THE|THIS) PROJECT GUTENBERG EBOOK", re.I)
@@ -72,6 +74,39 @@ def retrieve(source: dict[str, Any], out: Path) -> dict[str, Any]:
             "production_ready": False}
 
 
+def validate_dcs(raw: bytes) -> None:
+    text = raw.decode("utf-8")
+    if not text.startswith("# id = ") or "\t" not in text or len(raw) < 1000:
+        raise ValueError("Unexpected DCS parse data")
+
+
+def retrieve_dcs(source: dict[str, Any], entry: dict[str, Any], out: Path) -> dict[str, Any]:
+    if (source["location"] != "ambuda-org/dcs" or source["license"] != "CC-BY-4.0"
+            or not re.fullmatch(r"[0-9a-f]{40}", source["commit"])
+            or not re.fullmatch(r"[a-z]+\.txt", entry["path"])
+            or not 0 < entry["size"] <= MAX_FILE):
+        raise ValueError("Invalid DCS pin or rights")
+    url = f"https://raw.githubusercontent.com/ambuda-org/dcs/{source['commit']}/{entry['path']}"
+    with urlopen(Request(url, headers={"User-Agent": "MANTRAS-TIKTOK-source-preserve"}), timeout=90) as response:
+        if response.geturl() != url:
+            raise ValueError("Unexpected DCS redirect")
+        raw = response.read(entry["size"] + 1)
+    blob = sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
+    if len(raw) != entry["size"] or blob != entry["git_blob_sha1"]:
+        raise ValueError("Pinned DCS source blob mismatch")
+    validate_dcs(raw)
+    key = "ambuda_dcs_" + Path(entry["path"]).stem
+    path = out / f"{key}.txt"
+    path.write_bytes(raw)
+    return {"source_id": key, "file": path.name, "url": url,
+            "source_url": "https://github.com/ambuda-org/dcs", "license": source["license"],
+            "license_url": source["license_url"], "rights_evidence": source["rights_evidence"],
+            "edition": source["edition"], "coverage": "Pinned complete parse file; textual completeness unverified",
+            "retrieved_at": datetime.now(timezone.utc).isoformat(), "sha256": digest(raw),
+            "bytes": len(raw), "git_blob_sha1": blob, "format": "dcs_parse",
+            "status": "held_reference", "production_ready": False}
+
+
 def verify(bundle: Path) -> dict[str, Any]:
     with ZipFile(bundle) as z:
         names = z.namelist()
@@ -87,12 +122,17 @@ def verify(bundle: Path) -> dict[str, Any]:
             if not ID.fullmatch(key) or name != f"{key}.txt" or name in expected:
                 raise ValueError("Invalid or duplicate file name")
             expected.add(name)
-            if z.getinfo(name).file_size != row["bytes"] or row["bytes"] > 20 * 1024 * 1024:
+            if z.getinfo(name).file_size != row["bytes"] or row["bytes"] > MAX_FILE:
                 raise ValueError("Unexpected file size")
             raw = z.read(name)
             if digest(raw) != row["sha256"]:
                 raise ValueError("Checksum mismatch")
-            validate_text(raw)
+            if row.get("format") == "dcs_parse":
+                validate_dcs(raw)
+                if sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest() != row["git_blob_sha1"]:
+                    raise ValueError("Git blob mismatch")
+            else:
+                validate_text(raw)
             total += len(raw)
             if total > MAX_TOTAL:
                 raise ValueError("Total size limit exceeded")
@@ -107,6 +147,18 @@ def acquire(out: Path) -> dict[str, Any]:
     files: list[dict[str, Any]] = []
     blocked: list[dict[str, Any]] = []
     for source in manifest["sources"]:
+        if source["policy"] == "held_dcs_download":
+            for entry in source["files"]:
+                try:
+                    row = retrieve_dcs(source, entry, out)
+                    if sum(r["bytes"] for r in files) + row["bytes"] > MAX_TOTAL:
+                        (out / row["file"]).unlink()
+                        raise ValueError("Total storage bound")
+                    files.append(row)
+                except (URLError, TimeoutError, ValueError, OSError) as exc:
+                    blocked.append({"source_id": source["id"], "file": entry["path"],
+                                    "reason": str(exc), "status": "download_failed"})
+            continue
         if source["policy"] != "held_reference_download":
             blocked.append({"source_id": source["id"], "reason": source["notes"],
                             "status": "blocked_from_import"})

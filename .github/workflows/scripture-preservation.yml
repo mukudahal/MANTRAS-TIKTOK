@@ -10,7 +10,7 @@ on:
       - '.github/workflows/scripture-preservation.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: scripture-preservation-${{ github.ref }}
   cancel-in-progress: false
@@ -28,6 +28,11 @@ jobs:
           python -m compileall -q src/scripture_preserve.py src/source_discovery.py
           python -m unittest discover -s tests -p 'test_scripture_preserve.py' -v
           python -m unittest discover -s tests -p 'test_source_discovery.py' -v
+      - name: Lint and type check preservation module
+        run: |
+          python -m pip install ruff==0.11.13 mypy==1.16.1
+          python -m ruff check src/scripture_preserve.py src/source_discovery.py tests/test_scripture_preserve.py
+          python -m mypy --follow-imports=silent src/scripture_preserve.py
       - name: Download real ebook files and verify archive offline
         run: python -m src.scripture_preserve acquire output/step1
       - name: Reopen saved archive independently
@@ -36,6 +41,17 @@ jobs:
           sha256sum -c bundle.sha256
           cd ../..
           python -m src.scripture_preserve verify output/step1/scripture-reference.zip
+      - name: Preserve verified reference bundle in an unpublished draft release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/production/free-scripture-discovery' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="scripture-held-${GITHUB_SHA}"
+          gh release create "$tag" output/step1/scripture-reference.zip output/step1/manifest.json output/step1/bundle.sha256 --draft --target "$GITHUB_SHA" --title "Held scripture references $GITHUB_SHA" --notes "Unpublished reference storage only. Not production-approved; no social publication."
+          mkdir -p output/step1-restore
+          gh release download "$tag" --dir output/step1-restore
+          (cd output/step1-restore && sha256sum -c bundle.sha256)
+          python -m src.scripture_preserve verify output/step1-restore/scripture-reference.zip
       - name: Retain verification evidence (temporary, not durable storage)
         if: always()
         uses: actions/upload-artifact@v4
