@@ -89,8 +89,10 @@ def restore_parts(parts: Path, output: Path) -> None:
     report = json.loads((parts / "parts.json").read_text(encoding="utf-8"))
     if report["archive"] != idx["archive"] or len(report["parts"]) != 2:
         raise ValueError("Split manifest mismatch")
+    created = False
     try:
         with output.open("xb") as f:
+            created = True
             for n, row in enumerate(report["parts"], 1):
                 if row["file"] != f"historical-scans.part{n:02d}":
                     raise ValueError("Incorrect part order")
@@ -99,8 +101,8 @@ def restore_parts(parts: Path, output: Path) -> None:
                 f.write(path.read_bytes())
         verify_pin(output, idx["archive"])
     except Exception:
-        if output.exists():
-            output.unlink()
+        if created:
+            output.unlink(missing_ok=True)
         raise
 
 

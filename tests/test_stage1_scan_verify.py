@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from src.stage1_scan_verify import digest, verify_pin, INDEX
+from src.stage1_scan_verify import digest, verify_pin, INDEX, restore_parts
 
 
 class ScanVerifyTests(unittest.TestCase):
@@ -22,3 +22,14 @@ class ScanVerifyTests(unittest.TestCase):
             p.write_bytes(b"fail")
             with self.assertRaises(ValueError):
                 verify_pin(p, row)
+
+    def test_restore_never_removes_existing_file(self):
+        idx = json.loads(INDEX.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "parts.json").write_text(json.dumps({"archive": idx["archive"], "parts": [{}, {}]}))
+            out = root / "existing.zip"
+            out.write_bytes(b"keep")
+            with self.assertRaises(FileExistsError):
+                restore_parts(root, out)
+            self.assertEqual(out.read_bytes(), b"keep")
