@@ -65,3 +65,37 @@ These samples are voice evaluation material, not finished video audio.
 
 Checkpoint 5 remains the next checkpoint after this work. Uncalibrated ASR or a
 speaker similarity score alone must never activate a master or resume publishing.
+
+
+## Complete episode evaluation (held)
+
+The separate full-episode entry point compiles the existing cited screenplay
+rather than taking only its first beat. For Nachiketa episode 1 it requests
+all three scenes (36, 28 and 36 seconds); episode 2 includes its seven-second
+recap and all three remaining scenes. The voice runtime remains the pinned
+private owner-conditioned model, with no generic fallback or new provider.
+
+Run only in the qualified private cloud environment with the restored
+reference/profile and verified model snapshot:
+
+```bash
+python -m scripts.generate_held_owner_episode \
+  --root /private/path/candidates --model-root /private/path/verified-runtime \
+  --episode 1
+```
+
+The script creates a new private episode directory and refuses to overwrite
+it. It preserves the cited scene text, rejects silent/nonfinite/clipped or
+over-budget waveforms, concatenates the speech in source order without
+retiming or truncation, and measures the final WAV/MP3 against the episode
+budget. The report records measured sample boundaries and file hashes, not
+verified spoken-word timestamps. Those boundaries are contiguous narration
+positions, not the planned animation timeline. A failed attempt leaves its
+private directory for inspection; no automatic retry or publish is performed.
+
+This path still uses embedding-only conditioning. Exact owner reference
+transcripts, independent pronunciation, identity, naturalness and actual
+spoken coverage remain unverified. No full-episode generation result is
+asserted by the implementation or its synthetic regression tests. Do not
+activate either master or advance the production acceptance gate solely
+because the software checks pass.
