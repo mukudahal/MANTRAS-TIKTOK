@@ -99,3 +99,43 @@ spoken coverage remain unverified. No full-episode generation result is
 asserted by the implementation or its synthetic regression tests. Do not
 activate either master or advance the production acceptance gate solely
 because the software checks pass.
+
+
+## Private reference transcription and conditioning comparison (held)
+
+The next checkpoint 4 tool recognizes each exact private candidate WAV using
+the pinned Sanskrit Su-śrotā model or the pinned NepTrans and Whisper-medium
+Nepali models. Public model assets are resolved before private inference;
+recognition uses local snapshots and the existing Python socket guard.
+This is not OS network isolation. The tool records reference and model hashes,
+raw hypotheses and provisional confidence evidence inside a new private
+directory. Nepali requires exact NFC/whitespace agreement between the two
+recognizers and provisional confidence checks. Sanskrit has only one
+recognizer in this trial. Neither agreement nor a single hypothesis establishes
+an exact reference transcript, chanting or naturalness. Previous human-control
+calibration showed substantial recognizer error.
+
+On the qualified private cloud worker, install the existing screened ASR
+dependencies if absent (onnxruntime 1.23.2 and faster-whisper 1.2.1; check
+compatibility with the private runtime lock before running). Use separate
+language invocations:
+
+```bash
+python -m scripts.prepare_held_reference_transcripts \
+  --root /private/path/candidates --language sanskrit \
+  --model-root /private/path/verified-runtime
+python -m scripts.prepare_held_reference_transcripts \
+  --root /private/path/candidates --language nepali \
+  --model-root /private/path/verified-runtime
+```
+
+Omit --model-root to run recognition only. With that argument, a usable
+tentative hypothesis triggers a same-text, same-reference, same-seed
+embedding-only versus transcript-conditioned comparison. Both outputs remain
+HELD. Missing or disagreeing hypotheses stop comparison; no invented
+reference text or generic voice is substituted. New files are private; an
+existing output directory is never overwritten. Inspect a partial attempt
+before any retry. No public runner, profile activation, publishing or spending
+is authorized by this code. Real recognition and synthesis have not yet been
+executed for these owner clips by this change. Validate with calibrated
+independent evidence before marking the checkpoint complete.
