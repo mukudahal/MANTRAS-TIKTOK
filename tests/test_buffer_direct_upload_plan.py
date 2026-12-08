@@ -18,7 +18,7 @@ class BufferDirectUploadPlanTests(unittest.TestCase):
         tz = ZoneInfo("Asia/Kathmandu")
         when = datetime(2027, 1, 1, 6, tzinfo=tz)
         now = datetime(2026, 12, 31, 0, tzinfo=timezone.utc)
-        payload = scheduled_input(EXPECTED_CHANNEL_ID, "asset123", "नेपाली अर्थ", when, now)
+        payload = scheduled_input(EXPECTED_CHANNEL_ID, "asset123", "गायत्री मन्त्रको सरल नेपाली अर्थ। ऋग्वेद ३.६२.१०\n#गायत्रीमन्त्र #संस्कृत #NepaliBhakti", when, now)
         self.assertEqual(payload["dueAt"], "2027-01-01T00:15:00Z")
         self.assertEqual(payload["assets"], [{"video": {"id": "asset123"}}])
         self.assertEqual(payload["schedulingType"], "automatic")

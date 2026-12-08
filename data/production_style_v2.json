@@ -43,5 +43,19 @@
   "release": {
     "enabled": false,
     "reason": "Validated owner voice, locked original character assets, full 3D production renderer, independent media/content review, numbering reconciliation and Buffer delivery remain outstanding."
+  },
+  "social_caption": {
+    "required": true,
+    "language": "nepali",
+    "source_reference_required": true,
+    "style": "Natural, topic-specific opening, concise faithful meaning, gentle CTA; no unsupported benefits or keyword stuffing",
+    "hashtags": {
+      "min": 3,
+      "max": 6,
+      "unique": true,
+      "topic_relevant": true
+    },
+    "placement": "Buffer post description only; no burned-in text",
+    "ai_disclosure": "Mark AI-generated media using supported platform metadata"
   }
 }

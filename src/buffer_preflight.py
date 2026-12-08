@@ -9,7 +9,7 @@ from urllib import error, request
 
 
 ENDPOINT = "https://api.buffer.com"
-EXPECTED_CHANNEL_ID = "6b10de418541f09ecb28be3c"
+EXPECTED_CHANNEL_ID = "6b17e34b5ead0a865d5742d7"
 EXPECTED_HANDLE = "mukundapdahal"
 
 
