@@ -13,7 +13,10 @@ class ProductionStyleTests(unittest.TestCase):
         p = json.loads((ROOT / "data/production_style_v2.json").read_text())
         self.assertEqual(p["first_post_number"], 1)
         self.assertFalse(p["release"]["enabled"])
-        self.assertTrue(p["voice"]["owner_only"])
+        self.assertFalse(p["voice"]["owner_only"])
+        self.assertFalse(p["voice"]["english"])
+        self.assertTrue(p["release"]["owner_authorized_auto_publish"])
+        self.assertEqual((p["video"]["width"], p["video"]["height"]), (2160, 3840))
         for key in ("subtitles", "footer", "narration_panels", "still_image_fallback"):
             self.assertIs(p["video"][key], False)
         self.assertEqual(p["schedule"]["morning"], "06:00")

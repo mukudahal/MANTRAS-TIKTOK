@@ -2,7 +2,7 @@
 
 The owner supplied new Sanskrit and Nepali reference recordings on December 8.
 English is reserved for a separate future project and is excluded here.
-Owner-only voice cloning supersedes the intervening Edge TTS suggestion.
+Owner's latest instructions permit existing matched recordings, validated private cloning and zero-cost fallback. Edge Sagar is a Nepali candidate, not an owner clone. Sanskrit still requires source-matched speech and pronunciation validation.
 Keep all recordings, reference profiles, embeddings, model state and held outputs
 outside Git, on a private worker. No public CI audio artifacts.
 
@@ -27,7 +27,7 @@ resolve its model download host. No fresh synthesis or final MP4 is asserted.
 3. Produce original cinematic 3D animated shots matching VISUAL_STYLE_LOCK.md:
    sage at dawn, source-appropriate Savitr symbolism, expressive explanation,
    closing devotional reflection. AI-created concept art must not be mistaken
-   for animated footage. Render native vertical 1080x1920 at 30fps; align the
+   for animated footage. Render native vertical 2160x3840 at 30fps; align the
    complete visual duration to accepted audio, without truncating the chant.
 4. Assemble the full video:
 
@@ -42,3 +42,6 @@ resolve its model download host. No fresh synthesis or final MP4 is asserted.
    resume the retired slideshow or direct platform routes.
 
 No new spending, no published posts, no changes to unrelated repositories.
+
+## Actual Edge candidate execution
+The read-only Post 001 actual Edge Nepali synthesis workflow runs the actual source-specific narration on a public standard GitHub runner with three bounded retries. Only technical report metadata is retained; no private reference recording is transferred. No release verdict is implied by a successful synthesis. The Edge service requires network connectivity and permitted public usage must be established; it does not provide a Sanskrit chant verification guarantee.

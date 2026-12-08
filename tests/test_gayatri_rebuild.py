@@ -18,7 +18,7 @@ class GayatriRebuildTests(unittest.TestCase):
         self.assertFalse(plan["voice"]["approved"])
         for key in ("subtitles", "burned_in_narration", "footer"):
             self.assertFalse(plan["visual"][key])
-        self.assertEqual(plan["visual"]["format"], [1080, 1920, 30])
+        self.assertEqual(plan["visual"]["format"], [2160, 3840, 30])
 
     def test_historical_entrypoint_fails_before_rendering(self):
         tree = ast.parse((ROOT / "src/cinematic_pilot.py").read_text())

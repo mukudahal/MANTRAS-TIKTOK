@@ -34,8 +34,8 @@ def validate_inputs(visual, audio, slot):
     if len(aus) != 1 or aus[0]["codec_type"] != "audio":
         raise ValueError("Soundtrack must have exactly one audio stream")
     s = vs[0]
-    if (s["width"], s["height"]) != (1080, 1920) or Fraction(s["avg_frame_rate"]) != 30 or Fraction(s["r_frame_rate"]) != 30:
-        raise ValueError("Animation must be native 1080x1920 at 30 fps")
+    if (s["width"], s["height"]) != (2160, 3840) or Fraction(s["avg_frame_rate"]) != 30 or Fraction(s["r_frame_rate"]) != 30:
+        raise ValueError("Animation must be native 2160x3840 at 30 fps")
     vd, ad = float(v["format"]["duration"]), float(a["format"]["duration"])
     lo, hi = (30, 60) if slot == "morning" else (60, 180)
     if not lo <= ad <= hi or not lo <= vd <= hi:
@@ -64,7 +64,7 @@ def assemble(visual, audio, output, slot):
         m = probe(temp)
         streams = m["streams"]
         if (len(streams) != 2 or streams[0]["codec_name"] != "h264" or streams[1]["codec_name"] != "aac"
-                or (streams[0]["width"], streams[0]["height"]) != (1080, 1920)
+                or (streams[0]["width"], streams[0]["height"]) != (2160, 3840)
                 or Fraction(streams[0]["avg_frame_rate"]) != 30
                 or abs(float(m["format"]["duration"])-duration) > .1):
             raise ValueError("Final media check failed")
@@ -72,7 +72,7 @@ def assemble(visual, audio, output, slot):
             raise ValueError("Inputs changed during assembly")
         result = {"status": "HELD", **hashes, "output_sha256": sha(temp),
                   "duration_seconds": float(m["format"]["duration"]),
-                  "width": 1080, "height": 1920, "fps": 30,
+                  "width": 2160, "height": 3840, "fps": 30,
                   "subtitle_streams": 0, "burned_in_text_reviewed": False,
                   "actual_character_motion_reviewed": False,
                   "scripture_and_voice_reviewed": False, "release_approved": False,

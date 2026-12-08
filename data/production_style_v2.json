@@ -26,8 +26,8 @@
     ]
   },
   "video": {
-    "width": 1080,
-    "height": 1920,
+    "width": 2160,
+    "height": 3840,
     "fps": 30,
     "style": "locked cinematic stylized-realistic 3D",
     "subtitles": false,
@@ -36,13 +36,18 @@
     "still_image_fallback": false
   },
   "voice": {
-    "owner_only": true,
+    "owner_only": false,
     "sanskrit": "MANTRAS_SANSKRIT_MASTER",
-    "nepali": "MANTRAS_NEPALI_MASTER"
+    "nepali": "MANTRAS_NEPALI_MASTER",
+    "preferred": "validated_private_owner_clone_or_matching_original_recording",
+    "nepali_fallback": "edge_tts_ne-NP-SagarNeural_after_accuracy_and_usage_rights_checks",
+    "sanskrit_fallback": "verified_source_matched_recording_or_validated_zero_cost_sanskrit_model",
+    "english": false
   },
   "release": {
     "enabled": false,
-    "reason": "Validated owner voice, locked original character assets, full 3D production renderer, independent media/content review, numbering reconciliation and Buffer delivery remain outstanding."
+    "reason": "Owner authorizes automatic posting after successful validation; no validated complete production video, Sanskrit audio, approved 4K animation assets or live upload adapter available yet.",
+    "owner_authorized_auto_publish": true
   },
   "social_caption": {
     "required": true,

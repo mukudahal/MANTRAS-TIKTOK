@@ -13,7 +13,7 @@
   "nepali_narration": "ऋग्वेदको तेस्रो मण्डलको यो सावित्री ऋचा गायत्री मन्त्रका नामले प्रसिद्ध छ। यसको भावार्थ हो—हामी सविता देवताको वरण गर्न योग्य दिव्य तेजको ध्यान गर्छौँ। उहाँले हाम्रो बुद्धिलाई सत्मार्गतर्फ प्रेरित गरून्। यसको व्यावहारिक सन्देश हो, कुनै निर्णय गर्नुअघि विवेकले सोचौँ र सत्य तथा असल कर्मलाई रोजौँ।",
   "context_note": "Traditionally attributed to Vishvamitra; addressed to Savitr. No historical dialogue or listener is established by the verse. Depiction of an elder sage is illustrative.",
   "voice": {
-    "policy": "owner_only",
+    "policy": "prefer_owner_allow_verified_zero_cost_fallback",
     "sanskrit": "MANTRAS_SANSKRIT_MASTER",
     "nepali": "MANTRAS_NEPALI_MASTER",
     "approved": false
@@ -26,8 +26,8 @@
     "character_asset": "approved elder sage asset required; do not silently substitute",
     "motion": "articulated character and environment motion; no still-image zoom fallback",
     "format": [
-      1080,
-      1920,
+      2160,
+      3840,
       30
     ]
   },

@@ -22,7 +22,7 @@ class Post001PipelineTests(unittest.TestCase):
             planned_text(plan, catalog)
 
     def media(self, fps="30/1", duration="45"):
-        return {"streams": [{"codec_type": "video", "width": 1080, "height": 1920,
+        return {"streams": [{"codec_type": "video", "width": 2160, "height": 3840,
                              "avg_frame_rate": fps, "r_frame_rate": fps}],
                 "format": {"duration": duration}}
 
