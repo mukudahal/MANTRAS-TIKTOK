@@ -20,6 +20,10 @@ YouTube and Dark Human Psyche separate. No additional spending authorized.
 | Originality | No repeated shlokas, stories or substantially identical videos; reusable characters and owner voice permitted |
 | Cost | $0 additional target; sustainable capacity must be measured, not assumed |
 
+## Owner-approved permanent replacement — December 8
+
+All new posts beginning with #001 follow `data/production_style_v2.json`; no still-image slide shows, subtitles, footer or narration panels. Reuse only locked approved character assets and validated owner voice. Morning and evening timing is unchanged. Retired render/publish entrypoints fail closed; old media and source archives remain audit evidence only. The initial Gayatri plan is held; no completed video or Buffer delivery has been demonstrated.
+
 ## Current verified status — December 3, 2026
 
 - PR #18 merged as 9dd1b95790c1f2b1a8fe48d8336122fc774d7c77: owner-only narration safeguards, corrected legacy schedule and consolidated roadmap.

@@ -1,0 +1,47 @@
+{
+  "version": "cinematic-3d-v2",
+  "scope": "all future morning and evening MANTRAS-TIKTOK posts",
+  "first_post_number": 1,
+  "numbering": "shared sequence; allocate once with durable reservation, reconcile against Buffer before publishing, never reset prior history",
+  "first_post": {
+    "number": 1,
+    "content_id": "rigveda_3_62_10",
+    "plan": "data/gayatri_rebuild_plan.json",
+    "status": "held"
+  },
+  "schedule": {
+    "timezone": "Asia/Kathmandu",
+    "morning": "06:00",
+    "evening": "19:00"
+  },
+  "destination": "TikTok via Buffer only",
+  "durations_seconds": {
+    "morning": [
+      30,
+      60
+    ],
+    "evening": [
+      60,
+      180
+    ]
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "style": "locked cinematic stylized-realistic 3D",
+    "subtitles": false,
+    "footer": false,
+    "narration_panels": false,
+    "still_image_fallback": false
+  },
+  "voice": {
+    "owner_only": true,
+    "sanskrit": "MANTRAS_SANSKRIT_MASTER",
+    "nepali": "MANTRAS_NEPALI_MASTER"
+  },
+  "release": {
+    "enabled": false,
+    "reason": "Validated owner voice, locked original character assets, full 3D production renderer, independent media/content review, numbering reconciliation and Buffer delivery remain outstanding."
+  }
+}

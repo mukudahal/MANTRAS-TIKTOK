@@ -1,88 +1,10 @@
-name: MANTRAS - Nepal Morning and Evening
+name: Legacy mantra preflight only - no rendering
 on:
-  # LEGACY — manual preview only. Daily scheduling moved to dual-daily-publish.yml.
-  # Keeping this workflow scheduled would create two concurrent production paths.
   workflow_dispatch:
-    inputs:
-      mode:
-        description: 'Run preflight or create a licensed-media preview (no publishing)'
-        type: choice
-        options:
-          - preflight
-          - preview
-        default: preflight
-      mantra_id:
-        description: 'Verified mantra ID for preview'
-        required: false
-        type: string
 permissions:
-  contents: write
-concurrency:
-  group: mantras-production-ledger
-  cancel-in-progress: false
+  contents: read
 jobs:
-  produce:
+  preflight:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
-    env:
-      ENABLE_AUTOMATION: ${{ vars.ENABLE_AUTOMATION || 'false' }}
-      EDGE_VOICE_USE_APPROVED: ${{ vars.EDGE_VOICE_USE_APPROVED || 'false' }}
-      ENABLE_TIKTOK_PUBLISH: 'false'
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-          cache: pip
-      - run: pip install -r requirements.txt
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core
-      - name: Prepare output directory
-        run: mkdir -p output
-      - name: Manual preflight or preview
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          MANTRA_ID: ${{ inputs.mantra_id }}
-          RUN_MODE: ${{ inputs.mode }}
-          ENABLE_TTS_TEST: 'true'
-        run: |
-          if [ "$RUN_MODE" = "preview" ]; then
-            if [ -n "$MANTRA_ID" ]; then
-              python -m src.main --mode preview --mantra-id "$MANTRA_ID"
-            else
-              python -m src.main --mode preview
-            fi
-          else
-            python -m src.main --mode preflight
-          fi
-      - name: Scheduled morning or evening
-        if: github.event_name == 'schedule'
-        env:
-          CRON_SCHEDULE: ${{ github.event.schedule }}
-        run: |
-          if [ "$CRON_SCHEDULE" = "0 6 * * *" ]; then
-            python -m src.main --mode scheduled --slot morning
-          elif [ "$CRON_SCHEDULE" = "0 19 * * *" ]; then
-            python -m src.main --mode scheduled --slot evening
-          else
-            echo "Unknown schedule: refusing production"
-            exit 1
-          fi
-      - name: Save finished private preview in a draft GitHub Release
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          shopt -s nullglob
-          videos=(output/*.mp4)
-          if (("${#videos[@]}" == 0)); then
-            echo "No finished video to preserve."
-            exit 0
-          fi
-          tag="mantra-preview-${GITHUB_RUN_ID}"
-          files=(output/*.mp4 output/*.json)
-          gh release create "$tag" "${files[@]}" --draft \
-            --title "MANTRAS-TIKTOK private preview run ${GITHUB_RUN_ID}" \
-            --notes "NOT posted to TikTok. Review narration and Sanskrit text before approval."
+      - run: echo 'Legacy slideshow preview retired. All future posts require cinematic 3D v2.'
