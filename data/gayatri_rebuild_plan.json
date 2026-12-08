@@ -1,0 +1,58 @@
+{
+  "id": "rigveda_3_62_10",
+  "status": "held_pending_source_audio_and_visual_review",
+  "reference": "ऋग्वेद ३.६२.१०",
+  "sanskrit": "तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात् ॥",
+  "traditional_invocation": "ॐ भूर्भुवः स्वः",
+  "invocation_note": "Traditional liturgical prefix, not part of Rigveda 3.62.10; choose and verify recitation tradition before recording.",
+  "iast": "tat savitur vareṇyaṃ bhargo devasya dhīmahi | dhiyo yo naḥ pracodayāt ||",
+  "sources": [
+    "https://lrc.la.utexas.edu/books/rigveda/RV03",
+    "https://www.wisdomlib.org/hinduism/book/rig-veda-english-translation/d/doc832206.html"
+  ],
+  "nepali_narration": "ऋग्वेदको तेस्रो मण्डलको यो सावित्री ऋचा गायत्री मन्त्रका नामले प्रसिद्ध छ। यसको भावार्थ हो—हामी सविता देवताको वरण गर्न योग्य दिव्य तेजको ध्यान गर्छौँ। उहाँले हाम्रो बुद्धिलाई सत्मार्गतर्फ प्रेरित गरून्। यसको व्यावहारिक सन्देश हो, कुनै निर्णय गर्नुअघि विवेकले सोचौँ र सत्य तथा असल कर्मलाई रोजौँ।",
+  "context_note": "Traditionally attributed to Vishvamitra; addressed to Savitr. No historical dialogue or listener is established by the verse. Depiction of an elder sage is illustrative.",
+  "voice": {
+    "policy": "owner_only",
+    "sanskrit": "MANTRAS_SANSKRIT_MASTER",
+    "nepali": "MANTRAS_NEPALI_MASTER",
+    "approved": false
+  },
+  "visual": {
+    "style": "docs/VISUAL_STYLE_LOCK.md",
+    "subtitles": false,
+    "burned_in_narration": false,
+    "footer": false,
+    "character_asset": "approved elder sage asset required; do not silently substitute",
+    "motion": "articulated character and environment motion; no still-image zoom fallback",
+    "format": [
+      1080,
+      1920,
+      30
+    ]
+  },
+  "shots": [
+    {
+      "id": "dawn",
+      "seconds": 5,
+      "action": "Elder sage seated at forest ashram at dawn, incense and foliage move; camera establishes setting."
+    },
+    {
+      "id": "chant",
+      "seconds": 15,
+      "action": "Sage breathes naturally, mouth and facial rig aligned to verified owner chant; hands settle, subtle cloth motion."
+    },
+    {
+      "id": "meaning",
+      "seconds": 20,
+      "action": "Warm sunrise illuminates sage and forest; change camera angle, expressive gaze and gestures synchronized to Nepali owner narration."
+    },
+    {
+      "id": "reflection",
+      "seconds": 10,
+      "action": "Sage rises or turns toward sun, restrained natural gesture, finish with quiet dawn; no text panels."
+    }
+  ],
+  "timing_note": "Provisional 50-second storyboard. Recompute from accepted owner audio; never truncate or time-stretch sacred chant.",
+  "production_ready": false
+}
