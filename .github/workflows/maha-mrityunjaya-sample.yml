@@ -1,54 +1,10 @@
-name: Original Maha Mrityunjaya - Human Chant TikTok Sample
+name: Retired Maha original photo sample - no video generation
 on:
-  push:
-    paths:
-      - '.github/workflows/maha-mrityunjaya-sample.yml'
-      - 'src/cinematic_pilot.py'
-      - 'src/maha_original.py'
   workflow_dispatch:
 permissions:
-  contents: write
-concurrency:
-  group: original-maha-mrityunjaya-sample
-  cancel-in-progress: false
+  contents: read
 jobs:
-  render:
+  retired:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install speech and video tools
-        run: |
-          python -m pip install -r requirements.txt numpy
-          sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg fonts-noto-core
-      - name: Retrieve licensed independent human recital
-        run: |
-          mkdir -p assets/chanting
-          if [ ! -s assets/chanting/mahamrityunjaya_human.ogg ]; then
-            curl -fsSL --connect-timeout 10 --max-time 50 --retry 1 \
-              --user-agent 'MANTRAS-TIKTOK/1.0 (independent audio source; review only)' \
-              'https://upload.wikimedia.org/wikipedia/commons/4/45/Mrityunjaya.ogg' \
-              -o assets/chanting/mahamrityunjaya_human.ogg || {
-                echo 'Original human recital download unavailable (possibly Wikimedia rate limit).'
-                echo 'See docs/MAHA_REFERENCE.md for how to upload an independently licensed recital.'
-                exit 1
-              }
-          fi
-          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 assets/chanting/mahamrityunjaya_human.ogg
-      - name: Render Maha Mrityunjaya Sanskrit then Nepali meaning
-        run: python -m src.maha_original
-      - name: Save finished MP4 to private repository
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add samples/Maha_Mrityunjaya_TikTok_Sample.mp4 samples/Maha_Mrityunjaya_TikTok_Sample.json
-          if ! git diff --cached --quiet; then
-            git commit -m 'Add ORIGINAL Maha Mrityunjaya video for private review - NOT posted'
-            git push origin HEAD:main
-          fi
+      - run: echo 'Retired. Cinematic 3D v2 is required; no video or upload produced.'

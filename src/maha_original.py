@@ -7,6 +7,8 @@ from pathlib import Path
 from . import cinematic_pilot as base
 
 def main():
+    from .production_style import reject_legacy
+    reject_legacy("legacy Maha photograph preview")
     base.OUT = base.ROOT / "samples" / "Maha_Mrityunjaya_TikTok_Sample.mp4"
     base.CURRENT_MANTRA = {
         "title": "महामृत्युञ्जय मन्त्र",

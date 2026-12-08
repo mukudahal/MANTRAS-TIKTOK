@@ -81,6 +81,8 @@ def approved_catalog_item(item: dict, root: Path = ROOT) -> dict:
 
 def render_item(item: dict, output: Path, root: Path = ROOT) -> dict:
     """Production-video gate, no upload, and no new TTS provider expenses."""
+    from .production_style import reject_legacy
+    reject_legacy("legacy image-based production")
     from . import maha_v4_video as engine
     approved = approved_catalog_item(item, root)
     normalized = approved["mantra"]

@@ -38,7 +38,7 @@ PHOTOS = [
 CURRENT_MANTRA = {
     "title": "गायत्री मन्त्र",
     "reference": "ऋग्वेद ३.६२.१०",
-    "sanskrit": "तत्सवितुर्वरेण्यं । भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात् ॥",
+    "sanskrit": "तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात् ॥",
 }
 MANTRA = CURRENT_MANTRA["sanskrit"]
 EXPLANATION = [
@@ -78,6 +78,8 @@ def fetch_photos(tmp):
     return paths
 
 async def synthesize(text, path, voice, rate="-8%", pitch="-2Hz"):
+    from .owner_voice_policy import block_unverified_voice
+    block_unverified_voice("historical cinematic sample Edge TTS")
     await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(path))
     if not path.exists() or path.stat().st_size < 3000:
         raise RuntimeError(f"No generated voice from {voice}")
@@ -250,6 +252,11 @@ def chant_source_label(timings):
     return "Human licensed chant" if CHANT_ASSET.exists() else "Neural Sanskrit reading (NOT production-ready)"
 
 def main():
+    raise RuntimeError(
+        "Retired historical photo slideshow: violates the approved 3D visual lock "
+        "and no-subtitle requirement. Use a validated owner-voice 3D pipeline; "
+        "never regenerate or publish this sample as a final video."
+    )
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="premium_mantra_") as td:
         t = Path(td)

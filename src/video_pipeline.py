@@ -129,6 +129,8 @@ def make_clip(still: Path, seconds: float, dest: Path, cfg: Config):
 
 def render(mantra: dict, out: Path, cfg: Config = Config()):
     """Creates video + metadata without uploading or automatically publishing."""
+    from .production_style import reject_legacy
+    reject_legacy("legacy still-image preview")
     chant, bg, music = media_for_mantra(mantra)
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)

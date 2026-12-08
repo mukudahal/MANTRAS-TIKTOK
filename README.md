@@ -17,6 +17,10 @@ The current delivery requirements, verified progress and next checkpoint are in
 | Automation | Automatic quality checks, durable originality history and safe recovery |
 | Cost | Zero additional expenditure target; capacity remains to be demonstrated |
 
+## Permanent production format — from post #001
+
+The owner approved [cinematic 3D v2](data/production_style_v2.json) for every future morning mantra and evening story. Post #001 is the held [Gayatri rebuild](data/gayatri_rebuild_plan.json). No subtitles, narration panels, bottom footer or still-image fallback. Old preview workflows and legacy publishing entrypoints are retired; historical code remains for tests and audit only. Do not reset publication history or delete archives. Numbering starts at #001 for the new series; reconcile against actual Buffer/TikTok history before release. No production video is approved yet.
+
 ## Current readiness
 
 PRs #18 and #19 are merged. Generic Edge TTS, VITS and premade ElevenLabs

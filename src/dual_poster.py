@@ -99,6 +99,8 @@ def ensure_tiktok_preflight(api, video_path: Path) -> None:
 
 
 def execute_slot(name: str) -> dict:
+    from .production_style import reject_legacy
+    reject_legacy("legacy direct YouTube/TikTok production")
     verify_release_settings()
     records = read_history()
     key = slot_key(name)

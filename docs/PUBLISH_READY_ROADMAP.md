@@ -15,10 +15,14 @@ YouTube and Dark Human Psyche separate. No additional spending authorized.
 | Evening | 60–180 seconds; original, scripture-based Nepali story |
 | Voice | Owner only; MANTRAS_SANSKRIT_MASTER and MANTRAS_NEPALI_MASTER are logical names, not created profiles |
 | Visuals | Locked premium cinematic stylized-realistic 3D, genuine character movement; no slideshow replacement |
-| Media | 1080×1920, 30 FPS; licensed music/SFX, verified Devanagari captions |
+| Media | 1080×1920, 30 FPS; licensed music/SFX, no narration subtitles or footer; separately approved Devanagari scripture typography only |
 | Automation | Automatic validation, no routine manual listening requirement; hold when evidence is insufficient |
 | Originality | No repeated shlokas, stories or substantially identical videos; reusable characters and owner voice permitted |
 | Cost | $0 additional target; sustainable capacity must be measured, not assumed |
+
+## Owner-approved permanent replacement — December 8
+
+All new posts beginning with #001 follow `data/production_style_v2.json`; no still-image slide shows, subtitles, footer or narration panels. Reuse only locked approved character assets and validated owner voice. Morning and evening timing is unchanged. Retired render/publish entrypoints fail closed; old media and source archives remain audit evidence only. The initial Gayatri plan is held; no completed video or Buffer delivery has been demonstrated.
 
 ## Current verified status — December 3, 2026
 
@@ -50,7 +54,7 @@ YouTube and Dark Human Psyche separate. No additional spending authorized.
 3. [x] Qualify restartable private cloud inference, authenticated access, private reference storage/backups, pinned configuration and cold-rebuild recovery; prevent public artifacts and credential/model exposure. Sustained production capacity remains a rollout gate.
 4. [ ] Clean original clips, pair exact transcripts, create both master profiles; synthesize NEW Sanskrit and Nepali text plus evening narration. Deliver actual MP3s and preserve comparison evidence.
 5. [ ] Calibrate automatic voice/pronunciation validation against real human recordings; lock validated configuration, pronunciation dictionary and recovery. No generic fallback.
-6. [ ] Complete licensed music/SFX and audio mastering, ducking, denoising, EQ/compression, clipping prevention, approximately −14 LUFS and −1.5 dBTP ceiling, verified duration and caption timing.
+6. [ ] Complete licensed music/SFX and audio mastering, ducking, denoising, EQ/compression, clipping prevention, approximately −14 LUFS and −1.5 dBTP ceiling, verified duration and narration-to-shot timing; no subtitles.
 7. [ ] Complete reusable original characters/environments and genuine animation matching the locked visual direction.
 8. [ ] Benchmark and optimize rendering at final quality within measured free capacity; preserve quality and resumable chunks.
 9. [ ] Expand to 365 verified morning shlokas and 365 unique evening plans, then continuously expand; complete story/screenplay engine.
@@ -84,7 +88,7 @@ YouTube and Dark Human Psyche separate. No additional spending authorized.
 - [ ] Original natural conversational Nepali, hooks, character introductions, emotional arcs, dialogue, continuity, conflict/resolution and meaningful endings.
 - [ ] Scene descriptions, camera/animation directions, unique episodes and permanent episode history.
 - [ ] Scriptural/factual validation, narration-duration estimates and enforced morning/evening limits.
-- [ ] Titles, descriptions, hashtags and accurate Devanagari subtitles; avoid robotic/repetitive/formal writing.
+- [ ] Titles, descriptions, hashtags and no burned-in subtitles; separately approved Devanagari verse typography only; avoid robotic/repetitive/formal writing.
 
 ### Phase 3 — Voice and audio mathematics
 

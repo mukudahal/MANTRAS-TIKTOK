@@ -240,6 +240,8 @@ def render_mp4(scenes: list, cues: list[dict], soundtrack: Path,
 
 
 def main():
+    from .production_style import reject_legacy
+    reject_legacy("legacy Maha V4 image/card preview")
     parser = argparse.ArgumentParser()
     parser.add_argument("--narration-mode", choices=("human", "sagar-preview"), default="human")
     parser.add_argument("--preview-seconds", type=float, default=None)
