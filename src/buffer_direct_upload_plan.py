@@ -63,3 +63,39 @@ def scheduled_input(channel_id: str, asset_id: str, text: str, when: datetime, n
         "dueAt": when.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
         "assets": [{"video": {"id": asset_id}}],
     }
+
+
+def available_slots(now: datetime, occupied_slots, *, queue_limit: int,
+                    queue_used: int, approved_count: int) -> tuple[datetime, ...]:
+    """Plan future, unoccupied Nepal slots over seven local calendar days.
+
+    Counts must come from live destination quota/reconciliation and verified
+    private inventory. This pure planner neither approves nor submits posts.
+    """
+    from datetime import timedelta
+
+    def utc(value):
+        if not isinstance(value, datetime) or value.utcoffset() is None:
+            raise ValueError("Timezone-aware datetime required")
+        return value.astimezone(timezone.utc)
+
+    now_utc = utc(now)
+    if any(type(n) is not int or n < 0
+           for n in (queue_limit, queue_used, approved_count)):
+        raise ValueError("Nonnegative whole queue and inventory counts required")
+    if queue_used > queue_limit:
+        raise ValueError("Queue exceeds known capacity; reconcile first")
+    zone = ZoneInfo("Asia/Kathmandu")
+    occupied = {utc(slot) for slot in occupied_slots}
+    if sum(slot > now_utc for slot in occupied) > queue_used:
+        raise ValueError("Occupied future slots exceed reported queue usage")
+    count = min(queue_limit - queue_used, approved_count)
+    day = now_utc.astimezone(zone).date()
+    slots = []
+    for offset in range(7):
+        date = day + timedelta(days=offset)
+        for hour in (6, 19):
+            slot = datetime(date.year, date.month, date.day, hour, tzinfo=zone).astimezone(timezone.utc)
+            if slot > now_utc and slot not in occupied:
+                slots.append(slot)
+    return tuple(slots[:count])
