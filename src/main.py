@@ -42,6 +42,8 @@ def main(argv=None):
     if args.mode == "scheduled" and not cfg.production_enabled:
         print("Automation is disabled until voice rights, licensed media, QA and TikTok approval are complete.")
         return 0
+    from .production_style import reject_legacy
+    reject_legacy("legacy preview/scheduled entrypoint")
     if not items:
         print("No verified mantra entries exist. No synthetic text or repeated posts will be generated.")
         return 0
