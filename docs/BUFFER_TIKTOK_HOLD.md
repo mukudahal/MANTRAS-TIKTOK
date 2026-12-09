@@ -43,3 +43,7 @@ The owner approved retaining America/New_York in Buffer. The read-only connectiv
 ## December 9 — superseding owner schedule
 
 The permanent schedule is now 07:00 and 20:00 America/New_York (local Eastern time, DST-aware), replacing the earlier Nepal-time target. Use explicit UTC dueAt timestamps. Historical schedule references above are superseded. The requested one-time catch-up at 19:00 and 20:00 Eastern is not a recurring schedule and must not be submitted without distinct validated media and duplicate checks. The release hold is unchanged.
+
+## December 9 — rolling reserve and delivery watchdog (supersedes earlier schedule text)
+
+Target: four distinct approved Buffer posts in reserve, exactly 07:00 and 20:00 America/New_York. Preparation checks at 04:00 and 17:00, recovery checks at 05:30 and 18:30, delivery checks at 07:20 and 20:20. All runs reconcile the recent due slots and the next four future slots against Buffer. Missing posts, duplicate slots, failed delivery and paused queue are explicit errors, not skipped/successful scheduled jobs. The watchdog performs only read operations and does not claim to generate media, upload or retry mutations. The incomplete production renderer and publisher must be qualified before automatic reserve replenishment can begin. Do not post off-slot or reuse an existing asset as a substitute. A missed slot must remain visible for reconciliation. This uses six scheduled checks/day, normally two API reads/check (about 372 reads in a 31-day month, excluding retries/manual runs); no paid service is introduced.

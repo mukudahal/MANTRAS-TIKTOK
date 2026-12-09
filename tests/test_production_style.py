@@ -22,6 +22,10 @@ class ProductionStyleTests(unittest.TestCase):
         self.assertEqual(p["schedule"]["timezone"], "America/New_York")
         self.assertEqual(p["schedule"]["morning"], "07:00")
         self.assertEqual(p["schedule"]["evening"], "20:00")
+        self.assertEqual(p["schedule"]["prepare_morning"], "04:00")
+        self.assertEqual(p["schedule"]["prepare_evening"], "17:00")
+        self.assertEqual(p["schedule"]["production_lead_hours"], 3)
+        self.assertEqual(p["schedule"]["reserve_slots"], 4)
 
     def test_legacy_rejects(self):
         with self.assertRaises(RetiredProductionPath):

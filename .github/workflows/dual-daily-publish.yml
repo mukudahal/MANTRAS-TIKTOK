@@ -1,15 +1,23 @@
-name: Mantras dual-platform daily 7AM and 8PM Eastern
+name: Mantras production and Buffer delivery watchdog
 on:
   schedule:
-    - cron: '0 7 * * *'
+    - cron: '0 4 * * *'
       timezone: 'America/New_York'
-    - cron: '0 20 * * *'
+    - cron: '30 5 * * *'
+      timezone: 'America/New_York'
+    - cron: '20 7 * * *'
+      timezone: 'America/New_York'
+    - cron: '0 17 * * *'
+      timezone: 'America/New_York'
+    - cron: '30 18 * * *'
+      timezone: 'America/New_York'
+    - cron: '20 20 * * *'
       timezone: 'America/New_York'
   workflow_dispatch:
     inputs:
       mode:
         type: choice
-        options: ['preflight', 'scheduled']
+        options: ['preflight', 'prepare', 'scheduled']
         default: preflight
       slot:
         type: choice
@@ -17,66 +25,29 @@ on:
         default: morning
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: mantra-single-immutable-publication-ledger
   cancel-in-progress: false
 
 jobs:
-  post:
-    # Owner authorized resumption once release prerequisites pass (2026-12-03).
-    # Hold remains technical: owner voice, final videos and Buffer delivery are unvalidated.
-    # Only non-publishing preflight is permitted until that integration is verified.
-    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'preflight'
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 10
     env:
-      ENABLE_DUAL_PUBLICATION: 'false'
-      TIKTOK_APP_AUDITED: ${{ vars.TIKTOK_APP_AUDITED || 'false' }}
-      TIKTOK_CREATOR_CONSENT: ${{ vars.TIKTOK_CREATOR_CONSENT || 'false' }}
-      YOUTUBE_PUBLIC_APPROVED: ${{ vars.YOUTUBE_PUBLIC_APPROVED || 'false' }}
-      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
-      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
-      TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
-      TIKTOK_SECRET_ROTATOR_PAT: ${{ secrets.TIKTOK_SECRET_ROTATOR_PAT }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      BUFFER_CHANNEL_ID: ${{ vars.BUFFER_CHANNEL_ID }}
+      RUN_MODE: ${{ github.event_name == 'schedule' && 'scheduled' || inputs.mode }}
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: true
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: pip
-      - name: Install open-source audio/video and official platform clients
-        run: |
-          python -m pip install -r requirements.txt -r requirements-motion.txt -r requirements-publish.txt
-          sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg fonts-noto-core
-      - name: Determine mode and exact US Eastern-time slot
-        id: select
-        shell: bash
-        env:
-          SOURCE_CRON: ${{ github.event.schedule }}
-          MANUAL_MODE: ${{ inputs.mode }}
-          MANUAL_SLOT: ${{ inputs.slot }}
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
-            case "$SOURCE_CRON" in
-              '0 7 * * *') echo "slot=morning" >> "$GITHUB_OUTPUT" ;;
-              '0 20 * * *') echo "slot=evening" >> "$GITHUB_OUTPUT" ;;
-              *) echo "Unknown schedule; fail closed"; exit 1 ;;
-            esac
-            echo "mode=scheduled" >> "$GITHUB_OUTPUT"
-          else
-            echo "mode=${MANUAL_MODE:-preflight}" >> "$GITHUB_OUTPUT"
-            echo "slot=${MANUAL_SLOT:-morning}" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Check content, reserve once and post ONLY with approved credentials
-        env:
-          RUN_MODE: ${{ steps.select.outputs.mode }}
-          RUN_SLOT: ${{ steps.select.outputs.slot }}
-        run: python -m src.dual_poster --mode "$RUN_MODE" --slot "$RUN_SLOT"
+      - name: Reconcile next four publication slots and actual delivery
+        run: python -m src.buffer_queue_watchdog --mode "${RUN_MODE:-preflight}"
+      - name: Report next action on failure
+        if: failure()
+        run: echo "::error::Inspect the queue watchdog results. Missing media or failed delivery requires remediation; no legacy publisher or duplicate retry is invoked."

@@ -12,7 +12,19 @@
   "schedule": {
     "timezone": "America/New_York",
     "morning": "07:00",
-    "evening": "20:00"
+    "evening": "20:00",
+    "prepare_morning": "04:00",
+    "prepare_evening": "17:00",
+    "production_lead_hours": 3,
+    "reserve_slots": 4,
+    "recovery_checks": [
+      "05:30",
+      "18:30"
+    ],
+    "delivery_checks": [
+      "07:20",
+      "20:20"
+    ]
   },
   "destination": "TikTok via Buffer only",
   "durations_seconds": {
