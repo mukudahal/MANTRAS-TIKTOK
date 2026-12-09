@@ -18,6 +18,8 @@ on:
       - 'src/tiktok_oauth.py'
       - 'src/buffer_preflight.py'
       - 'src/buffer_queue_watchdog.py'
+      - 'src/video_reserve.py'
+      - 'tests/test_video_reserve.py'
       - 'tests/test_buffer_queue_watchdog.py'
       - 'data/production_style_v2.json'
       - 'src/buffer_direct_upload_plan.py'

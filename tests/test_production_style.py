@@ -26,6 +26,8 @@ class ProductionStyleTests(unittest.TestCase):
         self.assertEqual(p["schedule"]["prepare_evening"], "17:00")
         self.assertEqual(p["schedule"]["production_lead_hours"], 3)
         self.assertEqual(p["schedule"]["reserve_slots"], 4)
+        self.assertEqual(p["schedule"]["reserve"]["minimum_ready_before_first_release"], 4)
+        self.assertTrue(p["schedule"]["reserve"]["keep_publishing_existing_approved_queue_when_below_target"])
 
     def test_legacy_rejects(self):
         with self.assertRaises(RetiredProductionPath):

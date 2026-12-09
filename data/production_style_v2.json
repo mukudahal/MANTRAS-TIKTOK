@@ -24,7 +24,15 @@
     "delivery_checks": [
       "07:20",
       "20:20"
-    ]
+    ],
+    "reserve": {
+      "minimum_ready_before_first_release": 4,
+      "target_future_queued": 4,
+      "rolling_refill": true,
+      "keep_publishing_existing_approved_queue_when_below_target": true,
+      "storage": "private_persistent_mp4_vault_and_buffer_queue",
+      "require_distinct_content_and_media": true
+    }
   },
   "destination": "TikTok via Buffer only",
   "durations_seconds": {
