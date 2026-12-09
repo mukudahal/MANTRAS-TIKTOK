@@ -17,26 +17,22 @@ class BufferPreflightError(RuntimeError):
     """A prerequisite for the held Buffer path was not verified."""
 
 
-def verify_channel(api_key: str, channel_id: str, *, opener=request.urlopen) -> dict[str, str | bool]:
-    if not api_key.strip():
-        raise BufferPreflightError("BUFFER_API_KEY is missing")
+ERROR_HINTS = {
+    "UNAUTHORIZED": "API key invalid or expired; check BUFFER_API_KEY",
+    "FORBIDDEN": "API key lacks access; check Buffer account and permissions",
+    "NOT_FOUND": "Resource not visible to this API key; check account and channel",
+    "UNEXPECTED": "Buffer server error; retry the read-only check",
+    "RATE_LIMIT_EXCEEDED": "Buffer rate limit reached; retry after reset",
+    "GRAPHQL_VALIDATION_FAILED": "GraphQL query rejected by the API schema",
+    "BAD_USER_INPUT": "Buffer rejected the query input",
+}
 
-    if channel_id != EXPECTED_CHANNEL_ID:
-        raise BufferPreflightError("BUFFER_CHANNEL_ID missing or does not match the mantra channel")
 
-    query = (
-        "query BufferChannelPreflight { "
-        f'channel(input: {{ id: "{EXPECTED_CHANNEL_ID}" }}) '
-        "{ id name displayName service isQueuePaused isDisconnected isLocked timezone "
-        "postingSchedule { day times paused } } }"
-    )
+def _read_query(api_key, query, opener):
     req = request.Request(
         ENDPOINT,
         data=json.dumps({"query": query}).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        },
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
         method="POST",
     )
     try:
@@ -46,10 +42,66 @@ def verify_channel(api_key: str, channel_id: str, *, opener=request.urlopen) -> 
         raise BufferPreflightError(f"Buffer rejected the read-only request (HTTP {exc.code})") from None
     except (error.URLError, TimeoutError, OSError, ValueError) as exc:
         raise BufferPreflightError(f"Buffer read-only request failed ({type(exc).__name__})") from None
+    if not isinstance(payload, dict):
+        raise BufferPreflightError("Buffer returned an invalid response")
+    if payload.get("errors"):
+        errors = payload["errors"]
+        codes = set()
+        for entry in errors if isinstance(errors, list) else []:
+            extensions = entry.get("extensions") if isinstance(entry, dict) else None
+            code = extensions.get("code") if isinstance(extensions, dict) else None
+            if isinstance(code, str) and code in ERROR_HINTS:
+                codes.add(code)
+        detail = "; ".join(f"{c}: {ERROR_HINTS[c]}" for c in sorted(codes))
+        raise BufferPreflightError("Buffer GraphQL error: " + (detail or "unclassified (raw response withheld)"))
+    return payload.get("data")
 
-    if not isinstance(payload, dict) or payload.get("errors"):
-        raise BufferPreflightError("Buffer returned a GraphQL error")
-    data = payload.get("data")
+
+def verify_channel(api_key: str, channel_id: str, *, opener=request.urlopen) -> dict[str, str | bool]:
+    if not api_key.strip():
+        raise BufferPreflightError("BUFFER_API_KEY is missing")
+    if channel_id != EXPECTED_CHANNEL_ID:
+        raise BufferPreflightError("BUFFER_CHANNEL_ID missing or does not match the mantra channel")
+    query = (
+        "query BufferChannelPreflight { "
+        f'channel(input: {{ id: "{EXPECTED_CHANNEL_ID}" }}) '
+        "{ id name displayName service isQueuePaused isDisconnected isLocked timezone "
+        "postingSchedule { day times paused } } }"
+    )
+    try:
+        data = _read_query(api_key, query, opener)
+    except BufferPreflightError as original:
+        # A separate read-only account query distinguishes account access from
+        # channel lookup failure. Never print names, keys or raw error payloads.
+        try:
+            account_data = _read_query(
+                api_key, "query BufferAccountDiagnostic { account { organizations { id } } }", opener
+            )
+        except BufferPreflightError as account_error:
+            raise BufferPreflightError(f"{original}; account probe: {account_error}") from None
+        account = account_data.get("account") if isinstance(account_data, dict) else None
+        organizations = account.get("organizations") if isinstance(account, dict) else None
+        if not isinstance(organizations, list):
+            raise BufferPreflightError(f"{original}; account probe did not return organizations") from None
+        expected_org = "676b949ec7e5d2b8f8351852"
+        if not any(isinstance(o, dict) and o.get("id") == expected_org for o in organizations):
+            raise BufferPreflightError(f"{original}; API key cannot see the verified mantra organization") from None
+        # Documented organization-scoped lookup is an independent fallback.
+        list_query = (
+            "query BufferOrganizationChannels { "
+            f'channels(input: {{ organizationId: "{expected_org}" }}) '
+            "{ id name displayName service isQueuePaused isDisconnected isLocked timezone "
+            "postingSchedule { day times paused } } }"
+        )
+        try:
+            listing = _read_query(api_key, list_query, opener)
+        except BufferPreflightError as list_error:
+            raise BufferPreflightError(f"{original}; organization visible; channel list: {list_error}") from None
+        channels = listing.get("channels") if isinstance(listing, dict) else None
+        matches = [c for c in channels if isinstance(c, dict) and c.get("id") == EXPECTED_CHANNEL_ID] if isinstance(channels, list) else []
+        if len(matches) != 1:
+            raise BufferPreflightError(f"{original}; organization visible but exact mantra channel not found") from None
+        data = {"channel": matches[0]}
     channel = data.get("channel") if isinstance(data, dict) else None
     if not isinstance(channel, dict):
         raise BufferPreflightError("Target Buffer channel was not found")
