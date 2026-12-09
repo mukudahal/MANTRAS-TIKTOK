@@ -53,6 +53,36 @@ class BufferPreflightTests(unittest.TestCase):
         with self.assertRaises(BufferPreflightError):
             verify_channel(secret, EXPECTED_CHANNEL_ID, opener=lambda req, timeout: io.BytesIO(b'{"data":null}'))
 
+    def test_account_mismatch_and_safe_error_code(self):
+        replies = iter([
+            {"errors": [{"message": "private-secret", "extensions": {"code": "NOT_FOUND"}}]},
+            {"data": {"account": {"organizations": [{"id": "other"}]}}},
+        ])
+        with self.assertRaises(BufferPreflightError) as caught:
+            verify_channel("private-secret", EXPECTED_CHANNEL_ID,
+                           opener=lambda req, timeout: io.BytesIO(json.dumps(next(replies)).encode()))
+        self.assertIn("NOT_FOUND", str(caught.exception))
+        self.assertIn("cannot see the verified mantra organization", str(caught.exception))
+        self.assertNotIn("private-secret", str(caught.exception))
+
+    def test_exact_organization_fallback_keeps_all_safety_checks(self):
+        channel = json.load(self.response())["data"]["channel"]
+        for paused in (True, False):
+            channel["isQueuePaused"] = paused
+            replies = iter([
+                {"errors": [{"extensions": {"code": "NOT_FOUND"}}]},
+                {"data": {"account": {"organizations": [{"id": "676b949ec7e5d2b8f8351852"}]}}},
+                {"data": {"channels": [{"id": "wrong"}, channel]}},
+            ])
+            def opener(req, timeout):
+                self.assertNotIn("mutation", json.loads(req.data)["query"].lower())
+                return io.BytesIO(json.dumps(next(replies)).encode())
+            if paused:
+                self.assertFalse(verify_channel("key", EXPECTED_CHANNEL_ID, opener=opener)["publishing_enabled"])
+            else:
+                with self.assertRaisesRegex(BufferPreflightError, "queue is not paused"):
+                    verify_channel("key", EXPECTED_CHANNEL_ID, opener=opener)
+
     def test_rejects_wrong_configured_id_before_network(self):
         for channel_id in ("", "fpl-channel"):
             with self.assertRaises(BufferPreflightError):
