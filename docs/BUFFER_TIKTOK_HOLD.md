@@ -35,3 +35,25 @@ Sources:
 - https://cloudinary.com/documentation/billing_and_plans
 
 Direct upload reference: https://developers.buffer.com/guides/hosting-media.html (current page documents file uploads and asset IDs; older example pages may still show URL-based inputs). Schedule failures now report only sanitized daily slot metadata to help reconcile the confirmed dashboard with API output.
+
+
+## Queue reconciliation and scheduling guard
+
+A read-only connected Buffer account check on December 8, 2026 found the
+FPL TikTok channel but did not find the locked devotional channel in that
+organization. A lookup by the previously saved devotional channel ID returned
+HTTP 404. This does not establish that the devotional channel is absent from
+every other Buffer account. Keep the locked destination; reconnect or authorize
+the correct account and rerun the existing read-only preflight. Never substitute
+the FPL channel or alter its queue. The inspected organization's reported
+scheduled-post limit was 10; do not assume this limit applies to a different
+organization or to all channels.
+
+The held pure queue planner takes reconciled live queue usage, actual quota,
+occupied slots and the count of approved private videos. It returns only
+future unoccupied 06:00/19:00 Kathmandu slots within seven local calendar
+days, bounded by available capacity and inventory. Maintain 14 approved
+videos privately, not necessarily as 14 scheduled Buffer posts. Re-read
+capacity and reconcile pending/uncertain intents before each future submission.
+No network mutations, auto-post activation, or approval of media is provided
+by this planner. The legacy dual-platform publisher remains disabled.
