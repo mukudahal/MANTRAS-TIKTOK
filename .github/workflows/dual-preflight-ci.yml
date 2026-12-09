@@ -21,6 +21,8 @@ on:
       - 'tests/test_buffer_queue_watchdog.py'
       - 'data/production_style_v2.json'
       - 'src/buffer_direct_upload_plan.py'
+      - 'src/buffer_delivery_transport.py'
+      - 'tests/test_buffer_delivery_transport.py'
       - 'tests/test_dual_automation.py'
       - 'tests/test_auto_production.py'
       - 'tests/test_chant_gate.py'
