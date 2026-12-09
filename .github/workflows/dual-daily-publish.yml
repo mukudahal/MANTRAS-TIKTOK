@@ -1,5 +1,10 @@
 name: Mantras production and Buffer delivery watchdog
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/buffer_queue_watchdog.py'
+      - '.github/workflows/dual-daily-publish.yml'
   schedule:
     - cron: '0 4 * * *'
       timezone: 'America/New_York'
