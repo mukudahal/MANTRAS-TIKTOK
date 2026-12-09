@@ -67,7 +67,7 @@ def verify_channel(api_key: str, channel_id: str, *, opener=request.urlopen) -> 
         "query BufferChannelPreflight { "
         f'channel(input: {{ id: "{EXPECTED_CHANNEL_ID}" }}) '
         "{ id name displayName service isQueuePaused isDisconnected isLocked timezone "
-        "postingSchedule { day times paused } } }"
+        "} }"
     )
     try:
         data = _read_query(api_key, query, opener)
@@ -92,7 +92,7 @@ def verify_channel(api_key: str, channel_id: str, *, opener=request.urlopen) -> 
             "query BufferOrganizationChannels { "
             f'channels(input: {{ organizationId: "{expected_org}" }}) '
             "{ id name displayName service isQueuePaused isDisconnected isLocked timezone "
-            "postingSchedule { day times paused } } }"
+            "} }"
         )
         try:
             listing = _read_query(api_key, list_query, opener)
