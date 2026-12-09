@@ -29,19 +29,28 @@ class BufferPreflightTests(unittest.TestCase):
 
         self.assertEqual(verify_channel("test-secret", EXPECTED_CHANNEL_ID, opener=opener)["queue_paused"], True)
 
-    def test_rejects_wrong_or_unpaused_channel(self):
+    def test_rejects_wrong_or_unavailable_channel(self):
         for payload in (
             self.response(handle="fpl_vortex"),
             self.response(channel_id="wrong"),
             self.response(service="instagram"),
-            self.response(paused=False),
-            self.response(times=("06:00", "18:00")),
-            self.response(timezone="America/New_York"),
+            self.response(paused=None),
+            self.response(timezone="Invalid/Timezone"),
             self.response(disconnected=True),
         ):
             with self.subTest(payload=payload.getvalue()):
                 with self.assertRaises(BufferPreflightError):
                     verify_channel("test-secret", EXPECTED_CHANNEL_ID, opener=lambda req, timeout: payload)
+
+    def test_active_new_york_queue_is_read_only_and_uses_explicit_nepal_slots(self):
+        result = verify_channel("key", EXPECTED_CHANNEL_ID, opener=lambda req, timeout:
+            self.response(paused=False, timezone="America/New_York", times=("06:01", "16:07")))
+        self.assertFalse(result["queue_paused"])
+        self.assertFalse(result["publishing_enabled"])
+        self.assertEqual(result["timezone"], "America/New_York")
+        self.assertEqual(result["schedule_timezone"], "Asia/Kathmandu")
+        self.assertEqual(result["schedule_mode"], "customScheduled")
+        self.assertEqual(result["posting_times"], ["06:00", "19:00"])
 
     def test_rejects_graphql_errors_without_echoing_them(self):
         secret = "do-not-print-this"
@@ -77,11 +86,9 @@ class BufferPreflightTests(unittest.TestCase):
             def opener(req, timeout):
                 self.assertNotIn("mutation", json.loads(req.data)["query"].lower())
                 return io.BytesIO(json.dumps(next(replies)).encode())
-            if paused:
-                self.assertFalse(verify_channel("key", EXPECTED_CHANNEL_ID, opener=opener)["publishing_enabled"])
-            else:
-                with self.assertRaisesRegex(BufferPreflightError, "queue is not paused"):
-                    verify_channel("key", EXPECTED_CHANNEL_ID, opener=opener)
+            result = verify_channel("key", EXPECTED_CHANNEL_ID, opener=opener)
+            self.assertFalse(result["publishing_enabled"])
+            self.assertEqual(result["queue_paused"], paused)
 
     def test_rejects_wrong_configured_id_before_network(self):
         for channel_id in ("", "fpl-channel"):

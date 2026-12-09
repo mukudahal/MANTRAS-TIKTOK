@@ -35,3 +35,7 @@ Sources:
 - https://cloudinary.com/documentation/billing_and_plans
 
 Direct upload reference: https://developers.buffer.com/guides/hosting-media.html (current page documents file uploads and asset IDs; older example pages may still show URL-based inputs). Schedule failures now report only sanitized daily slot metadata to help reconcile the confirmed dashboard with API output.
+
+## December 9 — explicit Nepal-time scheduling
+
+The owner approved retaining America/New_York in Buffer. The read-only connectivity probe now reports the actual queue state and valid channel timezone instead of rejecting an active queue or non-Nepal default slots. All future automated scheduling must use customScheduled with explicit UTC timestamps derived from Asia/Kathmandu 06:00/19:00. Do not rely on Buffer's default slots. This diagnostic does not approve release or enable any uploads; the production hold and media/duplicate checks remain in force. No queue settings are changed by this probe.

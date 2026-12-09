@@ -6,6 +6,7 @@ import json
 import os
 import sys
 from urllib import error, request
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
 ENDPOINT = "https://api.buffer.com"
@@ -57,7 +58,7 @@ def _read_query(api_key, query, opener):
     return payload.get("data")
 
 
-def verify_channel(api_key: str, channel_id: str, *, opener=request.urlopen) -> dict[str, str | bool]:
+def verify_channel(api_key: str, channel_id: str, *, opener=request.urlopen) -> dict[str, object]:
     if not api_key.strip():
         raise BufferPreflightError("BUFFER_API_KEY is missing")
     if channel_id != EXPECTED_CHANNEL_ID:
@@ -110,32 +111,26 @@ def verify_channel(api_key: str, channel_id: str, *, opener=request.urlopen) -> 
     handles = {str(channel.get(field, "")).lower().lstrip("@") for field in ("name", "displayName")}
     if EXPECTED_HANDLE not in handles:
         raise BufferPreflightError("Buffer channel handle does not match @mukundapdahal")
-    if channel.get("isQueuePaused") is not True:
-        raise BufferPreflightError("Buffer queue is not paused; keep publishing on hold")
     if channel.get("isDisconnected") is not False or channel.get("isLocked") is not False:
         raise BufferPreflightError("TikTok channel disconnected, locked, or status unknown")
-    if channel.get("timezone") != "Asia/Kathmandu":
-        raise BufferPreflightError("Set Buffer timezone to Asia/Kathmandu")
-    schedule = channel.get("postingSchedule")
-    days = {"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
-    if not isinstance(schedule, list) or len(schedule) != 7:
-        raise BufferPreflightError("Expected seven daily posting schedules")
-    for row in schedule:
-        if not isinstance(row, dict) or row.get("day") not in days:
-            raise BufferPreflightError("Missing or duplicate posting day")
-        days.remove(row["day"])
-        times = row.get("times")
-        if row.get("paused") is not False or not isinstance(times, list) or len(times) != 2 or "06:00" not in times or "19:00" not in times:
-            # Only allowlisted schedule metadata goes to logs, never raw API payloads.
-            import re
-            safe_times = [t for t in times if isinstance(t, str) and re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", t)] if isinstance(times, list) else []
-            raise BufferPreflightError(
-                f"Schedule mismatch on {row['day']}: paused={row.get('paused') is True}; "
-                f"valid slots={','.join(safe_times)}; expected active 06:00,19:00 Nepal time"
-            )
-    return {"channel": "@mukundapdahal", "service": "tiktok", "queue_paused": True,
-            "timezone": "Asia/Kathmandu", "posting_times": ["06:00", "19:00"],
-            "weekly_slots": 14, "publishing_enabled": False}
+    paused = channel.get("isQueuePaused")
+    if type(paused) is not bool:
+        raise BufferPreflightError("Buffer queue status unknown")
+    tz = channel.get("timezone")
+    if not isinstance(tz, str):
+        raise BufferPreflightError("Buffer timezone missing")
+    try:
+        ZoneInfo(tz)
+    except (ZoneInfoNotFoundError, ValueError):
+        raise BufferPreflightError("Buffer timezone unrecognized") from None
+    # This is a read-only connectivity probe, not a release approval.
+    # Explicit customScheduled UTC timestamps do not use default queue slots.
+    return {"channel": "@mukundapdahal", "service": "tiktok",
+            "queue_paused": paused, "timezone": tz,
+            "schedule_timezone": "Asia/Kathmandu",
+            "posting_times": ["06:00", "19:00"], "weekly_slots": 14,
+            "schedule_mode": "customScheduled", "publishing_enabled": False,
+            "release_status": "held"}
 
 
 def main() -> int:

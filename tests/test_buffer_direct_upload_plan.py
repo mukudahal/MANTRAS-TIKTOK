@@ -27,3 +27,17 @@ class BufferDirectUploadPlanTests(unittest.TestCase):
                               (EXPECTED_CHANNEL_ID, now), (EXPECTED_CHANNEL_ID, when.replace(tzinfo=None))):
             with self.assertRaises(ValueError):
                 scheduled_input(channel, "asset123", "caption", time, now)
+
+    def test_nepal_slots_across_us_daylight_saving(self):
+        caption = "गायत्री मन्त्रको सरल नेपाली अर्थ। ऋग्वेद ३.६२.१०\n#गायत्रीमन्त्र #संस्कृत #NepaliBhakti"
+        nepal = ZoneInfo("Asia/Kathmandu")
+        eastern = ZoneInfo("America/New_York")
+        now = datetime(2026, 12, 31, tzinfo=timezone.utc)
+        for month, morning, evening in ((1, (19, 15), (8, 15)), (7, (20, 15), (9, 15))):
+            for hour, expected in ((6, morning), (19, evening)):
+                slot = datetime(2027, month, 2, hour, tzinfo=nepal)
+                local = slot.astimezone(eastern)
+                self.assertEqual((local.hour, local.minute), expected)
+                self.assertEqual(local.day, 1 if hour == 6 else 2)
+                result = scheduled_input(EXPECTED_CHANNEL_ID, "asset123", caption, local, now)
+                self.assertEqual(result["dueAt"], slot.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"))
