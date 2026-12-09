@@ -39,3 +39,7 @@ Direct upload reference: https://developers.buffer.com/guides/hosting-media.html
 ## December 9 — explicit Nepal-time scheduling
 
 The owner approved retaining America/New_York in Buffer. The read-only connectivity probe now reports the actual queue state and valid channel timezone instead of rejecting an active queue or non-Nepal default slots. All future automated scheduling must use customScheduled with explicit UTC timestamps derived from Asia/Kathmandu 06:00/19:00. Do not rely on Buffer's default slots. This diagnostic does not approve release or enable any uploads; the production hold and media/duplicate checks remain in force. No queue settings are changed by this probe.
+
+## December 9 — superseding owner schedule
+
+The permanent schedule is now 07:00 and 20:00 America/New_York (local Eastern time, DST-aware), replacing the earlier Nepal-time target. Use explicit UTC dueAt timestamps. Historical schedule references above are superseded. The requested one-time catch-up at 19:00 and 20:00 Eastern is not a recurring schedule and must not be submitted without distinct validated media and duplicate checks. The release hold is unchanged.

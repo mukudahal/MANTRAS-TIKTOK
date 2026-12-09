@@ -7,8 +7,8 @@ from src.buffer_preflight import BufferPreflightError, EXPECTED_CHANNEL_ID, veri
 
 class BufferPreflightTests(unittest.TestCase):
     def response(self, *, channel_id=EXPECTED_CHANNEL_ID, handle="mukundapdahal",
-                 service="tiktok", paused=True, timezone="Asia/Kathmandu",
-                 times=("06:00", "19:00"), disconnected=False):
+                 service="tiktok", paused=True, timezone="America/New_York",
+                 times=("07:00", "20:00"), disconnected=False):
         payload = {"data": {"channel": {"id": channel_id, "name": handle,
                                          "displayName": handle, "service": service,
                                          "isQueuePaused": paused, "timezone": timezone,
@@ -42,15 +42,15 @@ class BufferPreflightTests(unittest.TestCase):
                 with self.assertRaises(BufferPreflightError):
                     verify_channel("test-secret", EXPECTED_CHANNEL_ID, opener=lambda req, timeout: payload)
 
-    def test_active_new_york_queue_is_read_only_and_uses_explicit_nepal_slots(self):
+    def test_active_new_york_queue_is_read_only_and_uses_explicit_eastern_slots(self):
         result = verify_channel("key", EXPECTED_CHANNEL_ID, opener=lambda req, timeout:
             self.response(paused=False, timezone="America/New_York", times=("06:01", "16:07")))
         self.assertFalse(result["queue_paused"])
         self.assertFalse(result["publishing_enabled"])
         self.assertEqual(result["timezone"], "America/New_York")
-        self.assertEqual(result["schedule_timezone"], "Asia/Kathmandu")
+        self.assertEqual(result["schedule_timezone"], "America/New_York")
         self.assertEqual(result["schedule_mode"], "customScheduled")
-        self.assertEqual(result["posting_times"], ["06:00", "19:00"])
+        self.assertEqual(result["posting_times"], ["07:00", "20:00"])
 
     def test_rejects_graphql_errors_without_echoing_them(self):
         secret = "do-not-print-this"

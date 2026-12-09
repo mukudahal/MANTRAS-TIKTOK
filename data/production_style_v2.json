@@ -10,9 +10,9 @@
     "status": "held"
   },
   "schedule": {
-    "timezone": "Asia/Kathmandu",
-    "morning": "06:00",
-    "evening": "19:00"
+    "timezone": "America/New_York",
+    "morning": "07:00",
+    "evening": "20:00"
   },
   "destination": "TikTok via Buffer only",
   "durations_seconds": {

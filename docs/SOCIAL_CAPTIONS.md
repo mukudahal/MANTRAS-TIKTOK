@@ -17,3 +17,5 @@ The GitHub BUFFER_CHANNEL_ID variable must match the new ID. Live Buffer reports
 America/New_York, uneven posting slots and an unpaused queue; the held preflight
 must continue rejecting that configuration until the intended Nepal schedule and
 release conditions are verified. No queue changes or publishing are made by this PR.
+
+December 9 update: the read-only API probe accepts the existing Eastern timezone and reports queue state. Explicit publication slots are now 07:00/20:00 America/New_York, subject to the unchanged release hold.

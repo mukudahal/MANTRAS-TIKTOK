@@ -5,7 +5,7 @@
 library have been provided. Do not turn on live publishing before QA.
 
 ## What is scheduled
-Two distinct intended posts daily at **06:00** and **19:00** Asia/Kathmandu.
+Two distinct intended posts daily at **07:00** and **20:00** America/New_York.
 Both platforms receive the **same selected verse per slot**. Morning and
 evening get different verses; the same verse never appears in another slot.
 GitHub Actions scheduled runs may start late or be skipped by GitHub.
@@ -76,7 +76,7 @@ unverified API projects. Owner/channel settings and verification still matter.
 
 ## Safety and recovery
 
-1. `Actions → Mantras dual-platform daily 6AM and 7PM Nepal → Run workflow → preflight`.
+1. `Actions → Mantras dual-platform daily 7AM and 8PM Eastern → Run workflow → preflight`.
 2. Check `content_blockers`, OAuth credentials and approved media. Do
    not switch on publishing until all are resolved.
 3. The app commits an immutable `data/publication_history.json`

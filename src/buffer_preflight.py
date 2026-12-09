@@ -127,8 +127,8 @@ def verify_channel(api_key: str, channel_id: str, *, opener=request.urlopen) -> 
     # Explicit customScheduled UTC timestamps do not use default queue slots.
     return {"channel": "@mukundapdahal", "service": "tiktok",
             "queue_paused": paused, "timezone": tz,
-            "schedule_timezone": "Asia/Kathmandu",
-            "posting_times": ["06:00", "19:00"], "weekly_slots": 14,
+            "schedule_timezone": "America/New_York",
+            "posting_times": ["07:00", "20:00"], "weekly_slots": 14,
             "schedule_mode": "customScheduled", "publishing_enabled": False,
             "release_status": "held"}
 

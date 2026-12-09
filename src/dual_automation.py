@@ -11,7 +11,7 @@ import json
 import os
 from .mantra_registry import fingerprint
 
-SLOTS = {"0 6 * * *": "morning", "0 19 * * *": "evening"}
+SLOTS = {"0 7 * * *": "morning", "0 20 * * *": "evening"}
 PLATFORMS = ("youtube", "tiktok")
 FINAL_STATES = {"complete", "blocked", "uncertain"}
 
@@ -22,7 +22,7 @@ class PublicationBlocked(RuntimeError):
 
 def slot_name(cron: str) -> str:
     if cron not in SLOTS:
-        raise PublicationBlocked(f"Unknown Nepal schedule {cron}; refusing to guess slot")
+        raise PublicationBlocked(f"Unknown US Eastern schedule {cron}; refusing to guess slot")
     return SLOTS[cron]
 
 

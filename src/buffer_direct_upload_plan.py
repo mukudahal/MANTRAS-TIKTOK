@@ -49,11 +49,11 @@ def scheduled_input(channel_id: str, asset_id: str, text: str, when: datetime, n
     text = validate_caption(text)
     if when.tzinfo is None or now.tzinfo is None or when <= now:
         raise ValueError("Post time must be timezone-aware and in the future")
-    nepal = when.astimezone(ZoneInfo("Asia/Kathmandu"))
-    if (nepal.hour, nepal.minute, nepal.second, nepal.microsecond) not in (
-        (6, 0, 0, 0), (19, 0, 0, 0)
+    eastern = when.astimezone(ZoneInfo("America/New_York"))
+    if (eastern.hour, eastern.minute, eastern.second, eastern.microsecond) not in (
+        (7, 0, 0, 0), (20, 0, 0, 0)
     ):
-        raise ValueError("Post must match an approved Nepal slot")
+        raise ValueError("Post must match an approved US Eastern slot")
     return {
         "channelId": channel_id,
         "text": text,

@@ -19,8 +19,9 @@ class ProductionStyleTests(unittest.TestCase):
         self.assertEqual((p["video"]["width"], p["video"]["height"]), (2160, 3840))
         for key in ("subtitles", "footer", "narration_panels", "still_image_fallback"):
             self.assertIs(p["video"][key], False)
-        self.assertEqual(p["schedule"]["morning"], "06:00")
-        self.assertEqual(p["schedule"]["evening"], "19:00")
+        self.assertEqual(p["schedule"]["timezone"], "America/New_York")
+        self.assertEqual(p["schedule"]["morning"], "07:00")
+        self.assertEqual(p["schedule"]["evening"], "20:00")
 
     def test_legacy_rejects(self):
         with self.assertRaises(RetiredProductionPath):

@@ -10,7 +10,7 @@ YouTube and Dark Human Psyche separate. No additional spending authorized.
 | Requirement | Target |
 | --- | --- |
 | Publishing | TikTok @mukundapdahal through Buffer |
-| Schedule | 06:00 and 19:00 Asia/Kathmandu, 14/week, 730/non-leap year |
+| Schedule | 07:00 and 20:00 America/New_York, 14/week, 730/non-leap year |
 | Morning | 30–60 seconds; Sanskrit chant → sourced speaker/listener/context → यसको अर्थ / अर्थात् → natural Nepali meaning → practical reflection |
 | Evening | 60–180 seconds; original, scripture-based Nepali story |
 | Voice | Owner only; MANTRAS_SANSKRIT_MASTER and MANTRAS_NEPALI_MASTER are logical names, not created profiles |
@@ -39,7 +39,7 @@ All new posts beginning with #001 follow `data/production_style_v2.json`; no sti
 
 ## Active checkpoint
 
-**Checkpoint 1 — repository reconciliation:** complete in scope above. Both older PRs are merged, current schedule is 06:00/19:00 Kathmandu, generic fallback generation is blocked, and obsolete automatic benchmarks are retired. The historical cancelled runs are superseded by passing checks on the corrected head.
+**Checkpoint 1 — repository reconciliation:** complete in scope above. Both older PRs are merged, historical schedule was 06:00/19:00 Kathmandu (superseded by 07:00/20:00 US Eastern on December 9), generic fallback generation is blocked, and obsolete automatic benchmarks are retired. The historical cancelled runs are superseded by passing checks on the corrected head.
 
 **Checkpoint 2 — cloning model qualification:** complete for static selection. Volt-TTS revision `57319e57c7dd9643e82e8021668c8e1aaec1187c` is selected for a private trial after separate published weight/application license review, actual Sanskrit/Nepali config checks and source/interface inspection. See [qualification evidence](VOICE_MODEL_QUALIFICATION.md), [notices](VOICE_MODEL_NOTICES.md) and [artifact/check record](../data/voice_model_qualification.json). This is not a validated production clone.
 
@@ -70,7 +70,7 @@ All new posts beginning with #001 follow `data/production_style_v2.json`; no sti
 ### Phase 0 — Infrastructure
 
 - [ ] Repair incomplete mantra enrichment and strict publication-flag validation.
-- [ ] Handle delayed workflows using the intended Nepal publication date/time.
+- [ ] Handle delayed workflows using the intended US Eastern publication date/time.
 - [ ] Release provably unused failed reservations safely; retain uncertain uploads for reconciliation.
 - [ ] Durable production state, dependency compatibility, private voice storage/backups and credential protection.
 - [ ] Monitor computing, storage and API limits; reconcile all live schedule references and Buffer's evening mismatch.
@@ -122,7 +122,7 @@ All new posts beginning with #001 follow `data/production_style_v2.json`; no sti
 
 ### Phase 7 — TikTok through Buffer
 
-- [ ] Verify @mukundapdahal identity/connection/authorization/API permissions, 06:00 and 19:00 Kathmandu slots, upload/file-size limits and secure direct asset upload.
+- [ ] Verify @mukundapdahal identity/connection/authorization/API permissions, 07:00 and 20:00 US Eastern slots, upload/file-size limits and secure direct asset upload.
 - [ ] Custom scheduling, titles/captions/hashtags, scheduled-post verification, actual TikTok publication verification and stuck/failed upload detection.
 - [ ] Duplicate-post prevention, durable receipts and safe retry/reconciliation; no uncertain-upload blind retry.
 - [ ] Replace separate legacy YouTube/direct-TikTok production coupling with TikTok-only Buffer integration; keep unrelated projects separate.

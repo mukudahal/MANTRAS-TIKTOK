@@ -18,8 +18,8 @@ class DualPostingTests(unittest.TestCase):
         }
 
     def test_nepal_schedule_both_slots(self):
-        self.assertEqual(slot_name("0 6 * * *"), "morning")
-        self.assertEqual(slot_name("0 19 * * *"), "evening")
+        self.assertEqual(slot_name("0 7 * * *"), "morning")
+        self.assertEqual(slot_name("0 20 * * *"), "evening")
         with self.assertRaises(PublicationBlocked):
             slot_name("0 12 * * *")
 

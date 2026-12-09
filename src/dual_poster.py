@@ -1,4 +1,4 @@
-"""Two unique Nepal-time publications/day to YouTube + TikTok, when authorized.
+"""Two unique US Eastern-time publications/day to YouTube + TikTok, when authorized.
 
 Crucial safety: commit a durable per-platform intent BEFORE ANY external
 upload. If a remote response is ambiguous, never upload another copy.
@@ -40,7 +40,7 @@ def read_history() -> list[dict]:
 def slot_key(name: str) -> str:
     if name not in ("morning", "evening"):
         raise PublicationBlocked("Unknown schedule slot")
-    dt = datetime.now(ZoneInfo("Asia/Kathmandu"))
+    dt = datetime.now(ZoneInfo("America/New_York"))
     return f"{dt.date().isoformat()}:{name}"
 
 
@@ -197,7 +197,7 @@ def preflight() -> dict:
         "TIKTOK_REFRESH_TOKEN", "TIKTOK_SECRET_ROTATOR_PAT",
         "TIKTOK_APP_AUDITED", "TIKTOK_CREATOR_CONSENT", "YOUTUBE_PUBLIC_APPROVED"
     )
-    return {"schedule_nepal": ["06:00", "19:00"], "verified_verses": len(catalog),
+    return {"schedule_eastern": ["07:00", "20:00"], "verified_verses": len(catalog),
             "past_reservations": len(history), "next_ready": ready,
             "missing_approvals": [name for name in env_names if not os.getenv(name)],
             "content_blockers": missing,
@@ -215,7 +215,7 @@ def main() -> None:
             print("PUBLISHING DISABLED: no uploads were attempted.")
         return
     if not args.slot:
-        raise PublicationBlocked("Scheduled run needs an explicit Nepal-time slot")
+        raise PublicationBlocked("Scheduled run needs an explicit US Eastern-time slot")
     print(json.dumps(execute_slot(args.slot), indent=2, ensure_ascii=False))
 
 
