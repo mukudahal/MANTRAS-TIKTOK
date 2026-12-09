@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 from .buffer_preflight import EXPECTED_CHANNEL_ID
+from .devotional_caption import validate_caption
 
 UPLOAD_ENDPOINT = "https://uploads.buffer.com/uploads"
 API_ENDPOINT = "https://api.buffer.com"
@@ -45,8 +46,7 @@ def scheduled_input(channel_id: str, asset_id: str, text: str, when: datetime, n
     if channel_id != EXPECTED_CHANNEL_ID:
         raise ValueError("Wrong TikTok destination")
     _id(asset_id)
-    if not isinstance(text, str) or not text.strip() or len(text) > 2000:
-        raise ValueError("Invalid caption")
+    text = validate_caption(text)
     if when.tzinfo is None or now.tzinfo is None or when <= now:
         raise ValueError("Post time must be timezone-aware and in the future")
     nepal = when.astimezone(ZoneInfo("Asia/Kathmandu"))

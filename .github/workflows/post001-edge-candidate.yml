@@ -1,0 +1,38 @@
+name: Post 001 actual Edge Nepali synthesis
+on:
+  push:
+    branches: ['fix/post001-private-audio-assembly', main]
+    paths:
+      - 'src/edge_nepali_candidate.py'
+      - '.github/workflows/post001-edge-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: post001-edge-candidate-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  actual-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install no-key speech client and FFmpeg
+        run: |
+          python -m pip install -r requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Generate real Nepali narration with bounded retries
+        run: python -m src.edge_nepali_candidate --output "$RUNNER_TEMP/nepali-candidate"
+      - name: Retain only candidate diagnostic metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: post001-nepali-candidate-report
+          path: ${{ runner.temp }}/nepali-candidate/report.json
+          if-no-files-found: error
+          retention-days: 3
