@@ -1,0 +1,67 @@
+{
+  "version": 5,
+  "release_enabled": false,
+  "timezone": "America/New_York",
+  "slots": {
+    "morning": {
+      "time": "07:00",
+      "selection": "unused_verified_verse",
+      "duration_seconds": [
+        30,
+        60
+      ],
+      "target_shots": [
+        8,
+        12
+      ]
+    },
+    "evening": {
+      "time": "20:00",
+      "selection": "next_confirmed_story_episode",
+      "duration_seconds": [
+        60,
+        180
+      ],
+      "target_shots": [
+        15,
+        25
+      ]
+    }
+  },
+  "video": {
+    "width": 2160,
+    "height": 3840,
+    "fps": 30,
+    "style": "photorealistic cinematic character performance",
+    "subtitles": false,
+    "footer": false,
+    "still_image_fallback": false,
+    "eye_overlays": false,
+    "flame_overlays": false,
+    "require_content_specific_motion": true
+  },
+  "audio": {
+    "preserve_approved_voice": true,
+    "require_dry_narration": true,
+    "added_reverb": false,
+    "duplicate_voice": false,
+    "licensed_music": true,
+    "measured_speech_timeline": true
+  },
+  "destinations": {
+    "tiktok": {
+      "provider": "Buffer",
+      "existing_channel": true
+    }
+  },
+  "release_gates": [
+    "validated voice and language",
+    "genuine motion",
+    "licensed assets",
+    "actual MP4 review",
+    "durable reservation and reconciliation",
+    "verified destination",
+    "measured sustainable zero-additional-cost capacity"
+  ],
+  "paid_generation_allowed": false
+}
