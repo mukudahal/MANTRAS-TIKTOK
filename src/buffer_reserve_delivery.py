@@ -1,0 +1,186 @@
+"""Private reserve -> Buffer delivery coordinator; not a renderer.
+
+Run on one durable private host only. Explicit bootstrap is separate from
+delivery; never recreate missing state during a scheduled job. No automatic
+retry after uncertain upload/create, and no legacy publisher fallback.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import sqlite3
+from contextlib import closing
+
+from .buffer_delivery_transport import upload_video, create_scheduled_post
+from .buffer_preflight import verify_channel, EXPECTED_CHANNEL_ID
+from .buffer_queue_watchdog import windows, list_posts, reconcile, iso
+from .devotional_caption import validate_caption
+from .video_reserve import private_root, locked, _inventory, verify_media, ROOT
+
+DB_NAME = ".buffer-delivery.sqlite3"
+
+
+def initialize(root):
+    """Explicit one-time bootstrap; must never be called by scheduled delivery."""
+    root = private_root(root)
+    with locked(root):
+        path = root / DB_NAME
+        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+        os.close(fd)
+        with closing(sqlite3.connect(path)) as db:
+            db.execute("PRAGMA synchronous=FULL")
+            db.execute("""CREATE TABLE delivery (
+                number INTEGER PRIMARY KEY,
+                due TEXT NOT NULL UNIQUE,
+                content_id TEXT NOT NULL UNIQUE,
+                digest TEXT NOT NULL UNIQUE,
+                state TEXT NOT NULL CHECK(state IN ('upload_intent','asset_ready','create_intent','scheduled','sent')),
+                asset_id TEXT UNIQUE,
+                post_id TEXT UNIQUE
+            )""")
+            db.commit()
+
+
+def open_ledger(root):
+    path = root / DB_NAME
+    if path.is_symlink() or not path.is_file() or path.stat().st_mode & 0o077:
+        raise ValueError("Private durable delivery ledger missing or invalid; do not recreate")
+    db = sqlite3.connect(path.as_uri() + "?mode=rw", uri=True)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA synchronous=FULL")
+    return db
+
+
+def _read_policy():
+    return json.loads((ROOT / "data/production_style_v2.json").read_text(encoding="utf-8"))
+
+
+def _historical_ids():
+    records = json.loads((ROOT / "data/publication_history.json").read_text(encoding="utf-8"))
+    if not isinstance(records, list):
+        raise ValueError("Legacy history is invalid")
+    return {r["mantra_id"] for r in records}
+
+
+def deliver(root, api_key, channel_id, *, now=None, policy=None,
+            probe_media=None, channel_reader=verify_channel, posts_reader=list_posts,
+            uploader=upload_video, creator=create_scheduled_post):
+    """Schedule only approved, distinct reserve items into vacant future slots.
+
+    Persist every mutation intent before calling Buffer. An ambiguous result
+    requires reconciliation; a subsequent invocation never retries it.
+    """
+    now = now or datetime.now(timezone.utc)
+    policy = _read_policy() if policy is None else policy
+    release = policy["release"]
+    if release.get("enabled") is not True or release.get("owner_authorized_auto_publish") is not True:
+        raise ValueError("Production release remains held")
+    if channel_id != EXPECTED_CHANNEL_ID or not api_key.strip():
+        raise ValueError("Missing key or wrong destination")
+    root = private_root(root)
+    probe_kwargs = {} if probe_media is None else {"probe_media": probe_media}
+    with locked(root), closing(open_ledger(root)) as db:
+        rows = [dict(row) for row in db.execute("SELECT * FROM delivery ORDER BY number")]
+        if any(row["state"] not in {"scheduled", "sent"} for row in rows):
+            raise ValueError("Uncertain previous delivery; reconcile ledger before any new upload")
+        channel = channel_reader(api_key, channel_id)
+        if channel["queue_paused"] is not False:
+            raise ValueError("Buffer queue is paused or unknown")
+        past, future = windows(now)
+        dates = [d for d, _ in past + future]
+        unresolved = [datetime.fromisoformat(r["due"].replace("Z", "+00:00"))
+                      for r in rows if r["state"] == "scheduled"]
+        posts = posts_reader(api_key, min(dates + unresolved), max(dates + unresolved))
+        by_id = {p["id"]: p for p in posts}
+        for row in rows:
+            if row["state"] != "scheduled":
+                continue
+            post = by_id.get(row["post_id"])
+            if (not post or iso(datetime.fromisoformat(post["dueAt"].replace("Z", "+00:00"))) != row["due"]
+                    or post["status"] not in {"scheduled", "sending", "sent"}):
+                raise ValueError("Previously scheduled delivery missing or failed; reconcile first")
+            if post["status"] == "sent":
+                db.execute("UPDATE delivery SET state='sent' WHERE number=?", (row["number"],))
+                db.commit()
+            elif datetime.fromisoformat(row["due"].replace("Z", "+00:00")) <= now:
+                raise ValueError("Overdue delivery not confirmed; reconcile first")
+        status = reconcile(now, posts)
+        known = {r["post_id"] for r in rows}
+        if any(s["future"] and any(p not in known for p in s["buffer_post_ids"]) for s in status):
+            raise ValueError("Untracked future Buffer post; reconcile before delivery")
+        missing = {s["due_utc"] for s in status if s["future"] and s["state"] == "missing"}
+        used_ids = {r["content_id"] for r in rows} | _historical_ids()
+        used_hashes = {r["digest"] for r in rows}
+        ready = [r for r in _inventory(root, **probe_kwargs)
+                 if r["content_id"] not in used_ids and r["output_sha256"] not in used_hashes]
+        if not rows:
+            required = policy["schedule"]["reserve"]["minimum_ready_before_first_release"]
+            if len(ready) < required or any(sum(r["slot"] == s for r in ready) < 2
+                                            for s in ("morning", "evening")):
+                raise ValueError("First release requires four distinct approved videos, two per slot")
+        number = max((r["number"] for r in rows), default=0) + 1
+        result = []
+        for due, slot in future:
+            if iso(due) not in missing:
+                continue
+            available = [r for r in ready if r["slot"] == slot]
+            if number == 1:
+                first = policy["first_post"]["content_id"]
+                available = [r for r in available if r["content_id"] == first]
+                if not available:
+                    break
+            if not available:
+                break  # preserve publication order; no speculative later slots
+            item = available[0]
+            folder = root / item["content_id"]
+            receipt = json.loads((folder / "review.json").read_text(encoding="utf-8"))
+            media = folder / "video.mp4"
+            verify_media(media, receipt, **probe_kwargs)
+            caption = validate_caption(f"#{number:03d} " + validate_caption(receipt.get("caption")))
+            # Re-check the slot immediately before creating an irreversible intent.
+            live = posts_reader(api_key, due, due)
+            if live:
+                raise ValueError("Buffer slot no longer vacant; reconcile before delivery")
+            actual_now = datetime.now(timezone.utc)
+            if due <= max(now, actual_now):
+                raise ValueError("Publication slot elapsed before delivery")
+            db.execute("INSERT INTO delivery(number,due,content_id,digest,state) VALUES(?,?,?,?,'upload_intent')",
+                       (number, iso(due), item["content_id"], item["output_sha256"]))
+            db.commit()
+            asset = uploader(api_key, media.read_bytes(), item["output_sha256"])
+            db.execute("UPDATE delivery SET asset_id=?,state='asset_ready' WHERE number=?", (asset, number))
+            db.commit()
+            # Recheck after potentially long upload; do not create a duplicate.
+            if posts_reader(api_key, due, due):
+                raise ValueError("Buffer slot filled after asset upload; reconcile first")
+            db.execute("UPDATE delivery SET state='create_intent' WHERE number=?", (number,))
+            db.commit()
+            receipt = creator(api_key, asset, caption, due, datetime.now(timezone.utc))
+            db.execute("UPDATE delivery SET post_id=?,state='scheduled' WHERE number=?",
+                       (receipt["post_id"], number))
+            db.commit()
+            result.append({"number": number, "content_id": item["content_id"],
+                           "due": iso(due), "post_id": receipt["post_id"]})
+            ready.remove(item)
+            number += 1
+        return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path, help="Durable private reserve path")
+    parser.add_argument("--initialize", action="store_true", help="One-time explicit ledger bootstrap only")
+    args = parser.parse_args()
+    if args.initialize:
+        initialize(args.root)
+        return 0
+    result = deliver(args.root, os.environ.get("BUFFER_API_KEY", ""), os.environ.get("BUFFER_CHANNEL_ID", ""))
+    print(json.dumps({"scheduled": result}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
