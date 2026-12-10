@@ -14,6 +14,9 @@ def fetch_asset(relative_path: str, registry=None, session=None):
     p = Path(relative_path)
     if p.is_absolute() or ".." in p.parts:
         raise ValueError("Unsafe path")
+    # Owner retired the old photographic background, even if cached or licensed.
+    if p.as_posix() == "assets/backgrounds/himalaya_sunrise.jpg":
+        raise PermissionError("Retired graphic: never download or reuse")
     registry = registry if registry is not None else read_licenses()
     meta = registry.get(p.as_posix())
     if not meta or meta.get("license") not in VALID_RIGHTS:
