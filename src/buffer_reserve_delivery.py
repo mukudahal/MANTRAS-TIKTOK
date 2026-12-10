@@ -18,6 +18,7 @@ from .buffer_delivery_transport import upload_video, create_scheduled_post
 from .buffer_preflight import verify_channel, EXPECTED_CHANNEL_ID
 from .buffer_queue_watchdog import windows, list_posts, reconcile, iso, tiktok_receipt
 from .devotional_caption import validate_caption
+from .daily_editorial import choose, editorial_catalog, load_editorial_policy, scene_hashes
 from .video_reserve import private_root, locked, _inventory, verify_media, ROOT
 
 DB_NAME = ".buffer-delivery.sqlite3"
@@ -93,7 +94,8 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
     requires reconciliation; a subsequent invocation never retries it.
     """
     now = now or datetime.now(timezone.utc)
-    policy = _read_policy() if policy is None else policy
+    default_policy = policy is None
+    policy = _read_policy() if default_policy else policy
     release = policy["release"]
     if release.get("enabled") is not True or release.get("owner_authorized_auto_publish") is not True:
         raise ValueError("Production release remains held")
@@ -126,6 +128,7 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
                     raise ValueError("Buffer reports sent without a verified TikTok receipt")
                 db.execute("UPDATE delivery SET state='sent' WHERE number=?", (row["number"],))
                 db.commit()
+                row["state"] = "sent"
             elif post.get("schedulingType") != "automatic":
                 raise ValueError("Previously reserved post is not set to publish automatically")
             elif datetime.fromisoformat(row["due"].replace("Z", "+00:00")) <= now:
@@ -146,11 +149,33 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
                        ("editorial_key", "editorial_key"), ("canonical_text_sha256", "canonical_text_sha256"))
                ) for r in rows):
             raise ValueError("Archived review evidence missing or changed; reconcile before delivery")
+        editor = load_editorial_policy(ROOT) if default_policy else policy.get("daily_editorial")
+        past_scenes = set()
+        if editor is not None:
+            verses, serial = editorial_catalog(policy, ROOT)
+            materials = {m["key"]: m for m in verses + serial}
+            if any(key.startswith("story_") for key in old_keys):
+                raise ValueError("Legacy evening history requires reviewed episode reconciliation")
+            for row in rows:
+                archived_receipt = json.loads((root / row["content_id"] / "review.json").read_text(encoding="utf-8"))
+                if row["editorial_key"] not in materials:
+                    raise ValueError("Previous delivery lacks a known editorial script; reconcile before proceeding")
+                past_scenes.update(scene_hashes(archived_receipt, materials[row["editorial_key"]], past_scenes))
         old_keys |= {r["editorial_key"] for r in rows}
         old_text_hashes |= {r["canonical_text_sha256"] for r in rows}
         ready = [r for r in reserve if r["content_id"] not in used_ids
                  and r["output_sha256"] not in used_hashes and r["editorial_key"] not in old_keys
                  and r["canonical_text_sha256"] not in old_text_hashes]
+        if editor is not None:
+            approved_ready = []
+            for item in ready:
+                material = materials.get(item["editorial_key"])
+                if material is None:
+                    continue
+                evidence = json.loads((root / item["content_id"] / "review.json").read_text(encoding="utf-8"))
+                scene_hashes(evidence, material, past_scenes)
+                approved_ready.append(item)
+            ready = approved_ready
         if not rows:
             required = policy["schedule"]["reserve"]["minimum_ready_before_first_release"]
             if len(ready) < required or any(sum(r["slot"] == s for r in ready) < 2
@@ -171,11 +196,18 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
                     raise ValueError("Locked first mantra is not in the approved reserve")
             if not available:
                 break  # preserve publication order; no speculative later slots
-            item = available[0]
+            if editor is not None:
+                item = choose(slot, available, verses, serial, rows, used_verse_keys=old_keys)
+                if item is None:
+                    break  # never fill an evening gap by skipping ahead
+            else:
+                item = available[0]
             folder = root / item["content_id"]
             receipt = json.loads((folder / "review.json").read_text(encoding="utf-8"))
             media = folder / "video.mp4"
             verify_media(media, receipt, **probe_kwargs)
+            if editor is not None:
+                current_scenes = scene_hashes(receipt, materials[item["editorial_key"]], past_scenes)
             caption = validate_caption(f"#{number:03d} " + validate_caption(receipt.get("caption")))
             # Re-check the slot immediately before creating an irreversible intent.
             live = posts_reader(api_key, due, due)
@@ -205,6 +237,9 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
             db.commit()
             result.append({"number": number, "content_id": item["content_id"],
                            "due": iso(due), "post_id": receipt["post_id"]})
+            if editor is not None:
+                past_scenes.update(current_scenes)
+                rows.append({"editorial_key": item["editorial_key"], "state": "scheduled", "due": iso(due)})
             ready.remove(item)
             number += 1
         return result
