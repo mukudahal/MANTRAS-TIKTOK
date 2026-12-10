@@ -1,0 +1,150 @@
+{
+  "fps": 24,
+  "final_approved": false,
+  "shots": [
+    {
+      "id": 1,
+      "from": 0,
+      "to": 4,
+      "label": "Kurukshetra flag and chariot, wide",
+      "direction": "Flag moves with the wind; stable sunlight and frame",
+      "clip": "shot-01.mp4",
+      "sha256": null,
+      "source_kind": null,
+      "reviewer": null,
+      "review": {}
+    },
+    {
+      "id": 2,
+      "from": 4,
+      "to": 10,
+      "label": "Teaching begins, medium two-shot",
+      "direction": "Krishna raises a connected arm; Arjuna holds eyeline",
+      "clip": "shot-02.mp4",
+      "sha256": null,
+      "source_kind": null,
+      "reviewer": null,
+      "review": {}
+    },
+    {
+      "id": 3,
+      "from": 10,
+      "to": 16,
+      "label": "Krishna's close-up",
+      "direction": "Match approved Sanskrit speech; stable face and costume",
+      "clip": "shot-03.mp4",
+      "sha256": null,
+      "source_kind": null,
+      "reviewer": null,
+      "review": {}
+    },
+    {
+      "id": 4,
+      "from": 16,
+      "to": 22,
+      "label": "Conversation axis, over Arjuna's shoulder",
+      "direction": "Krishna finishes the verse; Arjuna does not mouth the words",
+      "clip": "shot-04.mp4",
+      "sha256": null,
+      "source_kind": null,
+      "reviewer": null,
+      "review": {}
+    },
+    {
+      "id": 5,
+      "from": 22,
+      "to": 28,
+      "label": "Chariot, side view",
+      "direction": "Nepali is voiceover; both actors move naturally",
+      "clip": "shot-05.mp4",
+      "sha256": null,
+      "source_kind": null,
+      "reviewer": null,
+      "review": {}
+    },
+    {
+      "id": 6,
+      "from": 28,
+      "to": 34,
+      "label": "Open palm teaching gesture",
+      "direction": "Shoulder, elbow and wrist remain connected; no overlay",
+      "clip": "shot-06.mp4",
+      "sha256": null,
+      "source_kind": null,
+      "reviewer": null,
+      "review": {}
+    },
+    {
+      "id": 7,
+      "from": 34,
+      "to": 40,
+      "label": "Arjuna listens, reaction close-up",
+      "direction": "Gaze settles; expression relaxes gradually",
+      "clip": "shot-07.mp4",
+      "sha256": null,
+      "source_kind": null,
+      "reviewer": null,
+      "review": {}
+    },
+    {
+      "id": 8,
+      "from": 40,
+      "to": 46,
+      "label": "Wide chariot conversation",
+      "direction": "Actor and chariot orientation continuous with earlier angles",
+      "clip": "shot-08.mp4",
+      "sha256": null,
+      "source_kind": null,
+      "reviewer": null,
+      "review": {}
+    },
+    {
+      "id": 9,
+      "from": 46,
+      "to": 52,
+      "label": "Namaste begins in continuous medium framing",
+      "direction": "Both forearms rise and palms meet naturally",
+      "clip": "shot-09.mp4",
+      "sha256": null,
+      "source_kind": null,
+      "reviewer": null,
+      "review": {}
+    },
+    {
+      "id": 10,
+      "from": 52,
+      "to": 58,
+      "label": "Bowing in reverence",
+      "direction": "Continue the pose; catch relaxed shoulders and controlled head bow",
+      "clip": "shot-10.mp4",
+      "sha256": null,
+      "source_kind": null,
+      "reviewer": null,
+      "review": {}
+    },
+    {
+      "id": 11,
+      "from": 58,
+      "to": 64,
+      "label": "Brass diya beside chariot",
+      "direction": "Flame stays physically connected to wick; no composited flame effect",
+      "clip": "shot-11.mp4",
+      "sha256": null,
+      "source_kind": null,
+      "reviewer": null,
+      "review": {}
+    },
+    {
+      "id": 12,
+      "from": 64,
+      "to": 68,
+      "label": "Oil lamp or wider Kurukshetra, conclusion",
+      "direction": "Continue same place and time; gentle fade",
+      "clip": "shot-12.mp4",
+      "sha256": null,
+      "source_kind": null,
+      "reviewer": null,
+      "review": {}
+    }
+  ]
+}
