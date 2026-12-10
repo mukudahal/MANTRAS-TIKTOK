@@ -42,6 +42,11 @@ def initialize(root):
                 post_id TEXT UNIQUE
             )""")
             db.commit()
+        directory_fd = os.open(root, os.O_DIRECTORY)
+        try:
+            os.fsync(directory_fd)
+        finally:
+            os.close(directory_fd)
 
 
 def open_ledger(root):
@@ -130,8 +135,10 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
             if number == 1:
                 first = policy["first_post"]["content_id"]
                 available = [r for r in available if r["content_id"] == first]
+                if not available and slot == "evening":
+                    continue  # the locked first post is a morning mantra
                 if not available:
-                    break
+                    raise ValueError("Locked first mantra is not in the approved reserve")
             if not available:
                 break  # preserve publication order; no speculative later slots
             item = available[0]
