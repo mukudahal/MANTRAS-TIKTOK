@@ -129,7 +129,7 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
         number = max((r["number"] for r in rows), default=0) + 1
         result = []
         for due, slot in future:
-            if iso(due) not in missing:
+            if iso(due) not in missing or (rows and iso(due) <= rows[-1]["due"]):
                 continue
             available = [r for r in ready if r["slot"] == slot]
             if number == 1:
