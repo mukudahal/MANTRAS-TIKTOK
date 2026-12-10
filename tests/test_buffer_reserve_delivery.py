@@ -1,0 +1,133 @@
+import hashlib
+from datetime import datetime, timezone
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from src.buffer_reserve_delivery import initialize, deliver, open_ledger
+from src.buffer_preflight import EXPECTED_CHANNEL_ID
+from src.buffer_queue_watchdog import iso
+from src.video_reserve import stage, REVIEW_FIELDS
+
+NOW = datetime(2035, 1, 1, 10, tzinfo=timezone.utc)
+CAPTION = "गायत्री मन्त्रको सरल नेपाली अर्थ। ऋग्वेद ३.६२.१०\n#गायत्रीमन्त्र #संस्कृत #NepaliBhakti"
+POLICY = {"release": {"enabled": True, "owner_authorized_auto_publish": True},
+          "schedule": {"reserve": {"minimum_ready_before_first_release": 4}},
+          "first_post": {"content_id": "rigveda_3_62_10"}}
+
+
+def probe(path):
+    return {"streams": [
+        {"codec_type":"video","codec_name":"h264","width":2160,"height":3840,"avg_frame_rate":"30/1"},
+        {"codec_type":"audio","codec_name":"aac"}], "format":{"duration":"60"}}
+
+
+class DeliveryTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name) / "reserve"
+        self.video = Path(tmp.name) / "input.mp4"
+        self.posts = []
+        self.uploads = []
+        self.creates = []
+        self.addCleanup(patch.stopall)
+        patch("src.buffer_reserve_delivery._historical_ids", return_value=set()).start()
+
+    def add(self, name, slot):
+        self.video.write_bytes(name.encode())
+        stage(self.root, self.video, {"content_id":name, "slot":slot,
+              "output_sha256":hashlib.sha256(self.video.read_bytes()).hexdigest(),
+              "review_reference":"mock-reviewed", "caption":CAPTION,
+              **dict.fromkeys(REVIEW_FIELDS, True)}, probe_media=probe)
+
+    def fill(self):
+        for name, slot in (("rigveda_3_62_10","morning"),("other","morning"),
+                           ("story_a","evening"),("story_b","evening")):
+            self.add(name, slot)
+
+    def read(self, key, start, end):
+        return [p for p in self.posts if iso(start) <= p["dueAt"] <= iso(end)]
+
+    def upload(self, key, media, digest):
+        self.uploads.append(media)
+        return str(len(self.uploads)).zfill(24)
+
+    def create(self, key, asset, caption, due, now):
+        self.creates.append(caption)
+        post_id = str(len(self.creates) + 100).zfill(24)
+        self.posts.append({"id":post_id,"channelId":EXPECTED_CHANNEL_ID,
+                           "dueAt":iso(due),"status":"scheduled"})
+        return {"post_id":post_id}
+
+    def run_delivery(self, **kwargs):
+        options = dict(now=NOW, policy=POLICY, probe_media=probe,
+                       channel_reader=lambda *a: {"queue_paused":False},
+                       posts_reader=self.read, uploader=self.upload, creator=self.create)
+        options.update(kwargs)
+        return deliver(self.root, "mock-key", EXPECTED_CHANNEL_ID, **options)
+
+    def test_four_slots_and_restart_no_duplicate(self):
+        self.fill()
+        initialize(self.root)
+        result = self.run_delivery()
+        self.assertEqual(len(result), 4)
+        self.assertEqual(result[0]["content_id"], "rigveda_3_62_10")
+        self.assertEqual([r["number"] for r in result], [1,2,3,4])
+        self.assertEqual(self.run_delivery(), [])
+        self.assertEqual(len(self.uploads), 4)
+        self.assertEqual(len(self.creates), 4)
+
+    def test_release_hold_and_missing_ledger_and_bootstrap_shortfall(self):
+        self.add("rigveda_3_62_10", "morning")
+        with self.assertRaisesRegex(ValueError, "held"):
+            self.run_delivery(policy={"release":{"enabled":False}})
+        with self.assertRaisesRegex(ValueError, "ledger missing"):
+            self.run_delivery()
+        initialize(self.root)
+        with self.assertRaisesRegex(ValueError, "four distinct"):
+            self.run_delivery()
+        self.assertEqual(self.uploads, [])
+
+    def test_uncertain_create_is_not_retried_after_restart(self):
+        self.fill()
+        initialize(self.root)
+        def uncertain(*args):
+            raise TimeoutError("response lost")
+        with self.assertRaises(TimeoutError):
+            self.run_delivery(creator=uncertain)
+        db = open_ledger(self.root)
+        try:
+            self.assertEqual(db.execute("SELECT state FROM delivery").fetchone()[0], "create_intent")
+        finally:
+            db.close()
+        with self.assertRaisesRegex(ValueError, "Uncertain previous"):
+            self.run_delivery()
+        self.assertEqual(len(self.uploads), 1)
+        self.assertEqual(self.creates, [])
+
+    def test_untracked_slot_blocks_before_upload(self):
+        self.fill()
+        initialize(self.root)
+        self.posts.append({"id":"manual","channelId":EXPECTED_CHANNEL_ID,
+                           "dueAt":"2035-01-01T12:00:00Z","status":"scheduled"})
+        with self.assertRaisesRegex(ValueError, "Untracked future"):
+            self.run_delivery()
+        self.assertEqual(self.uploads, [])
+
+    def test_paused_queue_blocks(self):
+        self.fill()
+        initialize(self.root)
+        with self.assertRaisesRegex(ValueError, "paused"):
+            self.run_delivery(channel_reader=lambda *a: {"queue_paused":True})
+        self.assertEqual(self.uploads, [])
+
+    def test_ledger_cannot_be_reinitialized(self):
+        initialize(self.root)
+        with self.assertRaises(FileExistsError):
+            initialize(self.root)
+
+
+if __name__ == "__main__":
+    unittest.main()
