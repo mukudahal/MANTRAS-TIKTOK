@@ -52,11 +52,6 @@
     "tiktok": {
       "provider": "Buffer",
       "existing_channel": true
-    },
-    "youtube": {
-      "enabled": false,
-      "require_verified_channel": true,
-      "require_independent_receipt": true
     }
   },
   "release_gates": [
