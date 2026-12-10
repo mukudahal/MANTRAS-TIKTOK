@@ -152,7 +152,7 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
         editor = load_editorial_policy(ROOT) if default_policy else policy.get("daily_editorial")
         past_scenes = set()
         if editor is not None:
-            verses, serial = editorial_catalog(policy, ROOT)
+            verses, serial = editorial_catalog(editor, ROOT)
             materials = {m["key"]: m for m in verses + serial}
             if any(key.startswith("story_") for key in old_keys):
                 raise ValueError("Legacy evening history requires reviewed episode reconciliation")

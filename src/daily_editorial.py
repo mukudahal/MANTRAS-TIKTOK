@@ -39,6 +39,7 @@ def editorial_catalog(cfg, root=ROOT):
         beats = [{"id": "recitation", "text": row["sanskrit"], "citation": row["reference"]},
                  {"id": "meaning", "text": row["nepali_explanation"], "citation": row["reference"]}]
         verses[ident] = {"key": "verse_" + ident, "slot": "morning",
+                          "title": row.get("title") or f'{row["source"]} {row["reference"]}',
                           "canonical_text": row["sanskrit"], "beats": beats}
     seen = set()
     for story_id in cfg["story_order"]:
@@ -56,7 +57,7 @@ def editorial_catalog(cfg, root=ROOT):
                               "direction": "Use a new composition; do not reuse the previous shot file."})
             beats.extend({**s, "id": s["beat_id"]} for s in episode["scenes"])
             serial.append({"key": "story_" + episode["id"], "slot": "evening",
-                           "story_id": story_id, "episode": episode["part"],
+                           "story_id": story_id, "episode": episode["part"], "title": episode["title"],
                            "canonical_text": episode["narration_nepali"], "beats": beats})
     for material in [*verses.values(), *serial]:
         material["script_sha256"] = canonical_hash(material)

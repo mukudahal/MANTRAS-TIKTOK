@@ -184,6 +184,13 @@ class DeliveryTests(unittest.TestCase):
             self.assertNotIn(b"story_b", self.uploads)
             self.assertEqual(self.run_delivery(policy=policy), [])
 
+    def test_default_policy_uses_real_editorial_catalog(self):
+        initialize(self.root)
+        with patch("src.buffer_reserve_delivery._read_policy", return_value=POLICY):
+            with self.assertRaisesRegex(ValueError, "four distinct"):
+                self.run_delivery(policy=None)
+        self.assertEqual(self.uploads, [])
+
     def test_ledger_cannot_be_reinitialized(self):
         initialize(self.root)
         with self.assertRaises(FileExistsError):
