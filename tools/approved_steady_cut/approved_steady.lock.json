@@ -1,0 +1,44 @@
+{
+  "approved_bytes": 6917076,
+  "approved_sha256": "89d170220bece002ee61649a3e14a0ef49c6fac5bf276991863637797acf0642",
+  "art_sha256": {
+    "board-d.png": "075d58e6cadb86912a108028e5b360daec5bea381a48f36b9ad30eca7037eff8",
+    "episode.json": "27739cb827307a6096f71ff874d9c33c57dabe0e52062da872b3952777268bdf",
+    "storyboard-a.png": "23b444586801f759838c32a71884c344f49d631a8e0fb895597bc23d36de6149",
+    "storyboard-b.png": "6c1665c795483513a979c99584321fd95e5e73aca846f73717256ee8b40653d2",
+    "storyboard-c.png": "a93bfa45811324aeb4ab61e072677d23d30512888f6c7c7f68c0d21c7a6b80d7"
+  },
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "duration": 68,
+  "fps": 24,
+  "frames": 1632,
+  "sha256": {
+    "Ambience.wav": "9510c9178eb73be54392920e43e114b7ba1e2770bd1c87bfae63332712cb32ae",
+    "Bansuri.wav": "c1dbcfd2fd0c5ef59d7407599d6580168b74798e3d75bc6ebfc0aa3058e08cbf",
+    "Narration.wav": "0fdd414934e8396017092325091c305b05a9c1720fea5608be018f3c3f10fa85",
+    "Nepali.wav": "7c5df27957603035203424bcbe605203256b4eb32a72a0b441d5211265504f30",
+    "Sanskrit.wav": "926d41c01ae3acdf73d851b4d37e8ea69767f13d10fef9b69a90cab9d6df439a",
+    "Tanpura.wav": "b84e09bc5c158de75f9c826a37446a7cae9bd70118004936683ee9ceb073662b",
+    "approved.srt": "8496c42ace1504ab69c8eefcce4a9fbe60cb105912bf0f8078a3092b96fe814c",
+    "source.ass": "40f0aa0bbdbef0fdd1b8d0ae4b4cccff98dc50222dd8cc687f9d724285c7e45d",
+    "timeline.json": "83d005e704b4fb259e38b653ba66c826933007a8c25ed7d784dc10b6200f81db"
+  },
+  "shot_bounds": [
+    0,
+    4,
+    10,
+    16,
+    22,
+    28,
+    34,
+    40,
+    46,
+    52,
+    58,
+    64,
+    68
+  ]
+}
