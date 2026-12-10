@@ -46,4 +46,25 @@ class V4(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"approval"):
                 render(m,root,root,{},final=True)
 
+class RecoveredReview(unittest.TestCase):
+    def test_final_never_accepts_recovered_master(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            with self.assertRaisesRegex(ValueError,"review-only"):
+                render(root/"plan.json",root,root,{},final=True,recovered_master=True)
+
+    def test_missing_private_audio_fails_without_output(self):
+        from recovered_audio import recover
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            with self.assertRaisesRegex(ValueError,"Missing or changed"):
+                recover(root,root/"out",{"duration":68,"sha256":{
+                    "Narration.wav":"0"*64,"approved.srt":"1"*64}})
+            self.assertFalse((root/"out").exists())
+
+    def test_recovered_duration_is_episode_specific(self):
+        from recovered_audio import recover
+        with self.assertRaisesRegex(ValueError,"specific to Gita"):
+            recover(Path("."),Path("."),{"duration":67})
+
 if __name__=="__main__":unittest.main()
