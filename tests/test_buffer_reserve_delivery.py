@@ -33,12 +33,14 @@ class DeliveryTests(unittest.TestCase):
         self.uploads = []
         self.creates = []
         self.addCleanup(patch.stopall)
-        patch("src.buffer_reserve_delivery._historical_ids", return_value=set()).start()
+        patch("src.buffer_reserve_delivery._historical_ids", return_value=(set(), set(), set())).start()
 
     def add(self, name, slot):
         self.video.write_bytes(name.encode())
         stage(self.root, self.video, {"content_id":name, "slot":slot,
               "output_sha256":hashlib.sha256(self.video.read_bytes()).hexdigest(),
+              "editorial_key": ("verse_" if slot == "morning" else "story_") + name,
+              "canonical_text": "उदाहरणका लागि मात्र परीक्षण " + name,
               "review_reference":"mock-reviewed", "caption":CAPTION,
               **dict.fromkeys(REVIEW_FIELDS, True)}, probe_media=probe)
 
@@ -58,7 +60,7 @@ class DeliveryTests(unittest.TestCase):
         self.creates.append(caption)
         post_id = str(len(self.creates) + 100).zfill(24)
         self.posts.append({"id":post_id,"channelId":EXPECTED_CHANNEL_ID,
-                           "dueAt":iso(due),"status":"scheduled"})
+                           "dueAt":iso(due),"status":"scheduled","schedulingType":"automatic"})
         return {"post_id":post_id}
 
     def run_delivery(self, **kwargs):
@@ -121,6 +123,29 @@ class DeliveryTests(unittest.TestCase):
         initialize(self.root)
         with self.assertRaisesRegex(ValueError, "paused"):
             self.run_delivery(channel_reader=lambda *a: {"queue_paused":True})
+        self.assertEqual(self.uploads, [])
+
+    def test_sent_without_tiktok_receipt_is_never_confirmed_or_retried(self):
+        self.fill()
+        initialize(self.root)
+        self.run_delivery()
+        self.posts[0]["status"] = "sent"
+        with self.assertRaisesRegex(ValueError, "without a verified TikTok receipt"):
+            self.run_delivery()
+        db = open_ledger(self.root)
+        try:
+            self.assertEqual(db.execute("SELECT state FROM delivery WHERE number=1").fetchone()[0], "scheduled")
+        finally:
+            db.close()
+        self.assertEqual(len(self.uploads), 4)
+
+    def test_historical_aliases_block_first_release(self):
+        self.fill()
+        initialize(self.root)
+        with patch("src.buffer_reserve_delivery._historical_ids",
+                   return_value=(set(), {"story_story_a"}, set())):
+            with self.assertRaisesRegex(ValueError, "four distinct"):
+                self.run_delivery()
         self.assertEqual(self.uploads, [])
 
     def test_ledger_cannot_be_reinitialized(self):

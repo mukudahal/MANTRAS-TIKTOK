@@ -24,6 +24,8 @@ class ReserveTests(unittest.TestCase):
         self.source.write_bytes(name.encode())
         return {"content_id": name, "slot": slot,
                 "output_sha256": hashlib.sha256(self.source.read_bytes()).hexdigest(),
+                "editorial_key": ("verse_" if slot == "morning" else "story_") + name,
+                "canonical_text": "उदाहरणका लागि मात्र परीक्षण " + name,
                 "review_reference": "mock-test-evidence", **dict.fromkeys(REVIEW_FIELDS, True)}
 
     def test_four_distinct_items_balanced_then_replenish(self):
@@ -54,3 +56,20 @@ class ReserveTests(unittest.TestCase):
         stage(self.root, self.source, receipt, probe_media=media_probe)
         self.assertEqual(plan(self.root, consumed_hashes=[receipt["output_sha256"]],
                               probe_media=media_probe)["ready_total"], 0)
+
+
+    def test_reencode_or_punctuation_cannot_reserve_same_content(self):
+        original = self.item("first", "morning")
+        stage(self.root, self.source, original, probe_media=media_probe)
+        alias = self.item("alias", "morning")
+        with self.assertRaisesRegex(ValueError, "already reserved"):
+            stage(self.root, self.source, dict(alias, editorial_key=original["editorial_key"]), probe_media=media_probe)
+        with self.assertRaisesRegex(ValueError, "already reserved"):
+            stage(self.root, self.source, dict(alias, canonical_text="। " + original["canonical_text"] + " ॥"),
+                  probe_media=media_probe)
+
+    def test_missing_or_mismatched_editorial_identity_is_held(self):
+        story = self.item("sample", "evening")
+        for replacement in ({"editorial_key": "verse_gita_12_9"}, {"canonical_text": "English text only"}):
+            with self.assertRaises(ValueError):
+                stage(self.root, self.source, dict(story, **replacement), probe_media=media_probe)

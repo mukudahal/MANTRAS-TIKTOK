@@ -16,7 +16,7 @@ from contextlib import closing
 
 from .buffer_delivery_transport import upload_video, create_scheduled_post
 from .buffer_preflight import verify_channel, EXPECTED_CHANNEL_ID
-from .buffer_queue_watchdog import windows, list_posts, reconcile, iso
+from .buffer_queue_watchdog import windows, list_posts, reconcile, iso, tiktok_receipt
 from .devotional_caption import validate_caption
 from .video_reserve import private_root, locked, _inventory, verify_media, ROOT
 
@@ -37,6 +37,8 @@ def initialize(root):
                 due TEXT NOT NULL UNIQUE,
                 content_id TEXT NOT NULL UNIQUE,
                 digest TEXT NOT NULL UNIQUE,
+                editorial_key TEXT NOT NULL UNIQUE,
+                canonical_text_sha256 TEXT NOT NULL UNIQUE,
                 state TEXT NOT NULL CHECK(state IN ('upload_intent','asset_ready','create_intent','scheduled','sent')),
                 asset_id TEXT UNIQUE,
                 post_id TEXT UNIQUE
@@ -55,6 +57,10 @@ def open_ledger(root):
         raise ValueError("Private durable delivery ledger missing or invalid; do not recreate")
     db = sqlite3.connect(path.as_uri() + "?mode=rw", uri=True)
     db.row_factory = sqlite3.Row
+    columns = {row["name"] for row in db.execute("PRAGMA table_info(delivery)")}
+    if not {"editorial_key", "canonical_text_sha256"} <= columns:
+        db.close()
+        raise ValueError("Ledger lacks durable editorial identities; reconcile history before delivery")
     db.execute("PRAGMA synchronous=FULL")
     return db
 
@@ -67,7 +73,15 @@ def _historical_ids():
     records = json.loads((ROOT / "data/publication_history.json").read_text(encoding="utf-8"))
     if not isinstance(records, list):
         raise ValueError("Legacy history is invalid")
-    return {r["mantra_id"] for r in records}
+    ids, keys, text_hashes = set(), set(), set()
+    for record in records:
+        if not isinstance(record, dict) or not all(isinstance(record.get(k), str) and record[k].strip() for k in
+                   ("mantra_id", "editorial_key", "canonical_text_sha256")):
+            raise ValueError("Legacy publication history requires reviewed content identity")
+        ids.add(record["mantra_id"])
+        keys.add(record["editorial_key"])
+        text_hashes.add(record["canonical_text_sha256"])
+    return ids, keys, text_hashes
 
 
 def deliver(root, api_key, channel_id, *, now=None, policy=None,
@@ -108,8 +122,12 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
                     or post["status"] not in {"scheduled", "sending", "sent"}):
                 raise ValueError("Previously scheduled delivery missing or failed; reconcile first")
             if post["status"] == "sent":
+                if tiktok_receipt(post, now) is None:
+                    raise ValueError("Buffer reports sent without a verified TikTok receipt")
                 db.execute("UPDATE delivery SET state='sent' WHERE number=?", (row["number"],))
                 db.commit()
+            elif post.get("schedulingType") != "automatic":
+                raise ValueError("Previously reserved post is not set to publish automatically")
             elif datetime.fromisoformat(row["due"].replace("Z", "+00:00")) <= now:
                 raise ValueError("Overdue delivery not confirmed; reconcile first")
         status = reconcile(now, posts)
@@ -117,10 +135,22 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
         if any(s["future"] and any(p not in known for p in s["buffer_post_ids"]) for s in status):
             raise ValueError("Untracked future Buffer post; reconcile before delivery")
         missing = {s["due_utc"] for s in status if s["future"] and s["state"] == "missing"}
-        used_ids = {r["content_id"] for r in rows} | _historical_ids()
+        old_ids, old_keys, old_text_hashes = _historical_ids()
+        used_ids = {r["content_id"] for r in rows} | old_ids
         used_hashes = {r["digest"] for r in rows}
-        ready = [r for r in _inventory(root, **probe_kwargs)
-                 if r["content_id"] not in used_ids and r["output_sha256"] not in used_hashes]
+        reserve = _inventory(root, **probe_kwargs)
+        archived = {r["content_id"]: r for r in reserve}
+        if any(r["content_id"] not in archived or any(
+                   archived[r["content_id"]][reserve_field] != r[ledger_field]
+                   for reserve_field, ledger_field in (("output_sha256", "digest"),
+                       ("editorial_key", "editorial_key"), ("canonical_text_sha256", "canonical_text_sha256"))
+               ) for r in rows):
+            raise ValueError("Archived review evidence missing or changed; reconcile before delivery")
+        old_keys |= {r["editorial_key"] for r in rows}
+        old_text_hashes |= {r["canonical_text_sha256"] for r in rows}
+        ready = [r for r in reserve if r["content_id"] not in used_ids
+                 and r["output_sha256"] not in used_hashes and r["editorial_key"] not in old_keys
+                 and r["canonical_text_sha256"] not in old_text_hashes]
         if not rows:
             required = policy["schedule"]["reserve"]["minimum_ready_before_first_release"]
             if len(ready) < required or any(sum(r["slot"] == s for r in ready) < 2
@@ -154,8 +184,12 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
             actual_now = datetime.now(timezone.utc)
             if due <= max(now, actual_now):
                 raise ValueError("Publication slot elapsed before delivery")
-            db.execute("INSERT INTO delivery(number,due,content_id,digest,state) VALUES(?,?,?,?,'upload_intent')",
-                       (number, iso(due), item["content_id"], item["output_sha256"]))
+            db.execute(
+                """INSERT INTO delivery(number,due,content_id,digest,editorial_key,canonical_text_sha256,state)
+                VALUES(?,?,?,?,?,?,'upload_intent')""",
+                (number, iso(due), item["content_id"], item["output_sha256"],
+                 item["editorial_key"], item["canonical_text_sha256"]),
+            )
             db.commit()
             asset = uploader(api_key, media.read_bytes(), item["output_sha256"])
             db.execute("UPDATE delivery SET asset_id=?,state='asset_ready' WHERE number=?", (asset, number))

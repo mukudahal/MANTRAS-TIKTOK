@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'src/buffer_queue_watchdog.py'
+      - 'src/buffer_preflight.py'
+      - 'data/production_style_v2.json'
       - '.github/workflows/dual-daily-publish.yml'
   schedule:
     - cron: '0 4 * * *'
@@ -55,4 +57,4 @@ jobs:
         run: python -m src.buffer_queue_watchdog --mode "${RUN_MODE:-preflight}"
       - name: Report next action on failure
         if: failure()
-        run: echo "::error::Inspect the queue watchdog results. Missing media or failed delivery requires remediation; no legacy publisher or duplicate retry is invoked."
+        run: echo "::error::Inspect the queue watchdog results. A real queue or delivery discrepancy requires remediation; no publisher or retry was invoked."

@@ -9,11 +9,11 @@ The current delivery requirements, verified progress and next checkpoint are in
 | Item | Requirement |
 | --- | --- |
 | Destination | TikTok @mukundapdahal through Buffer |
-| Schedule | 06:00 and 19:00 Asia/Kathmandu |
+| Schedule | 07:00 and 20:00 America/New_York |
 | Morning | 30–60 seconds: Sanskrit chant, documented speaker/listener/context, Nepali meaning and practical reflection |
 | Evening | 60–180 seconds: original scripture-based Nepali story |
-| Narrator | Owner's own voice exclusively, with separate Sanskrit and Nepali profiles |
-| Visuals | Locked cinematic stylized-realistic 3D animation, 1080×1920 at 30 FPS |
+| Narrator | Verified owner takes or clone preferred; verified zero-cost language-specific fallback permitted |
+| Visuals | Locked cinematic stylized-realistic 3D animation, 2160×3840 at 30 FPS |
 | Automation | Automatic quality checks, durable originality history and safe recovery |
 | Cost | Zero additional expenditure target; capacity remains to be demonstrated |
 
@@ -35,12 +35,21 @@ Held owner-conditioned CPU/API samples have now been generated. **Neither valida
 Installation, language listings and model-card similarity claims do not prove
 correct Sanskrit chanting or a native Nepali cloned voice.
 
-The legacy [dual-platform scheduler](.github/workflows/dual-daily-publish.yml)
-contains the corrected Nepal times and permits only manual nonpublishing
-preflight. The [older preview workflow](.github/workflows/daily-mantras.yml)
-has no automatic schedule. Legacy YouTube/direct-TikTok code is retained,
-but the current destination is TikTok through Buffer. Buffer production
-upload, scheduling and publication verification remain outstanding.
+The [Buffer watchdog](.github/workflows/dual-daily-publish.yml) performs read-only
+preparation-window, recovery-window and delivery checks. It reports an intentional
+release hold separately from API failures and unexpected queue activity. It does
+not create media, queue posts, or attempt uploads, and a passing check does not
+mean production is ready. Before regular release, the current policy requires four
+distinct verified videos (two morning chants and two evening stories). The
+[older preview workflow](.github/workflows/daily-mantras.yml) has no automatic
+schedule. Buffer upload and publication remain unverified.
+The review receipt must include a stable `editorial_key` (`verse_` for the
+canonical chant or `story_` for the reviewed plot) and `canonical_text` (the
+reviewed core verse or spoken story in Devanagari). The private reserve and ledger
+reject reused IDs, content keys, normalized text and MP4 hashes; keep archival
+items and reconcile older ledger/history schemas without resetting them.
+Publication verification requires the destination TikTok video receipt, not
+a Buffer “sent” flag alone.
 
 The repository contains historical image-based preview renderers. They do not
 satisfy the approved genuine 3D animation target. See the
@@ -58,8 +67,8 @@ python -m src.dual_poster --mode preflight
 
 Media checks require FFmpeg/ffprobe and Devanagari fonts. The shared
 [CI environment](.github/actions/test-environment/action.yml) installs them.
-No preview command or environment flag enables a generic narrator under the
-owner-only policy. Future owner-clone generation requires a validated adapter.
+Preview flags cannot bypass the narration release checks. Each accepted voice
+requires separate evidence of language accuracy and usage rights.
 
 ## Privacy and separation
 

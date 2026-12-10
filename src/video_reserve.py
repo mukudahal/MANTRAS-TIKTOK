@@ -15,6 +15,7 @@ from pathlib import Path
 import re
 import shutil
 import tempfile
+import unicodedata
 import fcntl
 
 from .cinematic_assembly import probe
@@ -55,6 +56,31 @@ def locked(root):
         yield
 
 
+def editorial_identity(receipt, slot):
+    """Identify reviewed content independently of filenames and MP4 encoding.
+
+    The key is the canonical source/verse for chants or the stable plot ID
+    for stories. Text is the reviewed core verse (without invocation) or the
+    spoken story; normalized punctuation and spacing do not create novelty.
+    These fields do not substitute for source and editorial review.
+    """
+    key, text = receipt.get("editorial_key"), receipt.get("canonical_text")
+    prefix = "verse_" if slot == "morning" else "story_"
+    if not isinstance(key, str) or not NAME.fullmatch(key) or not key.startswith(prefix) or len(key) == len(prefix):
+        raise ValueError("Missing canonical verse or story identity")
+    if not isinstance(text, str) or not 12 <= len(text) <= 4000:
+        raise ValueError("Missing or oversized reviewed canonical text")
+    raw = unicodedata.normalize("NFKC", text).casefold()
+    normalized = "".join(
+        ch for ch in raw
+        if unicodedata.category(ch)[0] in {"L", "M", "N"}
+        and not 0x0951 <= ord(ch) <= 0x0954
+    )
+    if sum("\u0904" <= ch <= "\u0939" for ch in normalized) < 8:
+        raise ValueError("Canonical text must retain Sanskrit or Nepali in Devanagari")
+    return key, hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+
+
 def verify_receipt(receipt):
     if not isinstance(receipt, dict):
         raise ValueError("Review receipt required")
@@ -69,11 +95,12 @@ def verify_receipt(receipt):
         raise ValueError("Complete trusted review required; held candidate is not reserve-ready")
     if not isinstance(receipt.get("review_reference"), str) or not receipt["review_reference"].strip():
         raise ValueError("Missing review evidence reference")
-    return ident, slot, sha
+    key, text_sha = editorial_identity(receipt, slot)
+    return ident, slot, sha, key, text_sha
 
 
 def verify_media(path, receipt, *, probe_media=probe):
-    ident, slot, sha = verify_receipt(receipt)
+    ident, slot, sha, key, text_sha = verify_receipt(receipt)
     path = Path(path)
     if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= MAX_SINGLE_UPLOAD:
         raise ValueError("Expected regular MP4 within current upload size limit; larger files require qualified resumable upload")
@@ -93,11 +120,12 @@ def verify_media(path, receipt, *, probe_media=probe):
             or not lo <= float(data["format"]["duration"]) <= hi):
         raise ValueError("MP4 failed locked production format")
     return {"content_id": ident, "slot": slot, "output_sha256": sha,
+            "editorial_key": key, "canonical_text_sha256": text_sha,
             "bytes": path.stat().st_size}
 
 
 def _inventory(root, *, probe_media=probe):
-    result, hashes = [], set()
+    result, identities = [], set()
     for folder in sorted(root.iterdir()):
         if folder.name.startswith("."):
             continue
@@ -109,9 +137,10 @@ def _inventory(root, *, probe_media=probe):
                 raise ValueError("Missing or nonprivate reserve file")
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
         row = verify_media(media_path, receipt, probe_media=probe_media)
-        if row["content_id"] != folder.name or row["output_sha256"] in hashes:
+        keys = {(k, row[k]) for k in ("output_sha256", "editorial_key", "canonical_text_sha256")}
+        if row["content_id"] != folder.name or keys & identities:
             raise ValueError("Duplicate or mismatched reserve item")
-        hashes.add(row["output_sha256"])
+        identities.update(keys)
         result.append(row)
     return result
 
@@ -122,9 +151,9 @@ def stage(root, video, receipt, *, probe_media=probe):
     row = verify_media(video, receipt, probe_media=probe_media)
     with locked(root):
         existing = _inventory(root, probe_media=probe_media)
-        if any(x["content_id"] == row["content_id"] or
-               x["output_sha256"] == row["output_sha256"] for x in existing):
-            raise ValueError("Content or video already reserved")
+        if any(x[k] == row[k] for x in existing for k in
+               ("content_id", "output_sha256", "editorial_key", "canonical_text_sha256")):
+            raise ValueError("Verse, story, or video already reserved")
         target = root / row["content_id"]
         if target.exists() or target.is_symlink():
             raise ValueError("Reserve destination already exists")
