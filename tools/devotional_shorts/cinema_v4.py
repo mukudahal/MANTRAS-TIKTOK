@@ -59,7 +59,9 @@ def validate(root,plan,lock,width,height):
     if t!=lock["duration"]: raise ValueError("Visual runtime differs from locked audio")
     return out
 
-def render(manifest,assets,out,lock,final=False):
+def render(manifest,assets,out,lock,final=False,recovered_master=False):
+    if final and recovered_master:
+        raise ValueError('Recovered audio mode is review-only; use original locked sources for final')
     root=manifest.resolve().parent
     plan=json.loads(manifest.read_text())
     width,height=(1080,1920) if final else (540,960)
@@ -71,7 +73,12 @@ def render(manifest,assets,out,lock,final=False):
         raise ValueError("Install Noto Sans Devanagari Bold; no silent subtitle fallback")
     target=out/("Gita-12-9-V4-FINAL.mp4" if final else "Gita-12-9-V4-CINEMATIC-PREVIEW.mp4")
     if target.exists(): raise ValueError("Will not overwrite an existing review")
-    mix(assets,out,lock)
+    if recovered_master:
+        from recovered_audio import recover
+        receipt = recover(assets,out,lock)
+        (out/'audio_receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+    else:
+        mix(assets,out,lock)
     # FFmpeg filter paths are generated under a temporary directory. Captions
     # are the checksum-locked V3 phrase timeline, with no generated text.
     with tempfile.TemporaryDirectory(prefix="cinema-v4-") as temp:
@@ -81,7 +88,12 @@ def render(manifest,assets,out,lock,final=False):
             ff("-i",src,"-map","0:v:0","-an","-vf",f"scale={width}:{height}:flags=lanczos,setsar=1",
                "-pix_fmt","yuv420p","-c:v","libx264","-crf",15,"-preset","fast",part)
         lst=p/"shots.txt";lst.write_text("".join(f"file '{part.name}'\n" for part in parts))
-        caps=p/"speech.ass";caps.write_bytes((assets/"source.ass").read_bytes())
+        if recovered_master:
+            from recovered_audio import review_ass
+            caps=p/"speech.ass"
+            review_ass(out/"V4.srt",caps,lock["duration"])
+        else:
+            caps=p/"speech.ass";caps.write_bytes((assets/"source.ass").read_bytes())
         ff("-f","concat","-safe",1,"-i",lst,"-i",out/"V4-soundtrack.wav",
            "-map","0:v:0","-map","1:a:0","-vf",f"ass={caps}",
            "-c:v","libx264","-preset","fast","-crf",18 if final else 21,
@@ -95,7 +107,8 @@ def render(manifest,assets,out,lock,final=False):
             raise ValueError("Encoded audio failed mastering guard")
         (out/"render_receipt.json").write_text(json.dumps(
             {"review_still_required":True,"fps":plan["fps"],"frames":info["nb_read_frames"],
-             "width":width,"height":height,"sha256":checksum(candidate)},indent=2)+"\n")
+             "width":width,"height":height,"sha256":checksum(candidate),
+             "recovered_master":recovered_master,"publication_approved":False},indent=2)+"\n")
         with candidate.open("rb") as src, target.open("xb") as dst:
             import shutil
             shutil.copyfileobj(src,dst)
@@ -105,5 +118,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     for a in ("manifest","assets","out","lock"):p.add_argument(a,type=Path)
     p.add_argument("--final",action="store_true")
+    p.add_argument("--recovered-master",action="store_true",help="Reuse exact archived V4 soundtrack and locked captions for review only")
     a=p.parse_args()
-    print(render(a.manifest,a.assets,a.out,json.loads(a.lock.read_text()),final=a.final))
+    print(render(a.manifest,a.assets,a.out,json.loads(a.lock.read_text()),final=a.final,recovered_master=a.recovered_master))
