@@ -33,3 +33,18 @@ renderer is not imported or called by V4.
 
 Run regression tests with `python -m unittest discover -v -p test_v4.py`
 from this directory. No movie, narrator, or production workflow is bundled.
+
+## Recovering the existing mastered soundtrack
+
+If the original working stem directory is unavailable, the private Library retains
+`Gita-12-9-Original-Narration.wav`, `V4-soundtrack.wav` and `V4.srt`.
+Keep all three in the private ASSETS directory. For a fresh preview output directory:
+
+`python cinema_v4.py REVIEWED_MANIFEST ASSETS OUTPUT v4_audio_lock.json --recovered-master`
+
+The recovery path checks the archived master hash, original narration and SRT hashes,
+68-second PCM contract and measured mastering levels. It reconstructs only dialogue
+captions in the existing safe area; the original ASS title/closing overlays are not
+reconstructed. This is a review-only path: it still requires all twelve genuinely
+moving reviewed shots, does not resynthesize speech or approve publication, and
+cannot run with --final. No private audio is committed.
