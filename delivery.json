@@ -13,6 +13,11 @@
     "sha256": "77e9f5189d7220bcee5202fb2e19421ac0d5cadf2472a5f927b88a50de1c148c",
     "state": "draft"
   },
+  "bhagavad_gita_2_20": {
+    "caption_sha256": "50e4a6a133b5a3104af73e0255246c0ed562e4cfacdd8f912ccdcdfa67c1aa2a",
+    "sha256": "29b610218263623cad870f4de618bd1932c50a0d7d5080cf68a6d5b4f1564d4f",
+    "state": "upload_intent"
+  },
   "rigveda_3_62_10": {
     "asset_id": "6b1c15326f5bcb3838d5ba9f",
     "caption_sha256": "4e9cc73845c1039a90cdeb4cbd77865b0d07667b1a38a37322c3973c5d12ce78",
