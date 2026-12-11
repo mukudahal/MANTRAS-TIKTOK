@@ -178,6 +178,19 @@ class DeliveryTests(unittest.TestCase):
                 self.run_delivery(policy=policy)
             self.assertEqual(self.uploads, [])
             target.write_text(valid)
+            # Reusing a scene across two otherwise approved pending videos must
+            # fail before even Gayatri is uploaded, rather than mid-batch.
+            other = self.root / "other" / "review.json"
+            other_valid = other.read_text()
+            reused = json.loads(other_valid)
+            first_receipt = json.loads((self.root / "rigveda_3_62_10" / "review.json").read_text())
+            reused["daily_scene_review"]["scenes"][0]["sha256"] = first_receipt["daily_scene_review"]["scenes"][0]["sha256"]
+            other.write_text(json.dumps(reused))
+            with self.assertRaisesRegex(ValueError, "reused"):
+                self.run_delivery(policy=policy)
+            self.assertEqual(self.uploads, [])
+            self.assertEqual(self.creates, [])
+            other.write_text(other_valid)
             result = self.run_delivery(policy=policy)
             self.assertEqual([x["content_id"] for x in result],
                              ["rigveda_3_62_10", "story_a", "other"])
