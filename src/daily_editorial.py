@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 
 from .story_engine import compile_story
+from .scripture_catalog import load_catalog, require_morning_entry
+from .mantra_registry import fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "content-specific-v1"
@@ -41,6 +43,23 @@ def editorial_catalog(cfg, root=ROOT):
         verses[ident] = {"key": "verse_" + ident, "slot": "morning",
                           "title": row.get("title") or f'{row["source"]} {row["reference"]}',
                           "canonical_text": row["sanskrit"], "beats": beats}
+    # The source-verified scripture inventory is separate from production
+    # media approval. Use its existing validator and never admit held doctrine.
+    for row in load_catalog(root).values():
+        if row["kind"] not in {"mantra", "shloka"} or row["verification_status"] != "verified":
+            continue
+        if row["doctrinal_review"] == "pending":
+            continue
+        require_morning_entry(row)
+        ident = row["id"]
+        if not ID.fullmatch(ident) or ident in verses:
+            raise ValueError("Repeated or invalid verified verse identity")
+        if fingerprint(row["sanskrit"]) in {fingerprint(v["canonical_text"]) for v in verses.values()}:
+            raise ValueError("Repeated verified verse text across catalogs")
+        verses[ident] = {"key": "verse_" + ident, "slot": "morning",
+                         "title": row["title"], "canonical_text": row["sanskrit"],
+                         "beats": [{"id": "recitation", "text": row["sanskrit"], "citation": row["reference"]},
+                                   {"id": "meaning", "text": row["nepali_explanation"], "citation": row["reference"]}]}
     seen = set()
     for story_id in cfg["story_order"]:
         if not ID.fullmatch(story_id) or story_id in seen:

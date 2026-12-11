@@ -27,6 +27,15 @@ class DailyEditorialTests(unittest.TestCase):
         self.assertEqual([b["id"] for b in self.verses[0]["beats"]], ["recitation", "meaning"])
         self.assertEqual(self.b["beats"][0]["id"], "recap")
 
+    def test_verified_scripture_inventory_is_available_without_held_doctrine(self):
+        keys = [v["key"] for v in self.verses]
+        self.assertEqual(keys[0], "verse_rigveda_3_62_10")
+        self.assertGreaterEqual(len(keys), 61)
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertIn("verse_bhagavad_gita_2_47", keys)
+        self.assertNotIn("verse_bhagavad_gita_3_35", keys)
+        self.assertNotIn("verse_bhagavad_gita_2_16", keys)
+
     def test_new_morning_cannot_repeat(self):
         v = candidate(self.verses[0])
         self.assertEqual(choose("morning", [v], self.verses, self.serial, []), v)

@@ -29,9 +29,10 @@ Buffer request, generates a clip or publishes. Do not put real ledgers in Git.
   has burned-in subtitles disabled, unlike the separately approved Gita
   cut. The Gita sample and approved-cut renderer are not modified.
 - The approved daily series list currently contains only Nachiketa (two
-  episodes). The verified morning catalog currently contains only Gayatri.
-  A bigger verified content catalog and private, reviewed production media
-  are required for a daily run of fresh posts. The release stays held.
+  episodes). The morning planner now includes Gayatri and the existing validated Gita
+  inventory, excluding doctrinal holds. This is script eligibility only,
+  not approval of audio, visuals, or a finished video. More reviewed story
+  episodes and private production media are still required. The release stays held.
 
 A reviewed MP4 must carry the existing reserve receipt and an additional
 `daily_scene_review` with a reviewer, the preview's `script_sha256`, and
