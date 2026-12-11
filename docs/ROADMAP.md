@@ -3,6 +3,7 @@
 Owner specification: 2026-12-11. Applies exclusively to this repository and TikTok @mukundapdahal via Buffer. This supersedes contradictory older roadmap, schedule and release instructions; older records remain historical evidence. See [STATUS.md](STATUS.md) and [SOURCES.md](SOURCES.md).
 
 ## Binding requirements
+- Latest owner instruction: initial four videos are verses, not alternating story episodes. Automatic video approval requires 1080×1920 or 4K, 25–60s, H.264/AAC, full decode, no black frames, moving 3D, true peak below −1 dBFS, no clipping or silence over 2s, exact source captions and clean secrets scan. No human review is required for this technical approval. This does not certify pronunciation or remove duplicate-history checks.
 - Incremental cost $0/month until the owner supplies a different explicit budget. No paid resource or credential change without approval.
 - Morning 07:00 Eastern: unique verified Sanskrit sloka and Nepali meaning, 30–60s, 8–12 shots. Evening 20:00 Eastern: sequential Nepali devotional story, 60–180s, 15–25 shots. America/New_York with DST.
 - Production native portrait 2160×3840, 30fps, H.264/AAC 48kHz; actual articulated 3D motion, no still slideshows or artificial eye/flame overlays. 1080×1920 five-second smoke tests are engineering fixtures only.
