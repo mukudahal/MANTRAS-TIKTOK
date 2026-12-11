@@ -1,4 +1,5 @@
 import hashlib
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 import tempfile
@@ -146,6 +147,48 @@ class DeliveryTests(unittest.TestCase):
                    return_value=(set(), {"story_story_a"}, set())):
             with self.assertRaisesRegex(ValueError, "four distinct"):
                 self.run_delivery()
+        self.assertEqual(self.uploads, [])
+
+    def test_editorial_rules_used_before_mock_buffer_upload(self):
+        self.fill()
+        initialize(self.root)
+        folders = ("rigveda_3_62_10", "other", "story_a", "story_b")
+        materials = []
+        for name in folders:
+            path = self.root / name / "review.json"
+            receipt = json.loads(path.read_text())
+            m = dict(slot=receipt["slot"], key=receipt["editorial_key"],
+                     canonical_text=receipt["canonical_text"], script_sha256=name,
+                     beats=[{"id":"a"}, {"id":"b"}])
+            materials.append(m)
+            receipt["daily_scene_review"] = {"reviewer":"fixture", "script_sha256":name,
+                "scenes":[{"beat":b, "sha256":hashlib.sha256((name+b).encode()).hexdigest(),
+                           "source_kind":"generated_motion", "matches_beat":True,
+                           "style_continuity":True, "usage_rights":True} for b in ("a","b")]}
+            path.write_text(json.dumps(receipt))
+        target = self.root / "story_a" / "review.json"
+        valid = target.read_text()
+        broken = json.loads(valid)
+        broken["daily_scene_review"]["scenes"][0]["matches_beat"] = False
+        target.write_text(json.dumps(broken))
+        policy = {**POLICY, "daily_editorial": {"version":"content-specific-v1"}}
+        with patch("src.buffer_reserve_delivery.editorial_catalog",
+                   return_value=(materials[:2], materials[2:])):
+            with self.assertRaisesRegex(ValueError, "unrelated"):
+                self.run_delivery(policy=policy)
+            self.assertEqual(self.uploads, [])
+            target.write_text(valid)
+            result = self.run_delivery(policy=policy)
+            self.assertEqual([x["content_id"] for x in result],
+                             ["rigveda_3_62_10", "story_a", "other"])
+            self.assertNotIn(b"story_b", self.uploads)
+            self.assertEqual(self.run_delivery(policy=policy), [])
+
+    def test_default_policy_uses_real_editorial_catalog(self):
+        initialize(self.root)
+        with patch("src.buffer_reserve_delivery._read_policy", return_value=POLICY):
+            with self.assertRaisesRegex(ValueError, "four distinct"):
+                self.run_delivery(policy=None)
         self.assertEqual(self.uploads, [])
 
     def test_ledger_cannot_be_reinitialized(self):
