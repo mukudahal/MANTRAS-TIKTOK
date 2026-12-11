@@ -12,11 +12,11 @@
 | 6 | in progress | Complete QC and negative tests |
 | 7 | in progress | Durable private production worker |
 | 8 | in progress | Buffer connected; approved draft upload unverified |
-| 9 | not started | Four approved production videos |
+| 9 | complete | Four videos passed revised technical criteria on main, four verified drafts |
 | 10 | in progress | Actual worker and schedule, draft readiness, seven-day evidence |
 | 11 | not started | Release acceptance and authorization |
 
-Next task: complete technical media, actual render, audio, scripture and secrets CI gates, then production audio. No phase complete. Append dated PR/merge SHA and green main CI/deploy evidence only after verification. Do not record hypothetical passes.
+Next task: complete technical media, actual render, audio, scripture and secrets CI gates, then production audio. Phase 9 complete under revised owner definition; remaining phases require evidence. Append dated PR/merge SHA and green main CI/deploy evidence only after verification. Do not record hypothetical passes.
 
 ## 2026-12-11 — merged implementation evidence
 
@@ -35,3 +35,5 @@ Next task: complete technical media, actual render, audio, scripture and secrets
 - PR #52 merged at `2b1258f8803f7e90899a5b0af87da0aa63c79c2f`; six green PR checks. Actual Gayatri artifact https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/48808109115/artifacts/16535812117, SHA256 `6bbed37ac74a218d497bfea6fa9b12ce9f2c3835b10b9d0b74c00afb0107f446`, 49.0667s, 1472 frames, 1080×1920, true peak −1.9 dBFS. Existing older QC did not measure 2s silence or every black frame; stricter four-verse batch revalidates. The Gita synthetic reading uses Nepali eSpeak, not a dedicated Sanskrit voice. No pronunciation claim. Historical Gayatri post exists; draft requested but automatic release must reconcile duplicates. No live posting.
 
 - PR #53 merged at `d41580c21ba41d6fb029a86c9b5589948fd2a90d` after all 12 PR checks passed. Four actual videos passed owner-defined technical criteria in [batch run 48810565087](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/48810565087). Gita 2.13: 27.03s, −1.9 dBFS, max silence 1s; Gita 2.14: 30.7s, −1.8 dBFS, max silence 1s; Gita 2.20: 25.53s, −1.8 dBFS, max silence 0.7s; Gayatri: 49.07s, −1.9 dBFS, max silence 0.5s. All 1080×1920, full decode, no black frames, measurable scene motion, source caption checks, clean secrets scan. Main batch revalidation and actual draft delivery pending. No complete phase inferred. Sanskrit text in Gita is synthesized using Nepali eSpeak; it is not validated native Sanskrit recitation.
+
+- Phase 9: main batch [48811879272](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/48811879272) all nine checks green; [draft delivery 48812703934](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/48812703934) successful. Independently verified actual TikTok Buffer drafts: Gayatri `6b1c15345bf857259f13e9a5`, Gita 2.13 `6b1c153b4ecfa2391e203966`, 2.14 `6b1c15424ecfa2391e2039cb`, 2.20 `6b1c1549412261e960642e8c`. Exact media, asset and caption hashes in `mantra-delivery-ledger:delivery.json`. All four have AI-generated disclosure. No public posting. Existing prior Gayatri post `6b17e34c5beab223849573ed`, sent January 20 2026, title explicitly Gayatri; exact audio of historical content not reviewed. Older generic Gita captions also do not identify precise verses. Duplicate-history requirement remains unresolved; no silent exemption or publishing activation. Four-video approval does not prove independent pronunciation accuracy, which owner no longer requires for technical approval.

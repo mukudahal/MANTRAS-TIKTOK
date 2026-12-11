@@ -67,17 +67,17 @@ Prioritize pending #46, then audio, 3D, persistent worker, QC, four videos, sche
 
 ## Phase 8 — Buffer and TikTok
 - [ ] Verify exact organization/channel, queue unpaused, API authorization, upload scope and draft mode.
-- [ ] Real approved MP4 upload; independently confirm asset/post IDs, caption, hashtags and AI disclosure.
+- [x] Four actual approved MP4 uploads; independently confirmed asset/post IDs, captions, hashtags and AI disclosure (run 48812703934).
 - [ ] Persist upload intent, slot protection and Eastern-time scheduling; reconcile uncertain upload instead of blind retry.
 - [ ] First four remain drafts; do not schedule live or enable automatic publication until conditional owner release criteria pass.
 - [ ] After authorization only: independent exact automatic schedule and TikTok sent receipt; restart proves no duplicates.
 
 ## Phase 9 — Four initial production videos
-- [ ] Gayatri #001: full approved morning MP4.
-- [ ] Nachiketa ep1 #002: full approved evening MP4.
-- [ ] Next unused verified sloka #003: full approved morning MP4.
-- [ ] Nachiketa ep2 #004: full approved evening MP4.
-- [ ] All four distinct, all QC/rights gates pass, draft uploads independently verified. No actual publishing here.
+- [x] Gayatri #001: full technically approved MP4.
+- [x] Bhagavad Gita 2.13 #002: full technically approved MP4.
+- [x] Bhagavad Gita 2.14 #003: full technically approved MP4.
+- [x] Bhagavad Gita 2.20 #004: full technically approved MP4.
+- [x] Four distinct approved videos; all owner-defined technical QC gates green on main run 48811879272; four verified Buffer drafts on run 48812703934. No public posting. Phase 9 complete under revised owner definition. Prior story-series scope superseded for initial batch.
 
 ## Phase 10 — Scheduler
 - [ ] 04:00 prepare evening/recover morning; 07:00 morning slot; 13:00 evening readiness deadline.
@@ -89,7 +89,7 @@ Prioritize pending #46, then audio, 3D, persistent worker, QC, four videos, sche
 ## Phase 11 — Final acceptance (held)
 Pre-release:
 - [ ] Verified production renderer, approved Sanskrit/Nepali audio, native 4K articulated motion.
-- [ ] Four distinct approved MP4s in Buffer drafts.
+- [x] Four distinct technically approved MP4s in verified Buffer drafts (run 48812703934).
 - [ ] Durable private worker/ledger, actual upload, correct proposed schedule and restart without duplicates.
 - [ ] Verified zero-additional-cost capacity, all technical and semantic gates green on main.
 - [ ] Verify that the conditional owner release criteria above have all passed.
