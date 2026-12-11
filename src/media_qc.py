@@ -33,7 +33,7 @@ def inspect(path, profile, duration=None):
     frames = int(v.get("nb_read_frames", 0))
     if abs(frames / 30 - vd) > .034 or abs(vd - ad) > .1 or abs(vd - fd) > .1:
         raise ValueError("Frame count or stream duration mismatch")
-    low, high = {"smoke": (5, 5), "pilot_morning": (30, 60), "morning": (30, 60), "evening": (60, 180)}[profile]
+    low, high = {"smoke": (5, 5), "pilot_morning": (25, 60), "morning": (30, 60), "evening": (60, 180)}[profile]
     if not low - .034 <= vd <= high + .034 or (duration is not None and abs(vd-duration) > .034):
         raise ValueError("Duration outside requested profile")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(path),

@@ -1,0 +1,50 @@
+name: Four devotional videos — technical approval
+on:
+  pull_request:
+    paths:
+      - 'src/pilot_video.py'
+      - 'src/audio_qc.py'
+      - 'src/media_qc.py'
+      - '.github/workflows/verse-batch.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verse-batch.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  secrets-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" zricethezav/gitleaks:v8.24.3 dir /repo --redact --exit-code 1
+  videos:
+    needs: secrets-scan
+    strategy:
+      fail-fast: false
+      matrix:
+        verse: [rigveda_3_62_10, bhagavad_gita_2_13, bhagavad_gita_2_14, bhagavad_gita_2_20]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-motion.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg espeak-ng fonts-noto-core
+      - name: Render and validate actual scripture video
+        run: python -m src.pilot_video --out "$RUNNER_TEMP/video" --content-id "${{ matrix.verse }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: approved-${{ matrix.verse }}
+          path: |
+            ${{ runner.temp }}/video/pilot.mp4
+            ${{ runner.temp }}/video/report.json
+          retention-days: 7
+          if-no-files-found: error
