@@ -1,0 +1,55 @@
+name: Production media and scripture gates
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  media-scripture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-motion.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-noto-core
+      - run: python -m unittest discover -s tests -p test_production_gates.py -v
+      - run: python -m compileall -q src scripts tests
+      - run: python -m src.scripture_text_qc
+      - name: Render five actual seconds of animated 3D mesh and mux engineering tone
+        run: |
+          mkdir -p "$RUNNER_TEMP/mantra-smoke"
+          cd "$GITHUB_WORKSPACE"
+          python -m src.mesh_scene "$RUNNER_TEMP/mantra-smoke/visual.mp4"
+          ffmpeg -v error -i "$RUNNER_TEMP/mantra-smoke/visual.mp4" -f lavfi -i sine=frequency=440:sample_rate=48000 -t 5 -c:v copy -c:a aac "$RUNNER_TEMP/mantra-smoke/smoke.mp4"
+          python -m src.media_qc "$RUNNER_TEMP/mantra-smoke/smoke.mp4" --profile smoke --duration 5
+          python -m src.audio_qc "$RUNNER_TEMP/mantra-smoke/smoke.mp4" --duration 5
+          ffmpeg -v info -i "$RUNNER_TEMP/mantra-smoke/smoke.mp4" -vf blackdetect=d=0.1:pix_th=0.05 -an -f null - 2>"$RUNNER_TEMP/mantra-smoke/black.log"
+          if grep -q 'black_start:' "$RUNNER_TEMP/mantra-smoke/black.log"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engineering-3d-smoke
+          path: ${{ runner.temp }}/mantra-smoke/smoke.mp4
+          retention-days: 3
+          if-no-files-found: error
+  secrets-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Scan tracked checkout and PR changes with Gitleaks
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" zricethezav/gitleaks:v8.24.3 dir /repo --redact --exit-code 1
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            base=$(python -c 'import json,os;print(json.load(open(os.environ["GITHUB_EVENT_PATH"]))["pull_request"]["base"]["sha"])')
+            docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" zricethezav/gitleaks:v8.24.3 git /repo --log-opts="$base..HEAD" --redact --exit-code 1
+          fi
