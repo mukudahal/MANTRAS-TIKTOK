@@ -4,11 +4,11 @@
 
 | Phase | Status | Remaining |
 |---|---|---|
-| 1 | in progress | Canonical documents, required CI, protection, deploy verification |
+| 1 | in progress | Required CI, protection, deploy verification; canonical docs merged |
 | 2 | in progress | 62 eligible scripts reported, source binding and five-year inventory/serial incomplete |
 | 3 | in progress | Approved full-length Sanskrit/Nepali audio and rights |
 | 4 | in progress | Genuine production rigs/animation and capacity |
-| 5 | in progress | PR #46 and real media integration |
+| 5 | in progress | PR #46 merged; real media integration and CI smoke pending |
 | 6 | in progress | Complete QC and negative tests |
 | 7 | in progress | Durable private production worker |
 | 8 | in progress | Buffer connected; approved draft upload unverified |
@@ -16,4 +16,10 @@
 | 10 | in progress | Actual worker and schedule, draft readiness, seven-day evidence |
 | 11 | not started | Release acceptance and authorization |
 
-Next task: finish this prerequisite documentation PR, then review PR #46 against the new gates. No phase complete. Append dated PR/merge SHA and green main CI/deploy evidence only after verification. Do not record hypothetical passes.
+Next task: revoke stale automatic-publish authorization in configuration and regression tests; then implement missing mandatory CI gates. No phase complete. Append dated PR/merge SHA and green main CI/deploy evidence only after verification. Do not record hypothetical passes.
+
+## 2026-12-11 — merged implementation evidence
+
+- Phase 1 / PR #47: canonical roadmap, status and source registry squash-merged at `de0f3c33ed7862af29e80dedd33c449cd6fcd962` after both PR checks passed. Original docs-only push did not trigger main CI; main including these documents was verified after #46.
+- Phase 5 / PR #46: synchronized with #47; added renderer/docs push triggers to existing CI, four refreshed checks passed, squash-merged at `82a7af0acca7bb11859debbd17d309d3111a5aaf`. Main [registry tests](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/48801503864) and [safety regression](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/48801503747) both passed. PR logs reported 213 registry tests and 10 motion/audio fixture tests passing. No production render or deployment/health evidence. Local synthetic 1080×1920, 30fps, five-second H.264/AAC 48kHz encode/decode succeeded; not a CI production smoke test.
+- Main protection still absent; auto-merge disabled. Direct squash used only after all existing PR checks passed. Branch deletion and administration not supported by current connector. Release remains disabled; stale authorization flag must be revoked. No live upload/publication or additional spending. No full phase is complete.

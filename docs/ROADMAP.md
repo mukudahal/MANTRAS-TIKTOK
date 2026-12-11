@@ -17,7 +17,7 @@ One task and one PR at a time, except this prerequisite roadmap PR precedes exis
 Prioritize pending #46, then audio, 3D, persistent worker, QC, four videos, schedule and final acceptance when phase dependencies conflict. No status box below is certified merely by existing code, mock tests or older CI.
 
 ## Phase 1 — GitHub and foundation
-- [ ] Canonical roadmap/status/source registry merged; all CI green on main.
+- [x] Canonical roadmap/status/source registry merged; existing CI green on main (PR #47, subsequently verified at #46 merge; missing mandatory CI gates remain separately unchecked).
 - [ ] PRs #41–45 verified merged with main CI; #46 and remaining production-relevant PRs individually reconciled.
 - [ ] Premium V5 architecture and one canonical production entry point; retired paths cannot publish.
 - [ ] Every PR and main run lint, unit tests, build, secrets scan, media and scripture checks; required main branch protection verified.
@@ -44,7 +44,8 @@ Prioritize pending #46, then audio, 3D, persistent worker, QC, four videos, sche
 - [ ] Sustainable full daily rendering benchmark and restart recovery.
 
 ## Phase 5 — MP4 assembly
-- [ ] PR #46 reviewed and green on main; actual rendered shots and approved audio connected.
+- [x] PR #46 assembly code reviewed, merged and existing regression CI green on main.
+- [ ] Actual rendered shots and approved audio connected.
 - [ ] Measured scene durations, cinematic transitions, exact frame/audio timing.
 - [ ] H.264 2160×3840/30fps, AAC 48kHz; correct slot durations, size, checksum and full decode.
 - [ ] CI five-second 1080×1920 smoke clip with audio, correct timing, nonblack frames; explicitly not a production video.
