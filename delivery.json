@@ -6,6 +6,11 @@
     "sha256": "2b19521a202e2c61b54f493330cf41e8c76318577c05a13849a1006197c59f40",
     "state": "draft"
   },
+  "bhagavad_gita_2_14": {
+    "caption_sha256": "47a4a52b6be987f9a296518456ba78768b535d4592468122d4dca90e002f7dec",
+    "sha256": "77e9f5189d7220bcee5202fb2e19421ac0d5cadf2472a5f927b88a50de1c148c",
+    "state": "upload_intent"
+  },
   "rigveda_3_62_10": {
     "asset_id": "6b1c15326f5bcb3838d5ba9f",
     "caption_sha256": "4e9cc73845c1039a90cdeb4cbd77865b0d07667b1a38a37322c3973c5d12ce78",
