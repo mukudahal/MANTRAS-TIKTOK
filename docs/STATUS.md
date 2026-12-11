@@ -16,7 +16,7 @@
 | 10 | in progress | Actual worker and schedule, draft readiness, seven-day evidence |
 | 11 | not started | Release acceptance and authorization |
 
-Next task: revoke stale automatic-publish authorization in configuration and regression tests; then implement missing mandatory CI gates. No phase complete. Append dated PR/merge SHA and green main CI/deploy evidence only after verification. Do not record hypothetical passes.
+Next task: complete technical media, actual render, audio, scripture and secrets CI gates, then production audio. No phase complete. Append dated PR/merge SHA and green main CI/deploy evidence only after verification. Do not record hypothetical passes.
 
 ## 2026-12-11 — merged implementation evidence
 
@@ -25,3 +25,5 @@ Next task: revoke stale automatic-publish authorization in configuration and reg
 - Main protection still absent; auto-merge disabled. Direct squash used only after all existing PR checks passed. Branch deletion and administration not supported by current connector. Release remains disabled; stale authorization flag must be revoked. No live upload/publication or additional spending. No full phase is complete.
 
 - PR #48 merged at `494d3b5c9f352c4ff462d83a0861ef7ae3b933ca`; all four PR checks green; [main registry](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/48802318659) and [main safety](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/48802318977) passed. Publication remains held.
+
+- PR #49 merged at `87aa1af871695aaff49a101ddee5ad7c9e8b7d4f`; all four PR checks and main [registry](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/48804961501), [preflight](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/48804961471), [check](https://github.com/mukudahal/MANTRAS-TIKTOK/actions/runs/48804961448) succeeded. Publication hold regression is active. Owner now grants conditional authorization only after Phase 9 and Phase 11 pre-release evidence; no second authorization needed at that point. No production media yet.

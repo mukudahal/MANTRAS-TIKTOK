@@ -8,8 +8,8 @@ Owner specification: 2026-12-11. Applies exclusively to this repository and TikT
 - Production native portrait 2160×3840, 30fps, H.264/AAC 48kHz; actual articulated 3D motion, no still slideshows or artificial eye/flame overlays. 1080×1920 five-second smoke tests are engineering fixtures only.
 - First new series: Gayatri #001, Nachiketa episode 1, next unused verse, Nachiketa episode 2. Reconcile older account history, including Gayatri, before initial release; do not silently exempt duplicates.
 - Four approved future MP4s where feasible; episode 2 must not be scheduled before confirmed delivery of episode 1.
-- First four Buffer uploads are drafts only (a scheduled automatic queue can publish, so it is not a safe hold). No automatic publication until the owner explicitly authorizes it after Phase 9 and Phase 11 pre-release acceptance. Previous permission is superseded. Keep release flags disabled.
-- Phase 11 contains both pre-release acceptance and post-authorization delivery evidence. Actual public delivery and seven-day observation cannot precede authorization. Until owner resolves the literal circular dependency between complete Phase 11 and permission, Phase 11 stays incomplete and auto-publish remains off.
+- First four Buffer uploads are drafts only (a scheduled automatic queue can publish, so it is not a safe hold). Owner granted conditional authorization on 2026-12-11: keep release flags disabled until all four Phase 9 videos and Phase 11 pre-release acceptance are verified; then automatic Buffer scheduling is authorized without further confirmation.
+- Phase 11 contains both pre-release acceptance and post-authorization delivery evidence. Actual public delivery and seven-day observation cannot precede authorization. The owner resolved the circular dependency: only pre-release acceptance must pass before automatic publication; post-release checks still remain mandatory for full completion.
 
 ## Engineering protocol
 One task and one PR at a time, except this prerequisite roadmap PR precedes existing #46. Use agent/phase-<n>-<task> branches for new work. Small changes (aim <400 lines), tests, lint/build/smoke as relevant, PR body describing phase/task/change/test/acceptance. Wait for all checks; repair failures without weakening gates. Squash only green PRs, delete branch when supported, verify main CI and deployment/health. Record verified merged PR and main CI links in STATUS; update checks only after evidence. Never force main or bypass protection. Stop on repeated same CI failure (3), new cost/credential/content approval, ambiguity or unrecoverable deploy failure. No secrets in repository. No other repo writes.
@@ -68,7 +68,7 @@ Prioritize pending #46, then audio, 3D, persistent worker, QC, four videos, sche
 - [ ] Verify exact organization/channel, queue unpaused, API authorization, upload scope and draft mode.
 - [ ] Real approved MP4 upload; independently confirm asset/post IDs, caption, hashtags and AI disclosure.
 - [ ] Persist upload intent, slot protection and Eastern-time scheduling; reconcile uncertain upload instead of blind retry.
-- [ ] First four remain drafts; do not schedule live or enable automatic publication without later explicit owner release.
+- [ ] First four remain drafts; do not schedule live or enable automatic publication until conditional owner release criteria pass.
 - [ ] After authorization only: independent exact automatic schedule and TikTok sent receipt; restart proves no duplicates.
 
 ## Phase 9 — Four initial production videos
@@ -91,7 +91,7 @@ Pre-release:
 - [ ] Four distinct approved MP4s in Buffer drafts.
 - [ ] Durable private worker/ledger, actual upload, correct proposed schedule and restart without duplicates.
 - [ ] Verified zero-additional-cost capacity, all technical and semantic gates green on main.
-- [ ] Explicit owner release and resolution of the phase ordering/authorization condition above.
+- [ ] Verify that the conditional owner release criteria above have all passed.
 
 Post-authorization:
 - [ ] Gayatri #001 and evening story actual TikTok receipts; correct automatic scheduling.
