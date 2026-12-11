@@ -3,6 +3,7 @@
 Owner specification: 2026-12-11. Applies exclusively to this repository and TikTok @mukundapdahal via Buffer. This supersedes contradictory older roadmap, schedule and release instructions; older records remain historical evidence. See [STATUS.md](STATUS.md) and [SOURCES.md](SOURCES.md).
 
 ## Binding requirements
+- **Owner correction 2026-12-11:** Reject the low-detail geometric mesh/eSpeak pilot and all four derived videos. Revert its render, batch, uploader and cron paths; its technical tests do not establish artistic acceptance. Restore yesterday's exact locked Gita 12.9 Steady Edition (PR #40, SHA256 `89d170220bece002ee61649a3e14a0ef49c6fac5bf276991863637797acf0642`) as the visual/audio reference. Keep original Krishna/Arjuna art, Sanskrit/Nepali narration, bansuri/tanpura, ambience and subtitles unchanged. The reference is a steady illustrated cut, not proof of genuine continuous character animation; new animations must meet the locked aesthetic and motion requirements, never fall back to the rejected geometric style. No automatic publication or draft generation from the rejected pipeline.
 - Latest owner instruction: initial four videos are verses, not alternating story episodes. Automatic video approval requires 1080×1920 or 4K, 25–60s, H.264/AAC, full decode, no black frames, moving 3D, true peak below −1 dBFS, no clipping or silence over 2s, exact source captions and clean secrets scan. No human review is required for this technical approval. This does not certify pronunciation or remove duplicate-history checks.
 - Incremental cost $0/month until the owner supplies a different explicit budget. No paid resource or credential change without approval.
 - Morning 07:00 Eastern: unique verified Sanskrit sloka and Nepali meaning, 30–60s, 8–12 shots. Evening 20:00 Eastern: sequential Nepali devotional story, 60–180s, 15–25 shots. America/New_York with DST.
@@ -67,17 +68,17 @@ Prioritize pending #46, then audio, 3D, persistent worker, QC, four videos, sche
 
 ## Phase 8 — Buffer and TikTok
 - [ ] Verify exact organization/channel, queue unpaused, API authorization, upload scope and draft mode.
-- [x] Four actual approved MP4 uploads; independently confirmed asset/post IDs, captions, hashtags and AI disclosure (run 48812703934).
+- [ ] Four actual approved MP4 uploads; independently confirmed asset/post IDs, captions, hashtags and AI disclosure (run 48812703934). (rejected; draft deleted; replacement required)
 - [ ] Persist upload intent, slot protection and Eastern-time scheduling; reconcile uncertain upload instead of blind retry.
 - [ ] First four remain drafts; do not schedule live or enable automatic publication until conditional owner release criteria pass.
 - [ ] After authorization only: independent exact automatic schedule and TikTok sent receipt; restart proves no duplicates.
 
 ## Phase 9 — Four initial production videos
-- [x] Gayatri #001: full technically approved MP4.
-- [x] Bhagavad Gita 2.13 #002: full technically approved MP4.
-- [x] Bhagavad Gita 2.14 #003: full technically approved MP4.
-- [x] Bhagavad Gita 2.20 #004: full technically approved MP4.
-- [x] Four distinct approved videos; all owner-defined technical QC gates green on main run 48811879272; four verified Buffer drafts on run 48812703934. No public posting. Phase 9 complete under revised owner definition. Prior story-series scope superseded for initial batch.
+- [ ] Gayatri #001: full technically approved MP4. (rejected; draft deleted; replacement required)
+- [ ] Bhagavad Gita 2.13 #002: full technically approved MP4. (rejected; draft deleted; replacement required)
+- [ ] Bhagavad Gita 2.14 #003: full technically approved MP4. (rejected; draft deleted; replacement required)
+- [ ] Bhagavad Gita 2.20 #004: full technically approved MP4. (rejected; draft deleted; replacement required)
+- [ ] Four distinct approved videos; all owner-defined technical QC gates green on main run 48811879272; four verified Buffer drafts on run 48812703934. No public posting. Phase 9 previously passed technical QC but owner revoked approval. Prior story-series scope superseded for initial batch. (rejected; draft deleted; replacement required)
 
 ## Phase 10 — Scheduler
 - [ ] 04:00 prepare evening/recover morning; 07:00 morning slot; 13:00 evening readiness deadline.
@@ -89,7 +90,7 @@ Prioritize pending #46, then audio, 3D, persistent worker, QC, four videos, sche
 ## Phase 11 — Final acceptance (held)
 Pre-release:
 - [ ] Verified production renderer, approved Sanskrit/Nepali audio, native 4K articulated motion.
-- [x] Four distinct technically approved MP4s in verified Buffer drafts (run 48812703934).
+- [ ] Four distinct technically approved MP4s in verified Buffer drafts (run 48812703934). (rejected; draft deleted; replacement required)
 - [ ] Durable private worker/ledger, actual upload, correct proposed schedule and restart without duplicates.
 - [ ] Verified zero-additional-cost capacity, all technical and semantic gates green on main.
 - [ ] Verify that the conditional owner release criteria above have all passed.

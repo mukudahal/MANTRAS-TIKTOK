@@ -12,11 +12,11 @@
 | 6 | in progress | Complete QC and negative tests |
 | 7 | in progress | Durable private production worker |
 | 8 | in progress | Buffer connected; approved draft upload unverified |
-| 9 | complete | Four videos passed revised technical criteria on main, four verified drafts |
+| 9 | in progress | Owner rejected all four pilot videos; zero approved new videos |
 | 10 | in progress | Actual worker and schedule, draft readiness, seven-day evidence |
 | 11 | not started | Release acceptance and authorization |
 
-Next task: complete Phase 11 pre-release acceptance; resolve historical duplicate boundary before automatic posting. Phase 9 complete under revised owner definition; remaining phases require evidence. Append dated PR/merge SHA and green main CI/deploy evidence only after verification. Do not record hypothetical passes.
+Next task: restore and preserve yesterday's locked Gita 12.9 visual/audio reference; no pilot publication. Phase 9 reopened; remaining phases require evidence. Append dated PR/merge SHA and green main CI/deploy evidence only after verification. Do not record hypothetical passes.
 
 ## 2026-12-11 — merged implementation evidence
 
@@ -41,3 +41,5 @@ Next task: complete Phase 11 pre-release acceptance; resolve historical duplicat
 - PR #54 merged at `5dd089522c2d5012090d0afa4dfa033c6d9140c6` after all six refreshed PR checks passed. Draft-only Buffer uploader has durable Git branch intent ledger and independent post verification; live draft upload has not yet been established. Main batch run 48811879272 is required before upload. Release still held.
 
 - PR #55 merged at `b921921e2c1ae616eb01fb80913ef5408b28c626` after six refreshed PR checks passed. Eastern daily worker and two cron entries implemented, with bounded recoverable retries, source selection, duplicate-resistant ledger, independent scheduling/delivery checks and failure issue notification. Daily release stays held pending actual pre-release evidence. Main regression verification pending.
+
+- 2026-12-11 owner correction: reject all four geometric pilot videos despite technical CI. Deleted all four Buffer drafts and verified channel has no remaining drafts. Ledger rows marked `rejected_deleted` with IDs retained. Closed PR #57 without merging; no public MP4 release. Restore exact prior Gita 12.9 Steady Edition (PR #40; prior locked editorial baseline `77c3fc6763c2ab98ed7651b44d84eb82f6e0f57f`). Retrieved private original MP4 and rebuild ZIP; independently verified MP4 SHA256 `89d170220bece002ee61649a3e14a0ef49c6fac5bf276991863637797acf0642`, all 14 source asset checksums, full decode, 68s at 1080x1920/24fps H264/AAC 48kHz. Original assets and audio remain private. No new animation claim: exact steady illustrated reference is preserved, not continuously animated. Remove only rejected render/draft/scheduler paths, retain independent technical gates, production hold and unrelated editorial code. All prior pilot approval evidence remains historical, not current approval.
