@@ -47,8 +47,8 @@ Prioritize pending #46, then audio, 3D, persistent worker, QC, four videos, sche
 - [x] PR #46 assembly code reviewed, merged and existing regression CI green on main.
 - [ ] Actual rendered shots and approved audio connected.
 - [ ] Measured scene durations, cinematic transitions, exact frame/audio timing.
-- [ ] H.264 2160×3840/30fps, AAC 48kHz; correct slot durations, size, checksum and full decode.
-- [ ] CI five-second 1080×1920 smoke clip with audio, correct timing, nonblack frames; explicitly not a production video.
+- [ ] H.264 2160×3840/30fps, AAC 48kHz; correct slot durations, size, checksum and full decode. Owner permits 1080×1920 for practical zero-cost production; held pilot profile does not weaken the existing release gate.
+- [x] CI five-second 1080×1920 smoke clip with audio, correct timing, nonblack frames; explicitly not a production video (PR #51, main run 48806798133).
 - [ ] Black/frozen-frame and sync checks, corruption rejection; no unnecessary recompression of approved MP4.
 
 ## Phase 6 — Quality control

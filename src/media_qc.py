@@ -20,7 +20,7 @@ def inspect(path, profile, duration=None):
     if len(streams) != 2 or len(video) != 1 or len(audio) != 1:
         raise ValueError("Exactly one video and one audio stream required")
     v, a = video[0], audio[0]
-    sizes = {"smoke": (1080, 1920), "morning": (2160, 3840), "evening": (2160, 3840)}
+    sizes = {"smoke": (1080, 1920), "pilot_morning": (1080, 1920), "morning": (2160, 3840), "evening": (2160, 3840)}
     if ((v["width"], v["height"]) != sizes[profile]
             or v["codec_name"] != "h264" or v.get("pix_fmt") != "yuv420p"
             or any(Fraction(v[k]) != 30 for k in ("avg_frame_rate", "r_frame_rate"))
@@ -33,7 +33,7 @@ def inspect(path, profile, duration=None):
     frames = int(v.get("nb_read_frames", 0))
     if abs(frames / 30 - vd) > .034 or abs(vd - ad) > .1 or abs(vd - fd) > .1:
         raise ValueError("Frame count or stream duration mismatch")
-    low, high = {"smoke": (5, 5), "morning": (30, 60), "evening": (60, 180)}[profile]
+    low, high = {"smoke": (5, 5), "pilot_morning": (30, 60), "morning": (30, 60), "evening": (60, 180)}[profile]
     if not low - .034 <= vd <= high + .034 or (duration is not None and abs(vd-duration) > .034):
         raise ValueError("Duration outside requested profile")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(path),
@@ -46,7 +46,7 @@ def inspect(path, profile, duration=None):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("path", type=Path)
-    p.add_argument("--profile", choices=("smoke", "morning", "evening"), required=True)
+    p.add_argument("--profile", choices=("smoke", "pilot_morning", "morning", "evening"), required=True)
     p.add_argument("--duration", type=float)
     args = p.parse_args()
     print(json.dumps(inspect(args.path, args.profile, args.duration)))

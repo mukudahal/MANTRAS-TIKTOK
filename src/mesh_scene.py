@@ -35,7 +35,7 @@ def transform(mesh, loc, angle=0, scale=1):
     return (v*scale)@rot.T+np.array(loc),f
 
 
-def draw_frame(frame, count):
+def draw_frame(frame, count, sage=False):
     t = frame/FPS
     img = np.empty((H,W,3), np.uint8)
     for y in range(H):
@@ -53,7 +53,32 @@ def draw_frame(frame, count):
         a = i*math.tau/10 + t*.2
         petal = lathe([(0,-.3),(.23,-.1),(.22,.18),(0,.55)],12)
         meshes.append((transform(petal,(1.1*math.cos(a),-1.28,1.1*math.sin(a)),a,.65),(108,80,199)))
-    eye = np.array([3.0*math.sin(.25+t*.10),.85,-7.5])
+    if sage:
+        # Original stylized seated figure; hierarchical shoulder/elbow motion.
+        sphere = lathe([(0,-1),(.72,-.72),(1,0),(.72,.72),(0,1)],24)
+        limb = lathe([(0,0),(.11,0),(.13,.12),(.10,.55),(0,.63)],16)
+        robe = lathe([(0,-.72),(.65,-.72),(.58,-.35),(.31,.38),(.32,.57)],24)
+        skin, cloth, white = (93,160,209),(50,109,201),(195,211,222)
+        center = np.array([-1.25,-.42,1.15])
+        sway = .04*math.sin(1.7*t)
+        meshes.append((transform(robe,center,sway),cloth))
+        meshes.append((transform(sphere,center+[0,.95,0],sway,scale=(.34,.42,.32)),skin))
+        meshes.append((transform(sphere,center+[0,.74,-.20],sway,scale=(.25,.32,.16)),white))
+        meshes.append((transform(sphere,center+[0,1.24,.03],sway,scale=(.20,.15,.22)),white))
+        for side in (-1,1):
+            shoulder = center+np.array([side*.30,.38,0])
+            a = side*(2.45+.20*math.sin(t*1.2+side))
+            elbow = shoulder+np.array([-.63*math.sin(a),.63*math.cos(a),0])
+            b = side*(.92+.27*math.sin(t*1.2+side+.5))
+            hand = elbow+np.array([-.63*math.sin(b),.63*math.cos(b),0])
+            meshes.append((transform(limb,shoulder,a),cloth))
+            meshes.append((transform(limb,elbow,b),skin))
+            meshes.append((transform(sphere,hand,b,scale=(.12,.16,.11)),skin))
+            meshes.append((transform(sphere,center+[side*.37,-.55,-.04],scale=(.46,.22,.31)),cloth))
+        for x in (-.12,.12):
+            meshes.append((transform(sphere,center+[x,1.02,-.296],scale=(.045,.026,.02)),(20,25,30)))
+    angle = .25+t*.10 if not sage else .12+.17*((frame*8//count)%4)+.08*math.sin(t*.5)
+    eye = np.array([3.0*math.sin(angle),.85,-7.5])
     target = np.array([0,.25,0])
     forward = target-eye; forward /= np.linalg.norm(forward)
     right = np.cross(forward,[0,1,0]); right /= np.linalg.norm(right)
@@ -93,14 +118,22 @@ def overlay(text):
     return np.asarray(panel)
 
 
-def render(path, frames, text=()):
+def render(path, frames, text=(), captions=None, sage=False):
     panel = overlay(text)
+    panels = [(end, overlay(lines)) for end, lines in (captions or [])]
+    if panels and (panels[0][0]<=0 or panels[-1][0]!=frames or any(a[0]>=b[0] for a,b in zip(panels,panels[1:]))):
+        raise ValueError("Invalid caption timeline")
+    cursor=0
     cmd = ["ffmpeg","-nostdin","-v","error","-n","-f","rawvideo","-pix_fmt","bgr24",
            "-s",f"{W}x{H}","-r",str(FPS),"-i","-","-an","-c:v","libx264",
            "-threads","2","-preset","veryfast","-crf","21","-pix_fmt","yuv420p",str(path)]
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
         for i in range(frames):
-            image = draw_frame(i,frames)
+            image = draw_frame(i,frames,sage=sage)
+            if panels:
+                while i>=panels[cursor][0]:
+                    cursor+=1
+                panel=panels[cursor][1]
             if panel is not None:
                 roi = image[H-340:H-50]
                 a = panel[:,:,3:4].astype(np.float32)/255
