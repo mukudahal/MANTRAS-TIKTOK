@@ -110,6 +110,37 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(len(self.uploads), 1)
         self.assertEqual(self.creates, [])
 
+    def test_created_post_readback_requires_exact_automatic_schedule(self):
+        self.fill()
+        initialize(self.root)
+        def reminder(*args):
+            receipt = self.create(*args)
+            self.posts[-1]["schedulingType"] = "notification"
+            return receipt
+        with self.assertRaisesRegex(ValueError, "not independently confirmed"):
+            self.run_delivery(creator=reminder)
+        db = open_ledger(self.root)
+        try:
+            row = db.execute("SELECT state, post_id FROM delivery WHERE number=1").fetchone()
+            self.assertEqual(row["state"], "create_intent")
+            self.assertEqual(row["post_id"], self.posts[0]["id"])
+        finally:
+            db.close()
+        with self.assertRaisesRegex(ValueError, "Uncertain previous"):
+            self.run_delivery()
+        self.assertEqual(len(self.uploads), 1)
+        self.assertEqual(len(self.creates), 1)
+
+    def test_created_post_missing_from_readback_never_retried(self):
+        self.fill()
+        initialize(self.root)
+        with self.assertRaisesRegex(ValueError, "not independently confirmed"):
+            self.run_delivery(posts_reader=lambda *args: [])
+        with self.assertRaisesRegex(ValueError, "Uncertain previous"):
+            self.run_delivery()
+        self.assertEqual(len(self.creates), 1)
+        self.assertEqual(len(self.uploads), 1)
+
     def test_untracked_slot_blocks_before_upload(self):
         self.fill()
         initialize(self.root)

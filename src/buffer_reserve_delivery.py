@@ -242,8 +242,19 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
             db.execute("UPDATE delivery SET state='create_intent' WHERE number=?", (number,))
             db.commit()
             receipt = creator(api_key, asset, caption, due, datetime.now(timezone.utc))
-            db.execute("UPDATE delivery SET post_id=?,state='scheduled' WHERE number=?",
-                       (receipt["post_id"], number))
+            # Preserve the returned ID even when the subsequent read is uncertain.
+            # A create intent with a known ID still blocks all further mutations.
+            post_id = receipt["post_id"]
+            db.execute("UPDATE delivery SET post_id=? WHERE number=?", (post_id, number))
+            db.commit()
+            actual = posts_reader(api_key, due, due)
+            if (len(actual) != 1 or actual[0].get("id") != post_id
+                    or actual[0].get("channelId") != channel_id
+                    or actual[0].get("status") != "scheduled"
+                    or actual[0].get("schedulingType") != "automatic"
+                    or iso(datetime.fromisoformat(actual[0]["dueAt"].replace("Z", "+00:00"))) != iso(due)):
+                raise ValueError("Created post not independently confirmed automatic at exact slot; reconcile first")
+            db.execute("UPDATE delivery SET state='scheduled' WHERE number=?", (number,))
             db.commit()
             result.append({"number": number, "content_id": item["content_id"],
                            "due": iso(due), "post_id": receipt["post_id"]})
