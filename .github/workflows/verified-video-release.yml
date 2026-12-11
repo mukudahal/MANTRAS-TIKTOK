@@ -1,0 +1,52 @@
+name: Publish verified MP4 review assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/verified-video-release.yml'
+      - 'scripts/verified_video_release.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mantra-video-review-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: mantra-videos-2026-12-11
+      BATCH_RUN: '48811879272'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify source workflow and download exact approved artifacts
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BATCH_RUN" > "$RUNNER_TEMP/batch.json"
+          gh run download "$BATCH_RUN" --pattern 'approved-*' --dir "$RUNNER_TEMP/approved"
+          gh api "repos/$GITHUB_REPOSITORY/contents/delivery.json?ref=mantra-delivery-ledger" --jq '.content' | base64 -d > "$RUNNER_TEMP/delivery.json"
+          python scripts/verified_video_release.py "$RUNNER_TEMP/batch.json" "$RUNNER_TEMP/approved" "$RUNNER_TEMP/delivery.json" "$RUNNER_TEMP/release"
+      - name: Publish direct MP4 assets, never replace an existing asset
+        run: |
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" --target d41580c21ba41d6fb029a86c9b5589948fd2a90d --repo "$GITHUB_REPOSITORY" --title "Four technically approved devotional videos" --notes "Exact MP4 bytes from successful production run 48811879272 and verified Buffer draft ledger. Native 1080x1920. Gita Sanskrit text is synthesized with a Nepali eSpeak voice; native Sanskrit pronunciation is not independently certified. This release provides review downloads, not TikTok publication."
+          fi
+          for file in "$RUNNER_TEMP/release/"*; do
+            name=$(basename "$file")
+            if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fxq "$name"; then
+              gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY"
+            fi
+          done
+          mkdir "$RUNNER_TEMP/verify"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.mp4' --pattern 'SHA256SUMS' --dir "$RUNNER_TEMP/verify"
+          cd "$RUNNER_TEMP/verify"
+          cmp SHA256SUMS "$RUNNER_TEMP/release/SHA256SUMS"
+          sha256sum -c SHA256SUMS
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets
