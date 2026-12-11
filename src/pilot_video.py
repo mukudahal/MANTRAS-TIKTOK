@@ -76,14 +76,33 @@ def wrap_text(text):
     return lines
 
 
+def source_gain(x,lossy=False):
+    if not len(x) or not np.isfinite(x).all():
+        raise ValueError("Missing or invalid source audio")
+    peak=float(np.max(np.abs(x)))
+    fraction=float(np.mean(np.abs(x)>=.999))
+    # Repeated near-full-scale samples suggest hard clipping, unlike a
+    # sparse overshoot in a floating-point reconstruction of lossy audio.
+    flat=bool(np.any((np.abs(x[:-1])>=.999)&(x[:-1]==x[1:])))
+    metrics={"source_peak":peak,"near_full_scale_fraction":fraction,"flat_top_detected":flat}
+    if peak<.01 or flat or (not lossy and peak>=.999) or peak>1.25 or fraction>.005:
+        raise ValueError("Source audio failed clipping/silence inspection: "+json.dumps(metrics))
+    return min(1.,.85/peak),metrics
+
+
 def normalize(source,dest):
+    # Inspect native decoded samples before downmixing or resampling. Lossy
+    # Vorbis reconstruction can produce isolated peaks above full scale even
+    # when the original input was not digitally clipped. Retain the original
+    # hash, attenuate float samples before mastering, and never claim this
+    # engineering correction proves the recording's original quality.
     raw=subprocess.check_output(["ffmpeg","-nostdin","-v","error","-xerror","-i",str(source),
-                                 "-map","0:a:0","-ac","1","-ar",str(RATE),"-f","f32le","-"],timeout=90)
+                                 "-map","0:a:0","-f","f32le","-"],timeout=90)
     x=np.frombuffer(raw,dtype="<f4")
-    if not len(x) or not np.isfinite(x).all() or np.max(np.abs(x))>=.999:
-        raise ValueError("Missing, invalid or clipped source audio")
+    gain, metrics=source_gain(x,source.suffix.lower()==".ogg")
+    print(json.dumps({"source":source.name,**metrics,"gain":gain}),flush=True)
     command(["ffmpeg","-nostdin","-v","error","-n","-i",str(source),
-             "-af","loudnorm=I=-16:TP=-2:LRA=11","-ar",str(RATE),"-ac","1",
+             "-af",f"volume={gain:.8f}:precision=float,loudnorm=I=-16:TP=-2:LRA=11","-ar",str(RATE),"-ac","1",
              "-c:a","pcm_s16le",str(dest)])
     with wave.open(str(dest),"rb") as f:
         frames=f.getnframes()
@@ -119,7 +138,7 @@ def run(out):
     inputs=[chant]
     for i,text in enumerate(texts[1:],1):
         dest=out/f"nepali-{i}.wav"
-        command(["espeak-ng","-v","ne","-s","135","-w",str(dest),text],timeout=60)
+        command(["espeak-ng","-v","ne","-s","135","-a","70","-w",str(dest),text],timeout=60)
         inputs.append(dest)
     parts,captions,records,elapsed=[],[],[],0
     for i,(src,text) in enumerate(zip(inputs,texts,strict=True)):
