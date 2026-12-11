@@ -18,6 +18,8 @@ on:
       - 'src/tiktok_oauth.py'
       - 'src/buffer_preflight.py'
       - 'src/buffer_queue_watchdog.py'
+      - 'src/production_shots.py'
+      - 'tests/test_production_shots.py'
       - 'src/video_reserve.py'
       - 'tests/test_video_reserve.py'
       - 'tests/test_buffer_queue_watchdog.py'
@@ -39,6 +41,7 @@ on:
       - 'data/stories/**'
       - 'data/story_plans/**'
       - 'data/audio_sources.json'
+      - 'docs/**'
       - 'requirements*.txt'
       - '.github/actions/test-environment/**'
   pull_request:

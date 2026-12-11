@@ -5,6 +5,7 @@ on:
       - 'src/**'
       - 'tests/**'
       - 'data/**'
+      - 'docs/**'
       - 'requirements*.txt'
       - '.github/actions/test-environment/**'
       - '.github/workflows/quality-tests.yml'
