@@ -98,7 +98,7 @@ def deliver(ledger, key, ident, digest, media, caption, *, uploader=upload_video
         return row
     if any(r["sha256"]==digest for r in ledger.rows.values()):
         raise ValueError("Duplicate media")
-    row={"sha256":digest,"state":"upload_intent"}
+    row={"sha256":digest,"state":"upload_intent","caption_sha256":hashlib.sha256(caption.encode()).hexdigest()}
     ledger.save(ident,dict(row))
     asset=uploader(key,media.read_bytes(),digest)
     row.update(state="create_intent",asset_id=asset)

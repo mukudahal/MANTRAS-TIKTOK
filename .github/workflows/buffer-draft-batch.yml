@@ -35,7 +35,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          run_id=$(gh run list --workflow verse-batch.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          run_id=$(gh run list --workflow verse-batch.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
           if [ -z "$run_id" ]; then
             echo "::notice::No successful main batch yet; the workflow_run trigger will handle completion."
             echo "ready=false" >> "$GITHUB_OUTPUT"

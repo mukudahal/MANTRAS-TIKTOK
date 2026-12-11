@@ -30,17 +30,17 @@ def check(path, expected, tolerance=.12):
     for a in active:
         run = 0 if a else run + 1
         longest = max(longest, run)
-    if sum(active)/len(active) < .45 or longest > 30:
+    if sum(active)/len(active) < .45 or longest > 20:
         raise ValueError("Excess silence in narration")
     result = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(path),
                              "-map", "0:a:0", "-af", "ebur128=peak=true",
                              "-f", "null", "-"], capture_output=True, text=True,
                             check=True, timeout=300)
     tp = re.findall(r"Peak:\s*(-?\d+(?:\.\d+)?)\s*dBFS", result.stderr)
-    if not tp or float(tp[-1]) > -.1:
+    if not tp or float(tp[-1]) >= -1:
         raise ValueError("Missing or clipping true peak evidence")
     return {"seconds": seconds, "rms": rms, "peak": peak, "true_peak_db": float(tp[-1]),
-            "active_fraction": sum(active)/len(active)}
+            "active_fraction": sum(active)/len(active), "longest_silence_seconds": longest / 10}
 
 
 if __name__ == "__main__":
