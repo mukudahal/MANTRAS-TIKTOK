@@ -4,27 +4,31 @@
     "caption_sha256": "3b11fcca522d9b10589d1c70d30619bb371e84e99512ca8bad89d0e3afb18a2f",
     "post_id": "6b1c153b4ecfa2391e203966",
     "sha256": "2b19521a202e2c61b54f493330cf41e8c76318577c05a13849a1006197c59f40",
-    "state": "draft"
+    "state": "rejected_deleted",
+    "rejection_reason": "Owner rejected geometric pilot style on 2026-12-11; Buffer draft deleted; never publish this asset."
   },
   "bhagavad_gita_2_14": {
     "asset_id": "6b1c153fb38b7d60a2daecc7",
     "caption_sha256": "47a4a52b6be987f9a296518456ba78768b535d4592468122d4dca90e002f7dec",
     "post_id": "6b1c15424ecfa2391e2039cb",
     "sha256": "77e9f5189d7220bcee5202fb2e19421ac0d5cadf2472a5f927b88a50de1c148c",
-    "state": "draft"
+    "state": "rejected_deleted",
+    "rejection_reason": "Owner rejected geometric pilot style on 2026-12-11; Buffer draft deleted; never publish this asset."
   },
   "bhagavad_gita_2_20": {
     "asset_id": "6b1c1546586309f6e70f2e3d",
     "caption_sha256": "50e4a6a133b5a3104af73e0255246c0ed562e4cfacdd8f912ccdcdfa67c1aa2a",
     "post_id": "6b1c1549412261e960642e8c",
     "sha256": "29b610218263623cad870f4de618bd1932c50a0d7d5080cf68a6d5b4f1564d4f",
-    "state": "draft"
+    "state": "rejected_deleted",
+    "rejection_reason": "Owner rejected geometric pilot style on 2026-12-11; Buffer draft deleted; never publish this asset."
   },
   "rigveda_3_62_10": {
     "asset_id": "6b1c15326f5bcb3838d5ba9f",
     "caption_sha256": "4e9cc73845c1039a90cdeb4cbd77865b0d07667b1a38a37322c3973c5d12ce78",
     "post_id": "6b1c15345bf857259f13e9a5",
     "sha256": "6bbed37ac74a218d497bfea6fa9b12ce9f2c3835b10b9d0b74c00afb0107f446",
-    "state": "draft"
+    "state": "rejected_deleted",
+    "rejection_reason": "Owner rejected geometric pilot style on 2026-12-11; Buffer draft deleted; never publish this asset."
   }
 }
