@@ -2,8 +2,9 @@
   "bhagavad_gita_2_13": {
     "asset_id": "6b1c15394dc94599653b3e69",
     "caption_sha256": "3b11fcca522d9b10589d1c70d30619bb371e84e99512ca8bad89d0e3afb18a2f",
+    "post_id": "6b1c153b4ecfa2391e203966",
     "sha256": "2b19521a202e2c61b54f493330cf41e8c76318577c05a13849a1006197c59f40",
-    "state": "create_intent"
+    "state": "verify_intent"
   },
   "rigveda_3_62_10": {
     "asset_id": "6b1c15326f5bcb3838d5ba9f",
