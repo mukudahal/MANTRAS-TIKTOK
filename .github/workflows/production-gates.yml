@@ -22,19 +22,22 @@ jobs:
       - run: python -m unittest discover -s tests -p test_production_gates.py -v
       - run: python -m compileall -q src scripts tests
       - run: python -m src.scripture_text_qc
-      - name: Render five actual seconds of animated 3D mesh and mux engineering tone
+      - run: python -m pip install -r tools/approved_steady_cut/requirements.txt
+      - name: Test unchanged owner-approved reference renderer
+        working-directory: tools/approved_steady_cut
+        run: python -m unittest -v
+      - name: Encode five-second technical test pattern (not devotional production)
         run: |
           mkdir -p "$RUNNER_TEMP/mantra-smoke"
           cd "$GITHUB_WORKSPACE"
-          python -m src.mesh_scene "$RUNNER_TEMP/mantra-smoke/visual.mp4"
-          ffmpeg -v error -i "$RUNNER_TEMP/mantra-smoke/visual.mp4" -f lavfi -i sine=frequency=440:sample_rate=48000 -t 5 -c:v copy -c:a aac "$RUNNER_TEMP/mantra-smoke/smoke.mp4"
+          ffmpeg -v error -f lavfi -i testsrc2=size=1080x1920:rate=30 -f lavfi -i sine=frequency=440:sample_rate=48000 -t 5 -c:v libx264 -threads 2 -preset ultrafast -pix_fmt yuv420p -c:a aac "$RUNNER_TEMP/mantra-smoke/smoke.mp4"
           python -m src.media_qc "$RUNNER_TEMP/mantra-smoke/smoke.mp4" --profile smoke --duration 5
           python -m src.audio_qc "$RUNNER_TEMP/mantra-smoke/smoke.mp4" --duration 5
           ffmpeg -v info -i "$RUNNER_TEMP/mantra-smoke/smoke.mp4" -vf blackdetect=d=0.1:pix_th=0.05 -an -f null - 2>"$RUNNER_TEMP/mantra-smoke/black.log"
           if grep -q 'black_start:' "$RUNNER_TEMP/mantra-smoke/black.log"; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
-          name: engineering-3d-smoke
+          name: engineering-test-pattern
           path: ${{ runner.temp }}/mantra-smoke/smoke.mp4
           retention-days: 3
           if-no-files-found: error

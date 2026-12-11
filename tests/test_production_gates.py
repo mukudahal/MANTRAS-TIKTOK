@@ -6,8 +6,6 @@ import tempfile
 import unittest
 from src.audio_qc import check as audio
 from src.scripture_text_qc import check as scripture
-from src.mesh_scene import draw_frame
-import numpy as np
 
 
 class GateTests(unittest.TestCase):
@@ -43,8 +41,14 @@ class GateTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         audio(p,5)
 
-    def test_real_3d_geometry_changes(self):
-        a,b=draw_frame(0,150),draw_frame(90,150)
-        self.assertEqual(a.shape,(1920,1080,3))
-        self.assertGreater(np.mean(np.abs(a.astype(float)-b.astype(float))),.1)
-        self.assertGreater(a.mean(),20)
+    def test_rejected_pilot_cannot_return_as_production(self):
+        for name in ("src/mesh_scene.py", "src/pilot_video.py",
+                     ".github/workflows/verse-batch.yml",
+                     ".github/workflows/buffer-draft-batch.yml",
+                     ".github/workflows/daily-verse-production.yml"):
+            self.assertFalse(Path(name).exists(), name)
+        lock = json.loads(Path("tools/approved_steady_cut/approved_steady.lock.json").read_text())
+        self.assertEqual(lock["approved_sha256"], "89d170220bece002ee61649a3e14a0ef49c6fac5bf276991863637797acf0642")
+        release = json.loads(Path("data/production_style_v2.json").read_text())["release"]
+        self.assertIs(release["enabled"], False)
+        self.assertIs(release["owner_authorized_auto_publish"], False)
