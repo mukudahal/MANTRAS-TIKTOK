@@ -168,19 +168,29 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
                  and r["canonical_text_sha256"] not in old_text_hashes]
         if editor is not None:
             approved_ready = []
+            # Validate the entire reserve before the first irreversible upload.
+            # A duplicate between two unused candidates must not cause a partial
+            # publication batch before the conflict is discovered.
+            reserve_scenes = set(past_scenes)
             for item in ready:
                 material = materials.get(item["editorial_key"])
                 if material is None:
                     continue
                 evidence = json.loads((root / item["content_id"] / "review.json").read_text(encoding="utf-8"))
-                scene_hashes(evidence, material, past_scenes)
+                reserve_scenes.update(scene_hashes(evidence, material, reserve_scenes))
                 approved_ready.append(item)
             ready = approved_ready
+
         if not rows:
             required = policy["schedule"]["reserve"]["minimum_ready_before_first_release"]
             if len(ready) < required or any(sum(r["slot"] == s for r in ready) < 2
                                             for s in ("morning", "evening")):
                 raise ValueError("First release requires four distinct approved videos, two per slot")
+            if editor is not None:
+                first = policy["first_post"]["content_id"]
+                if not any(r["content_id"] == first and r["slot"] == "morning"
+                           and r["editorial_key"] == "verse_" + first for r in ready):
+                    raise ValueError("Locked first mantra requires its exact verified verse identity")
         number = max((r["number"] for r in rows), default=0) + 1
         result = []
         for due, slot in future:
