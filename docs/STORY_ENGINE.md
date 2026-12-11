@@ -1,3 +1,7 @@
+# Historical phase 2 fixture — superseded by [current series requirements](SERIES_PRODUCTION.md)
+
+The former three-minute cap and recap pattern below are historical, not production requirements. The current compiler uses five minutes inclusive of fresh openings and endings.
+
 # Phase 2 Nepali screenplay compiler
 
 The evening production input is an **original Nepali retelling** composed from
