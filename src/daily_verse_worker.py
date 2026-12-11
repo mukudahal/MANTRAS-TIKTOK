@@ -44,7 +44,7 @@ def generate(root, ident, renderer):
 def run(root, ledger_path):
     from .buffer_draft_batch import GitLedger, INITIAL, query, deliver, verify_post, validate_report
     from .buffer_preflight import verify_channel, EXPECTED_CHANNEL_ID
-    from .buffer_queue_watchdog import list_posts, windows
+    from .buffer_queue_watchdog import list_posts, windows, tiktok_receipt, parse_time
     from .buffer_direct_upload_plan import scheduled_input
     from .pilot_video import run as render
     policy=json.loads((ROOT/"data/production_style_v2.json").read_text())["release"]
@@ -73,17 +73,20 @@ def run(root, ledger_path):
               for p in posts if p["status"] in {"scheduled","sending","sent"}}
     # Verify existing rows by their exact ID before making any new write.
     for ident,row in ledger.rows.items():
-        post=query(key,"query P($id: PostId!){post(input:{id:$id}){id channelId status dueAt assets{id}}}",
+        post=query(key,"query P($id: PostId!){post(input:{id:$id}){id channelId status dueAt sentAt externalLink assets{id}}}",
                    {"id":row["post_id"]})["post"]
         if post["channelId"]!=EXPECTED_CHANNEL_ID or [a["id"] for a in post["assets"]]!=[row["asset_id"]]:
             raise ValueError("Ledger asset or destination mismatch")
         if row["state"]=="draft" and post["status"]!="draft":
             raise ValueError("Draft changed outside worker")
         if row["state"] in {"scheduled","sent"}:
-            if post["status"] not in {"scheduled","sending","sent"} or post["dueAt"]!=row["due_at"]:
+            if post["status"] not in {"scheduled","sending","sent"} or parse_time(post["dueAt"])!=parse_time(row["due_at"]):
                 raise ValueError("Scheduled post changed outside worker")
             if post["status"]=="sent" and row["state"]!="sent":
-                ledger.save(ident,{**row,"state":"sent"})
+                receipt=tiktok_receipt(post,now)
+                if receipt is None:
+                    raise ValueError("Sent status lacks verified TikTok receipt")
+                ledger.save(ident,{**row,"state":"sent","tiktok_receipt":receipt})
     due=slot(now,occupied)
     ident=next((i for i in INITIAL if i not in used and ledger.rows[i]["state"]=="draft"),None)
     if ident is None:
