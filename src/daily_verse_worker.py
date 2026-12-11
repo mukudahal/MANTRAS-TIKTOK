@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime, timedelta, timezone
 import json
+import hashlib
 import os
 from pathlib import Path
 import subprocess
@@ -73,10 +74,12 @@ def run(root, ledger_path):
               for p in posts if p["status"] in {"scheduled","sending","sent"}}
     # Verify existing rows by their exact ID before making any new write.
     for ident,row in ledger.rows.items():
-        post=query(key,"query P($id: PostId!){post(input:{id:$id}){id channelId status dueAt sentAt externalLink assets{id}}}",
+        post=query(key,"query P($id: PostId!){post(input:{id:$id}){id channelId status text dueAt sentAt externalLink assets{id}}}",
                    {"id":row["post_id"]})["post"]
         if post["channelId"]!=EXPECTED_CHANNEL_ID or [a["id"] for a in post["assets"]]!=[row["asset_id"]]:
             raise ValueError("Ledger asset or destination mismatch")
+        if hashlib.sha256(post["text"].encode()).hexdigest()!=row.get("caption_sha256"):
+            raise ValueError("Ledger caption changed")
         if row["state"]=="draft" and post["status"]!="draft":
             raise ValueError("Draft changed outside worker")
         if row["state"] in {"scheduled","sent"}:
