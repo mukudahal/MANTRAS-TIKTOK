@@ -93,6 +93,23 @@ class DeliveryTests(unittest.TestCase):
             self.run_delivery()
         self.assertEqual(self.uploads, [])
 
+    def test_checked_in_policy_and_partial_authorization_block_all_io(self):
+        def forbidden(*args, **kwargs):
+            self.fail("Held policy must not touch Buffer or probe media")
+
+        for policy in (None, {"release": {"enabled": True,
+                                          "owner_authorized_auto_publish": False}},
+                       {"release": {"enabled": False,
+                                    "owner_authorized_auto_publish": True}}):
+            with self.subTest(policy=policy):
+                with self.assertRaisesRegex(ValueError, "held"):
+                    self.run_delivery(policy=policy, channel_reader=forbidden,
+                                      posts_reader=forbidden, uploader=forbidden,
+                                      creator=forbidden, probe_media=forbidden)
+        self.assertFalse(self.root.exists())
+        self.assertEqual(self.uploads, [])
+        self.assertEqual(self.creates, [])
+
     def test_uncertain_create_is_not_retried_after_restart(self):
         self.fill()
         initialize(self.root)

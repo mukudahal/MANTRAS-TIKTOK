@@ -66,8 +66,8 @@
   },
   "release": {
     "enabled": false,
-    "reason": "Owner authorizes automatic posting after successful validation; no validated complete production video, Sanskrit audio, approved 4K animation assets or live upload adapter available yet.",
-    "owner_authorized_auto_publish": true
+    "reason": "Publication held until explicit AUTHORIZE PUBLISHING after pre-release acceptance. Drafts only.",
+    "owner_authorized_auto_publish": false
   },
   "social_caption": {
     "required": true,

@@ -15,7 +15,8 @@ class ProductionStyleTests(unittest.TestCase):
         self.assertFalse(p["release"]["enabled"])
         self.assertFalse(p["voice"]["owner_only"])
         self.assertFalse(p["voice"]["english"])
-        self.assertTrue(p["release"]["owner_authorized_auto_publish"])
+        self.assertIs(p["release"]["owner_authorized_auto_publish"], False)
+        self.assertIn("AUTHORIZE PUBLISHING", p["release"]["reason"])
         self.assertEqual((p["video"]["width"], p["video"]["height"]), (2160, 3840))
         for key in ("subtitles", "footer", "narration_panels", "still_image_fallback"):
             self.assertIs(p["video"][key], False)
