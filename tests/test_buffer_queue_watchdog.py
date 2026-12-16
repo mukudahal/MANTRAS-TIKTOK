@@ -97,6 +97,14 @@ class QueueWatchdogTests(unittest.TestCase):
         self.assertFalse(bad["release_slots_healthy"])
         self.assertEqual(bad["reserve_scheduled"], 3)
 
+    def test_off_slot_active_post_is_reported_in_live_mode(self):
+        now = datetime(2026, 12, 9, 7, 25, tzinfo=ET)
+        post = {"id":"off-slot", "dueAt":iso(now.replace(hour=8)),
+                "status":"scheduled", "schedulingType":"automatic"}
+        report = assess(now, [post], {"queue_paused":False},
+                        {"release":{"enabled":True}})
+        self.assertIn("Active Buffer posts outside reserved slots", report["blockers"])
+
     def test_wrong_account_or_nonvideo_link_never_qualifies(self):
         now = datetime(2026, 12, 9, 7, 25, tzinfo=ET)
         post = {"dueAt": iso(now.replace(minute=0)), "sentAt": iso(now), "status": "sent"}

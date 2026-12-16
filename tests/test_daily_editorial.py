@@ -52,6 +52,17 @@ class DailyEditorialTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"skips"):
             next_evening(self.serial,[{**b,"state":"sent"}])
 
+    def test_reserve_can_plan_consecutive_confirmed_queued_episodes(self):
+        a, b = map(candidate, self.serial)
+        self.assertEqual(choose("evening", [b], self.verses, self.serial,
+                                [{**a, "state": "scheduled"}],
+                                allow_scheduled=True), b)
+        self.assertIsNone(next_evening(self.serial, [{**a, "state": "failed"}],
+                                       allow_scheduled=True))
+        with self.assertRaisesRegex(ValueError, "skips"):
+            next_evening(self.serial, [{**b, "state": "scheduled"}],
+                         allow_scheduled=True)
+
     def test_moves_to_next_story_only_after_finale(self):
         seq = [self.a,self.b,{**self.a,"key":"story_next_ep01","story_id":"next"}]
         rows = [{**candidate(x),"state":"sent"} for x in self.serial]

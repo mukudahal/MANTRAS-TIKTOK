@@ -137,7 +137,14 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
         known = {r["post_id"] for r in rows}
         if any(s["future"] and any(p not in known for p in s["buffer_post_ids"]) for s in status):
             raise ValueError("Untracked future Buffer post; reconcile before delivery")
+        # Never move or delete an unknown competing post.
+        assigned = {pid for slot in status for pid in slot["buffer_post_ids"]}
+        if any(p["status"] in {"scheduled", "sending"} and p["id"] not in assigned
+               and p["id"] not in known for p in posts):
+            raise ValueError("Untracked active Buffer post outside canonical slots")
         missing = {s["due_utc"] for s in status if s["future"] and s["state"] == "missing"}
+        if rows and any(due <= rows[-1]["due"] for due in missing):
+            raise ValueError("Gap before an existing reservation; reconcile sequence before upload")
         old_ids, old_keys, old_text_hashes = _historical_ids()
         used_ids = {r["content_id"] for r in rows} | old_ids
         used_hashes = {r["digest"] for r in rows}
@@ -209,7 +216,8 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
             if not available:
                 break  # preserve publication order; no speculative later slots
             if editor is not None:
-                item = choose(slot, available, verses, serial, rows, used_verse_keys=old_keys)
+                item = choose(slot, available, verses, serial, rows,
+                              used_verse_keys=old_keys, allow_scheduled=True)
                 if item is None:
                     break  # never fill an evening gap by skipping ahead
             else:
@@ -241,6 +249,8 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
             # Recheck after potentially long upload; do not create a duplicate.
             if posts_reader(api_key, due, due):
                 raise ValueError("Buffer slot filled after asset upload; reconcile first")
+            if due <= max(now, datetime.now(timezone.utc)):
+                raise ValueError("Slot elapsed during upload; retained ready asset requires reconciliation")
             db.execute("UPDATE delivery SET state='create_intent' WHERE number=?", (number,))
             db.commit()
             receipt = creator(api_key, asset, caption, due, datetime.now(timezone.utc))

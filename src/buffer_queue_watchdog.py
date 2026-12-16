@@ -166,10 +166,10 @@ def assess(now, posts, channel, policy):
         for slot in slots:
             if slot["state"] not in {"missing", "sent"}:
                 findings.append(slot["slot"] + ": " + slot["state"])
-        assigned = {post_id for slot in slots for post_id in slot["buffer_post_ids"]}
-        if any(p["id"] not in assigned and p["status"] in {"scheduled", "sending"}
-               for p in posts):
-            findings.append("Active Buffer posts outside reserved slots during hold")
+    assigned = {post_id for slot in slots for post_id in slot["buffer_post_ids"]}
+    if any(p["id"] not in assigned and p["status"] in {"scheduled", "sending"}
+           for p in posts):
+        findings.append("Active Buffer posts outside reserved slots")
 
     scheduled = sum(s["future"] and s["state"] == "scheduled" for s in slots)
     return {
