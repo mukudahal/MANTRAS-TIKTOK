@@ -51,8 +51,8 @@ jobs:
           fetch-depth: 0
       - name: Scan tracked checkout and PR changes with Gitleaks
         run: |
-          docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" zricethezav/gitleaks:v8.24.3 dir /repo --redact --exit-code 1
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" zricethezav/gitleaks:v8.24.3 dir /repo --verbose --redact=100 --exit-code 1
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             base=$(python -c 'import json,os;print(json.load(open(os.environ["GITHUB_EVENT_PATH"]))["pull_request"]["base"]["sha"])')
-            docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" zricethezav/gitleaks:v8.24.3 git /repo --log-opts="$base..HEAD" --redact --exit-code 1
+            docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" zricethezav/gitleaks:v8.24.3 git /repo --log-opts="$base..HEAD" --verbose --redact=100 --exit-code 1
           fi
