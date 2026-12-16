@@ -1,1 +1,33 @@
-[]
+[
+  {
+    "mantra_id": "rigveda_3_62_10",
+    "editorial_key": "verse_rigveda_3_62_10",
+    "fingerprint": "6933849c6b707ac6b24bd5aef2415f0479c2ad9d17b62cd2aa627e43f9a2e92d",
+    "canonical_text_sha256": "6933849c6b707ac6b24bd5aef2415f0479c2ad9d17b62cd2aa627e43f9a2e92d",
+    "slot_key": "historical_20260120_gayatri",
+    "status": "published",
+    "publish_id": "7597298366543858958",
+    "evidence_url": "https://www.tiktok.com/@mukundapdahal/video/7597298366543858958",
+    "identity_evidence": "Buffer imported TikTok caption explicitly identifies Gayatri; canonical verse from verified catalog; block identity regardless of historical recitation variation."
+  },
+  {
+    "mantra_id": "bhagavad_gita_4_38",
+    "editorial_key": "verse_bhagavad_gita_4_38",
+    "fingerprint": "102dd8fc52650f2642f7cbdce22202ebc680192d1a974d3d085bb5a71fbe1598",
+    "canonical_text_sha256": "102dd8fc52650f2642f7cbdce22202ebc680192d1a974d3d085bb5a71fbe1598",
+    "slot_key": "historical_candidate_20251220_gita438",
+    "status": "review_required",
+    "evidence_url": "https://www.tiktok.com/@mukundapdahal/video/7586082238031219986",
+    "identity_evidence": "Caption strongly suggests Gita 4.38; exact recitation not inspected. Conservative exclusion, not a confirmed transcription."
+  },
+  {
+    "mantra_id": "bhagavad_gita_6_5",
+    "editorial_key": "verse_bhagavad_gita_6_5",
+    "fingerprint": "380d6ae4fed762d9ed2f631daeadba042ee19bd95cf114af132c184e9cfa4e74",
+    "canonical_text_sha256": "380d6ae4fed762d9ed2f631daeadba042ee19bd95cf114af132c184e9cfa4e74",
+    "slot_key": "historical_candidate_20251228_gita65",
+    "status": "review_required",
+    "evidence_url": "https://www.tiktok.com/@mukundapdahal/video/7588789664228592903",
+    "identity_evidence": "Caption strongly suggests Gita 6.5; exact recitation not inspected. Conservative exclusion, not a confirmed transcription."
+  }
+]

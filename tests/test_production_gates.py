@@ -51,4 +51,5 @@ class GateTests(unittest.TestCase):
         self.assertEqual(lock["approved_sha256"], "89d170220bece002ee61649a3e14a0ef49c6fac5bf276991863637797acf0642")
         release = json.loads(Path("data/production_style_v2.json").read_text())["release"]
         self.assertIs(release["enabled"], False)
-        self.assertIs(release["owner_authorized_auto_publish"], False)
+        self.assertIs(release["owner_authorized_auto_publish"], True)
+        self.assertIn("Technical release held", release["reason"])
