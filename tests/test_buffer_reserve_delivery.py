@@ -244,8 +244,8 @@ class DeliveryTests(unittest.TestCase):
             other.write_text(other_valid)
             result = self.run_delivery(policy=policy)
             self.assertEqual([x["content_id"] for x in result],
-                             ["rigveda_3_62_10", "story_a", "other"])
-            self.assertNotIn(b"story_b", self.uploads)
+                             ["rigveda_3_62_10", "story_a", "other", "story_b"])
+            self.assertIn(b"story_b", self.uploads)
             self.assertEqual(self.run_delivery(policy=policy), [])
 
     def test_default_policy_uses_real_editorial_catalog(self):
@@ -265,6 +265,30 @@ class DeliveryTests(unittest.TestCase):
             result = self.run_delivery(policy=policy)
         self.assertEqual(len(result), 4)
         self.assertNotIn("rigveda_3_62_10", [item["content_id"] for item in result])
+
+    def test_off_slot_active_post_blocks_before_upload(self):
+        self.fill()
+        initialize(self.root)
+        self.posts.append({"id":"manual","channelId":EXPECTED_CHANNEL_ID,
+                           "dueAt":"2035-01-01T12:30:00Z","status":"scheduled"})
+        with self.assertRaisesRegex(ValueError, "outside canonical"):
+            self.run_delivery()
+        self.assertEqual(self.uploads, [])
+
+    def test_gap_before_existing_reservation_never_silently_skipped(self):
+        self.fill()
+        initialize(self.root)
+        self.run_delivery()
+        first = self.posts.pop(0)
+        db = open_ledger(self.root)
+        try:
+            db.execute("DELETE FROM delivery WHERE post_id=?", (first["id"],))
+            db.commit()
+        finally:
+            db.close()
+        with self.assertRaisesRegex(ValueError, "Gap before"):
+            self.run_delivery()
+        self.assertEqual(len(self.uploads), 4)
 
     def test_ledger_cannot_be_reinitialized(self):
         initialize(self.root)

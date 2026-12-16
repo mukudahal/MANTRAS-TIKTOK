@@ -82,28 +82,29 @@ def editorial_catalog(cfg, root=ROOT):
         material["script_sha256"] = canonical_hash(material)
     return list(verses.values()), serial
 
-def next_evening(serial, ordered_rows):
-    """An evening advances only after the previous episode is confirmed sent."""
+def next_evening(serial, ordered_rows, *, allow_scheduled=False):
+    """Plan a contiguous story sequence; only delivery may count verified scheduled predecessors."""
     by_key = {item["key"]: index for index, item in enumerate(serial)}
     index, pending = 0, False
+    accepted = {"sent", "scheduled"} if allow_scheduled else {"sent"}
     for row in ordered_rows:
         key = row["editorial_key"]
         if not key.startswith("story_"):
             continue
         if pending or by_key.get(key) != index:
             raise ValueError("Story ledger skips/repeats an episode or needs reconciliation")
-        if row["state"] != "sent":
+        if row["state"] not in accepted:
             pending = True
         else:
             index += 1
     return serial[index] if not pending and index < len(serial) else None
 
-def choose(slot, ready, verses, serial, ordered_rows, *, used_verse_keys=()):
+def choose(slot, ready, verses, serial, ordered_rows, *, used_verse_keys=(), allow_scheduled=False):
     if slot == "morning":
         used = set(used_verse_keys) | {r["editorial_key"] for r in ordered_rows}
         allowed = {item["key"] for item in verses} - used
     elif slot == "evening":
-        episode = next_evening(serial, ordered_rows)
+        episode = next_evening(serial, ordered_rows, allow_scheduled=allow_scheduled)
         allowed = {episode["key"]} if episode else set()
     else:
         raise ValueError("Unknown editorial slot")
