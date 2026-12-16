@@ -7,7 +7,8 @@
     "number": 1,
     "content_id": "rigveda_3_62_10",
     "plan": "data/gayatri_rebuild_plan.json",
-    "status": "held"
+    "status": "historical_duplicate_excluded",
+    "selection": "next_unused"
   },
   "schedule": {
     "timezone": "America/New_York",
@@ -56,18 +57,18 @@
     "still_image_fallback": false
   },
   "voice": {
-    "owner_only": false,
+    "owner_only": true,
     "sanskrit": "MANTRAS_SANSKRIT_MASTER",
     "nepali": "MANTRAS_NEPALI_MASTER",
-    "preferred": "validated_private_owner_clone_or_matching_original_recording",
-    "nepali_fallback": "edge_tts_ne-NP-SagarNeural_after_accuracy_and_usage_rights_checks",
-    "sanskrit_fallback": "verified_source_matched_recording_or_validated_zero_cost_sanskrit_model",
+    "preferred": "validated_owner_recording_or_validated_owner_clone",
+    "nepali_fallback": null,
+    "sanskrit_fallback": null,
     "english": false
   },
   "release": {
     "enabled": false,
-    "reason": "Publication held until explicit AUTHORIZE PUBLISHING after pre-release acceptance. Drafts only.",
-    "owner_authorized_auto_publish": false
+    "reason": "Owner authorized publishing December 16, 2026. Technical release held until complete historical reconciliation, qualified private voice/render worker and four verified distinct production videos exist.",
+    "owner_authorized_auto_publish": true
   },
   "social_caption": {
     "required": true,

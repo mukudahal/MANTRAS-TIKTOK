@@ -181,13 +181,15 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
                 approved_ready.append(item)
             ready = approved_ready
 
+        first_policy = policy["first_post"]
+        locked_first = first_policy.get("selection") != "next_unused"
         if not rows:
             required = policy["schedule"]["reserve"]["minimum_ready_before_first_release"]
             if len(ready) < required or any(sum(r["slot"] == s for r in ready) < 2
                                             for s in ("morning", "evening")):
                 raise ValueError("First release requires four distinct approved videos, two per slot")
-            if editor is not None:
-                first = policy["first_post"]["content_id"]
+            if editor is not None and locked_first:
+                first = first_policy["content_id"]
                 if not any(r["content_id"] == first and r["slot"] == "morning"
                            and r["editorial_key"] == "verse_" + first for r in ready):
                     raise ValueError("Locked first mantra requires its exact verified verse identity")
@@ -197,8 +199,8 @@ def deliver(root, api_key, channel_id, *, now=None, policy=None,
             if iso(due) not in missing or (rows and iso(due) <= rows[-1]["due"]):
                 continue
             available = [r for r in ready if r["slot"] == slot]
-            if number == 1:
-                first = policy["first_post"]["content_id"]
+            if number == 1 and locked_first:
+                first = first_policy["content_id"]
                 available = [r for r in available if r["content_id"] == first]
                 if not available and slot == "evening":
                     continue  # the locked first post is a morning mantra

@@ -95,6 +95,25 @@ def verify_receipt(receipt):
         raise ValueError("Complete trusted review required; held candidate is not reserve-ready")
     if not isinstance(receipt.get("review_reference"), str) or not receipt["review_reference"].strip():
         raise ValueError("Missing review evidence reference")
+    # A generic "scripture_and_voice_reviewed" flag cannot certify pronunciation.
+    voice = receipt.get("voice_review")
+    required_languages = {"nepali", "sanskrit"} if slot == "morning" else {"nepali"}
+    if not isinstance(voice, dict) or set(voice) != required_languages:
+        raise ValueError("Missing exact language-specific production voice evidence")
+    for language, evidence in voice.items():
+        if (not isinstance(evidence, dict)
+                or evidence.get("source") not in {"owner_recording", "validated_owner_clone"}
+                or evidence.get("pronunciation_validated") is not True
+                or evidence.get("naturalness_validated") is not True
+                or evidence.get("owner_identity_validated") is not True
+                or evidence.get("usage_rights_validated") is not True
+                or evidence.get("output_sha256") != sha
+                or not isinstance(evidence.get("review_reference"), str)
+                or not evidence["review_reference"].strip()):
+            raise ValueError("Unvalidated or fallback narration: " + language)
+    if (receipt.get("native_4k_render_reviewed") is not True
+            or receipt.get("full_decode_passed") is not True):
+        raise ValueError("Native 4K render and full decode review required")
     key, text_sha = editorial_identity(receipt, slot)
     return ident, slot, sha, key, text_sha
 
@@ -116,7 +135,7 @@ def verify_media(path, receipt, *, probe_media=probe):
     v = video[0]
     if (v["codec_name"] != "h264" or audio[0]["codec_name"] != "aac"
             or (v["width"], v["height"]) != (2160, 3840)
-            or Fraction(v["avg_frame_rate"]) != 30
+            or any(Fraction(v.get(k, "0")) != 30 for k in ("avg_frame_rate", "r_frame_rate"))
             or not lo <= float(data["format"]["duration"]) <= hi):
         raise ValueError("MP4 failed locked production format")
     return {"content_id": ident, "slot": slot, "output_sha256": sha,

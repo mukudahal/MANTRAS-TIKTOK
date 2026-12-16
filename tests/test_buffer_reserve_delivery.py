@@ -10,6 +10,7 @@ from src.buffer_reserve_delivery import initialize, deliver, open_ledger
 from src.buffer_preflight import EXPECTED_CHANNEL_ID
 from src.buffer_queue_watchdog import iso
 from src.video_reserve import stage, REVIEW_FIELDS
+from test_video_reserve import voice_evidence
 
 NOW = datetime(2035, 1, 1, 10, tzinfo=timezone.utc)
 CAPTION = "गायत्री मन्त्रको सरल नेपाली अर्थ। ऋग्वेद ३.६२.१०\n#गायत्रीमन्त्र #संस्कृत #NepaliBhakti"
@@ -20,7 +21,7 @@ POLICY = {"release": {"enabled": True, "owner_authorized_auto_publish": True},
 
 def probe(path):
     return {"streams": [
-        {"codec_type":"video","codec_name":"h264","width":2160,"height":3840,"avg_frame_rate":"30/1"},
+        {"codec_type":"video","codec_name":"h264","width":2160,"height":3840,"avg_frame_rate":"30/1","r_frame_rate":"30/1"},
         {"codec_type":"audio","codec_name":"aac"}], "format":{"duration":"60"}}
 
 
@@ -38,8 +39,10 @@ class DeliveryTests(unittest.TestCase):
 
     def add(self, name, slot):
         self.video.write_bytes(name.encode())
+        sha = hashlib.sha256(self.video.read_bytes()).hexdigest()
         stage(self.root, self.video, {"content_id":name, "slot":slot,
-              "output_sha256":hashlib.sha256(self.video.read_bytes()).hexdigest(),
+              "output_sha256":sha, "voice_review":voice_evidence(sha, slot),
+              "native_4k_render_reviewed":True, "full_decode_passed":True,
               "editorial_key": ("verse_" if slot == "morning" else "story_") + name,
               "canonical_text": "उदाहरणका लागि मात्र परीक्षण " + name,
               "review_reference":"mock-reviewed", "caption":CAPTION,
@@ -251,6 +254,17 @@ class DeliveryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "four distinct"):
                 self.run_delivery(policy=None)
         self.assertEqual(self.uploads, [])
+
+    def test_next_unused_first_post_excludes_historical_gayatri(self):
+        self.fill()
+        self.add("new_verse", "morning")
+        initialize(self.root)
+        policy = {**POLICY, "first_post": {"content_id": "rigveda_3_62_10", "selection": "next_unused"}}
+        with patch("src.buffer_reserve_delivery._historical_ids",
+                   return_value=({"rigveda_3_62_10"}, {"verse_rigveda_3_62_10"}, set())):
+            result = self.run_delivery(policy=policy)
+        self.assertEqual(len(result), 4)
+        self.assertNotIn("rigveda_3_62_10", [item["content_id"] for item in result])
 
     def test_ledger_cannot_be_reinitialized(self):
         initialize(self.root)
