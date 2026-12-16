@@ -1,0 +1,14 @@
+# Retain every built-in Gitleaks detector. These four exact public editorial
+# identifiers are not credentials (confirmed in redacted scan 49874041062).
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Exact public historical verse/slot identifiers only"
+condition = "AND"
+paths = ['''(?:^|/)data/publication_history\.json$''']
+regexTarget = "secret"
+regexes = ['''^(verse_rigveda_3_62_10|historical_20260120_gayatri|verse_bhagavad_gita_4_38|verse_bhagavad_gita_6_5)$''']
