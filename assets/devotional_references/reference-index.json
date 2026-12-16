@@ -1,0 +1,67 @@
+{
+  "purpose": "Owner-supplied devotional style references only; do not use stills as substitute for actual motion.",
+  "status": "index_only_image_bytes_not_yet_committed",
+  "image_count": 11,
+  "unique_image_count": 10,
+  "files": [
+    {
+      "file": "68908.jpg",
+      "sha256": "993caafb433fff66fbda07ed646f239d72fa86029be0f874b6fb430748e40f4e"
+    },
+    {
+      "file": "68918.jpg",
+      "sha256": "8194d1524915961aeca3af750504af8a6a0a4e2f3ce416d181dd725a8680295d"
+    },
+    {
+      "file": "68919.jpg",
+      "sha256": "07b196f7a0185841f083d3ae426ca969f3fbef216e97960b37313cc6bcbdb9ca"
+    },
+    {
+      "file": "68921.jpg",
+      "sha256": "f3f733a8854fb4cfd9d2024c190115f65648cacd923506828ce7c20b77da6c69"
+    },
+    {
+      "file": "68922.jpg",
+      "sha256": "744ef35cd3be61b8abe87f77f0f3ad401b6120939e9f10e8b244b88a8a5df69e"
+    },
+    {
+      "file": "68923.jpg",
+      "sha256": "35d54ef84ddeedb2699704d864c62fd6e4605804ff6ffc09a9ae17ca00958ad5"
+    },
+    {
+      "file": "68924.jpg",
+      "sha256": "873c7e5ce3aa39ce1c6d4995cace578efb07fcb7fcd3aa867ddc530f2254afc1"
+    },
+    {
+      "file": "68926.jpg",
+      "sha256": "0d8fc8bb614c787d6bb09be27a4d7ad9c3484af38b840c1621c43b91675b3ae6"
+    },
+    {
+      "file": "68927.jpg",
+      "sha256": "0d8fc8bb614c787d6bb09be27a4d7ad9c3484af38b840c1621c43b91675b3ae6"
+    },
+    {
+      "file": "68928.jpg",
+      "sha256": "6936cad5ca290849aa46bece5f5494547645a090d43c8bb72f148a05d8f2061d"
+    },
+    {
+      "file": "68929.jpg",
+      "sha256": "02c3e89d339786deb472fb9a0f9d6ee5cfc1f8f2617a3f00aec30c768158db17"
+    }
+  ],
+  "duplicate": "68927.jpg and 68926.jpg are byte-identical; retain originals but use once.",
+  "additional_reference_candidates": [
+    "https://www.tiktok.com/@mukundapdahal/video/7579098170542542098",
+    "https://www.tiktok.com/@mukundapdahal/video/7581279229417917703",
+    "https://www.tiktok.com/@mukundapdahal/video/7586474780400880914",
+    "https://www.tiktok.com/@mukundapdahal/video/7580134395948911880",
+    "https://www.tiktok.com/@mukundapdahal/video/7580870952511081736",
+    "https://www.tiktok.com/@mukundapdahal/video/7580555355738869010",
+    "https://www.tiktok.com/@mukundapdahal/video/7579457024988105992",
+    "https://www.tiktok.com/@mukundapdahal/video/7585349597170633992",
+    "https://www.tiktok.com/@mukundapdahal/video/7597298366543858958"
+  ],
+  "video_review_status": "Caption-screened only; actual footage and rights must be inspected before reuse.",
+  "exclusions": "Personal, family and unrelated photographs/videos; do not repost old content.",
+  "production": "Use relevant deity designs, realistic temple architecture, and natural motion; no changes to voice or publishing requirements."
+}
