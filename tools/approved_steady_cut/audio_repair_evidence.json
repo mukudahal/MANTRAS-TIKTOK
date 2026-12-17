@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-11",
+  "reference": "Gita 12.9, PR #40, exact original locked 68s illustrated cut",
+  "original_sha256": "89d170220bece002ee61649a3e14a0ef49c6fac5bf276991863637797acf0642",
+  "local_repaired_sha256": "d13dc871bf570fa66f0c6453200fada35900cb14270adce222e5278dd9ab3254",
+  "identical_encoded_video_hash": "66b087cf4441e9b80fa6158157a4470aa554ee65454d2c4208aafd291bf553db",
+  "before": {
+    "full_lufs": -15.5,
+    "full_tp": -1.4,
+    "sa_lufs": -13.8,
+    "sa_tp": -1.4,
+    "ne_lufs": -15.5,
+    "ne_tp": -1.6,
+    "cut_jump": 0.0946611762046814
+  },
+  "after": {
+    "full_lufs": -14.2,
+    "full_tp": -1.9,
+    "sa_lufs": -13.1,
+    "sa_tp": -1.9,
+    "ne_lufs": -14,
+    "ne_tp": -1.9,
+    "cut_jump": 0.009336933493614197
+  },
+  "echo_proxy": {
+    "sa_before": 0.08901393080927975,
+    "sa_after": 0.07895514730449772,
+    "ne_before": 0.0481398666938426,
+    "ne_after": 0.04348791038681706
+  },
+  "original_caption_gap_seconds": 1.6779296703296716,
+  "duration_seconds": 68,
+  "full_decode": true,
+  "black_frames": 0,
+  "silence_over_2s_at_minus40dB": [],
+  "source_verse_match": true,
+  "duplicate_stem_excluded": true,
+  "limitations": "Measured on actual private local repair, not hosted CI. Source gap preserved for caption alignment; no phoneme-level proof. Exact original visual profile remains 24fps/68s steady illustrated compositions, not new 30fps animated videos. No release or schedule verified."
+}
