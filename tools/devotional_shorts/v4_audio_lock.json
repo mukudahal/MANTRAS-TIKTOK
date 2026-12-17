@@ -1,0 +1,29 @@
+{
+  "duration": 68,
+  "sha256": {
+    "Narration.wav": "0fdd414934e8396017092325091c305b05a9c1720fea5608be018f3c3f10fa85",
+    "timeline.json": "83d005e704b4fb259e38b653ba66c826933007a8c25ed7d784dc10b6200f81db",
+    "Nepali.wav": "7c5df27957603035203424bcbe605203256b4eb32a72a0b441d5211265504f30",
+    "Ambience.wav": "9510c9178eb73be54392920e43e114b7ba1e2770bd1c87bfae63332712cb32ae",
+    "Sanskrit.wav": "926d41c01ae3acdf73d851b4d37e8ea69767f13d10fef9b69a90cab9d6df439a",
+    "approved.srt": "8496c42ace1504ab69c8eefcce4a9fbe60cb105912bf0f8078a3092b96fe814c",
+    "Tanpura.wav": "b84e09bc5c158de75f9c826a37446a7cae9bd70118004936683ee9ceb073662b",
+    "Bansuri.wav": "c1dbcfd2fd0c5ef59d7407599d6580168b74798e3d75bc6ebfc0aa3058e08cbf",
+    "source.ass": "40f0aa0bbdbef0fdd1b8d0ae4b4cccff98dc50222dd8cc687f9d724285c7e45d"
+  },
+  "shot_bounds": [
+    0,
+    4,
+    10,
+    16,
+    22,
+    28,
+    34,
+    40,
+    46,
+    52,
+    58,
+    64,
+    68
+  ]
+}

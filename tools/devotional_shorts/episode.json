@@ -1,0 +1,424 @@
+{
+  "slug": "Gita-12-9-V3",
+  "title": "मन भड्किँदा के गर्ने?",
+  "source": "श्रीमद्भगवद्गीता १२.९",
+  "closing": "अभ्यास नै साधनाको आधार हो।",
+  "font": "Noto Sans Devanagari",
+  "subtitle_size": 72,
+  "safe_bottom": 0.255,
+  "music_under_voice": 0.2,
+  "shots": [
+    {
+      "id": "01",
+      "board": "storyboard-a.png",
+      "panel": 0,
+      "effect": "flag",
+      "label": "Flag in golden dust",
+      "motion": [
+        0.58,
+        0.31,
+        0.29,
+        0.19
+      ],
+      "focus": [
+        0.5,
+        0.43
+      ],
+      "crop": 0.5,
+      "camera": [
+        1.012,
+        1.055
+      ],
+      "from": 0,
+      "to": 4,
+      "facial_features": []
+    },
+    {
+      "id": "02",
+      "board": "storyboard-b.png",
+      "panel": 0,
+      "effect": "gesture",
+      "label": "Chariot medium two-shot",
+      "motion": [
+        0.48,
+        0.56,
+        0.17,
+        0.18
+      ],
+      "focus": [
+        0.5,
+        0.43
+      ],
+      "crop": 0.5,
+      "camera": [
+        1.012,
+        1.055
+      ],
+      "from": 4,
+      "to": 9,
+      "facial_features": []
+    },
+    {
+      "id": "03",
+      "board": "board-d.png",
+      "panel": 0,
+      "effect": "gesture",
+      "label": "Krishna teaches with open palm",
+      "motion": [
+        0.44,
+        0.63,
+        0.18,
+        0.15
+      ],
+      "focus": [
+        0.5,
+        0.43
+      ],
+      "crop": 0.47,
+      "camera": [
+        1.012,
+        1.055
+      ],
+      "from": 9,
+      "to": 13,
+      "facial_features": [
+        {
+          "type": "blink",
+          "mask": [
+            0.42,
+            0.35,
+            0.22,
+            0.033
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "board": "storyboard-b.png",
+      "panel": 1,
+      "effect": "silk",
+      "label": "Krishna close-up",
+      "motion": [
+        0.8,
+        0.77,
+        0.16,
+        0.17
+      ],
+      "focus": [
+        0.5,
+        0.43
+      ],
+      "crop": 0.52,
+      "camera": [
+        1.012,
+        1.055
+      ],
+      "from": 13,
+      "to": 18,
+      "facial_features": [
+        {
+          "type": "blink",
+          "mask": [
+            0.52,
+            0.36,
+            0.24,
+            0.034
+          ]
+        },
+        {
+          "type": "nod",
+          "mask": [
+            0.52,
+            0.4,
+            0.3,
+            0.22
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "board": "board-d.png",
+      "panel": 1,
+      "effect": "silk",
+      "label": "Arjuna listens, Krishna in frame",
+      "motion": [
+        0.24,
+        0.74,
+        0.18,
+        0.17
+      ],
+      "focus": [
+        0.5,
+        0.43
+      ],
+      "crop": 0.55,
+      "camera": [
+        1.012,
+        1.055
+      ],
+      "from": 18,
+      "to": 22,
+      "facial_features": [
+        {
+          "type": "nod",
+          "mask": [
+            0.59,
+            0.39,
+            0.23,
+            0.19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "board": "storyboard-c.png",
+      "panel": 0,
+      "effect": "gesture",
+      "label": "Over Arjuna’s armored shoulder",
+      "motion": [
+        0.31,
+        0.6,
+        0.16,
+        0.18
+      ],
+      "focus": [
+        0.5,
+        0.43
+      ],
+      "crop": 0.5,
+      "camera": [
+        1.012,
+        1.055
+      ],
+      "from": 22,
+      "to": 28,
+      "facial_features": [
+        {
+          "type": "blink",
+          "mask": [
+            0.39,
+            0.33,
+            0.22,
+            0.035
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "board": "storyboard-a.png",
+      "panel": 2,
+      "effect": "gesture",
+      "label": "Krishna three-quarter teaching angle",
+      "motion": [
+        0.46,
+        0.63,
+        0.2,
+        0.17
+      ],
+      "focus": [
+        0.5,
+        0.43
+      ],
+      "crop": 0.45,
+      "camera": [
+        1.012,
+        1.055
+      ],
+      "from": 28,
+      "to": 34,
+      "facial_features": []
+    },
+    {
+      "id": "08",
+      "board": "storyboard-c.png",
+      "panel": 1,
+      "effect": "silk",
+      "label": "Arjuna reflects in close-up",
+      "motion": [
+        0.3,
+        0.76,
+        0.19,
+        0.15
+      ],
+      "focus": [
+        0.5,
+        0.43
+      ],
+      "crop": 0.58,
+      "camera": [
+        1.012,
+        1.055
+      ],
+      "from": 34,
+      "to": 40,
+      "facial_features": [
+        {
+          "type": "blink",
+          "mask": [
+            0.41,
+            0.32,
+            0.24,
+            0.031
+          ]
+        },
+        {
+          "type": "nod",
+          "mask": [
+            0.49,
+            0.42,
+            0.3,
+            0.24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "board": "board-d.png",
+      "panel": 2,
+      "effect": "gesture",
+      "label": "Arjuna begins to understand",
+      "motion": [
+        0.47,
+        0.56,
+        0.22,
+        0.16
+      ],
+      "focus": [
+        0.5,
+        0.43
+      ],
+      "crop": 0.56,
+      "camera": [
+        1.012,
+        1.055
+      ],
+      "from": 40,
+      "to": 46,
+      "facial_features": [
+        {
+          "type": "nod",
+          "mask": [
+            0.76,
+            0.4,
+            0.16,
+            0.14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "board": "board-d.png",
+      "panel": 3,
+      "effect": "namaste",
+      "label": "Arjuna brings palms toward Namaste",
+      "motion": [
+        0.63,
+        0.59,
+        0.25,
+        0.2
+      ],
+      "focus": [
+        0.5,
+        0.43
+      ],
+      "crop": 0.66,
+      "camera": [
+        1.012,
+        1.055
+      ],
+      "from": 46,
+      "to": 52,
+      "facial_features": []
+    },
+    {
+      "id": "11",
+      "board": "storyboard-c.png",
+      "panel": 2,
+      "effect": "bow",
+      "label": "Arjuna bows, palms joined",
+      "motion": [
+        0.73,
+        0.37,
+        0.19,
+        0.22
+      ],
+      "focus": [
+        0.5,
+        0.43
+      ],
+      "crop": 0.65,
+      "camera": [
+        1.012,
+        1.055
+      ],
+      "from": 52,
+      "to": 58,
+      "facial_features": []
+    },
+    {
+      "id": "12",
+      "board": "storyboard-b.png",
+      "panel": 2,
+      "effect": "flame",
+      "label": "Diya and engraved chariot wheel",
+      "motion": [
+        0.46,
+        0.663,
+        0.12,
+        0.14
+      ],
+      "focus": [
+        0.5,
+        0.43
+      ],
+      "crop": 0.48,
+      "camera": [
+        1.1,
+        1.015
+      ],
+      "from": 58,
+      "to": 68,
+      "facial_features": []
+    }
+  ],
+  "narration": {
+    "script": "script.json",
+    "boundaries": "word-boundaries.json",
+    "file": "nepali.mp3",
+    "start": 22.12,
+    "max_end": 58,
+    "pause": 0.42,
+    "tempo": 0.91
+  },
+  "chant": {
+    "file": "chant-retimed.wav",
+    "segments": [
+      {
+        "id": "sa01",
+        "scene": "02",
+        "clip": [
+          0,
+          8.85
+        ],
+        "at": 4.15,
+        "spoken": "अथ चित्तं समाधातुं न शक्नोषि मयि स्थिरम् ।"
+      },
+      {
+        "id": "sa02",
+        "scene": "04",
+        "clip": [
+          8.85,
+          16.47
+        ],
+        "at": 13.0,
+        "spoken": "अभ्यासयोगेन ततो मामिच्छाप्तुं धनञ्जय ॥"
+      }
+    ]
+  }
+}
